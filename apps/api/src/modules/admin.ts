@@ -14,6 +14,7 @@ import { WEBHOOK_EVENTS } from '../lib/events.js';
 import { enqueue, queueHealth } from '../lib/queue.js';
 import { invalidate, redisPing as pingRedis } from '../lib/redis.js';
 import { sendEmail } from '../providers/email.js';
+import { sendWhatsApp } from '../providers/whatsapp.js';
 
 // Catalogue des connecteurs : chacun est configurable, testable, remplaçable. Les coûts sont ceux des fournisseurs, pas du CRM.
 export const CATALOG = [
@@ -21,7 +22,7 @@ export const CATALOG = [
   { provider: 'smtp', category: 'E-mail', label: 'Serveur SMTP (Google Workspace, Microsoft 365, Mailjet, SES…)', fields: ['url'], cost: 'Inclus ou au volume' },
   { provider: 'orange_sms', category: 'SMS', label: 'Orange SMS API (Côte d\'Ivoire)', fields: ['client_id', 'client_secret', 'sender'], cost: 'Bundles SMS Orange' },
   { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, VoIP)', fields: ['account_sid', 'auth_token', 'from'], cost: 'Au message / à la minute' },
-  { provider: 'whatsapp', category: 'WhatsApp', label: 'WhatsApp Business Platform (Cloud API Meta)', fields: ['token', 'phone_number_id', 'waba_id'], cost: 'Tarification Meta par conversation/modèle' },
+  { provider: 'whatsapp', category: 'WhatsApp', label: 'WhatsApp Business Platform (Cloud API Meta)', fields: ['token', 'phone_number_id', 'waba_id', 'app_secret'], labels: { token: 'Jeton d\'accès permanent (utilisateur système Meta)', phone_number_id: 'Identifiant du numéro de téléphone (Phone number ID)', waba_id: 'Identifiant du compte WhatsApp Business (WABA ID)', app_secret: 'Clé secrète de l\'application Meta (App secret)' }, help: 'Ces valeurs se trouvent sur developers.facebook.com → votre application → WhatsApp → Configuration de l\'API, et Paramètres de l\'app → Général pour la clé secrète.', cost: 'Messages de service gratuits ; modèles marketing facturés par Meta à l\'unité' },
   { provider: 'meta', category: 'Réseaux sociaux', label: 'Meta (Messenger, Instagram)', fields: ['page_token', 'app_secret'], cost: 'Gratuit (API)' },
   { provider: 'stripe', category: 'Paiement', label: 'Stripe', fields: ['secret_key', 'webhook_secret'], cost: 'Commission par transaction' },
   { provider: 'cinetpay', category: 'Paiement', label: 'CinetPay (Mobile Money CI : Orange, MTN, Moov, Wave)', fields: ['api_key', 'site_id'], cost: 'Commission par transaction' },
@@ -179,7 +180,14 @@ export async function adminRoutes(app: FastifyInstance) {
   app.get('/api/v1/integrations', { preHandler: requirePerm('integrations', 'read') }, async (req) => {
     const rows = await q<any>(`select provider, status, last_check_at, last_error, monthly_cost_estimate, config_encrypted is not null as configured from integrations where workspace_id=$1`, [ctxOf(req).workspaceId]);
     const envConfigured: Record<string, boolean> = { brevo: !!config.BREVO_API_KEY, smtp: !!config.SMTP_URL, twilio: !!config.TWILIO_ACCOUNT_SID, orange_sms: !!config.ORANGE_SMS_CLIENT_ID, whatsapp: !!config.WHATSAPP_TOKEN, stripe: !!config.STRIPE_SECRET_KEY, cinetpay: !!config.CINETPAY_API_KEY, anthropic: !!config.ANTHROPIC_API_KEY };
-    return CATALOG.map((c) => { const r = rows.find((x) => x.provider === c.provider); return { ...c, status: r?.status ?? (envConfigured[c.provider] ? 'connected' : 'disconnected'), configured: !!r?.configured || !!envConfigured[c.provider], lastCheckAt: r?.last_check_at, lastError: r?.last_error, costEstimate: r?.monthly_cost_estimate }; });
+    const ws = await one<any>(`select settings from workspaces where id=$1`, [ctxOf(req).workspaceId]);
+    let waToken = ws?.settings?.wa_verify_token as string | undefined;
+    if (!waToken) { waToken = randomToken(16); await q(`update workspaces set settings = coalesce(settings,'{}'::jsonb) || jsonb_build_object('wa_verify_token', $2::text) where id=$1`, [ctxOf(req).workspaceId, waToken]); }
+    const info: Record<string, { label: string; value: string }[]> = {
+      whatsapp: [{ label: 'URL de rappel (Callback URL) à coller dans Meta', value: `${config.API_PUBLIC_URL}/api/v1/hooks/whatsapp` }, { label: 'Jeton de vérification (Verify token) à coller dans Meta', value: waToken }],
+      ...(ws?.settings?.brevo_hook_token ? { brevo: [{ label: 'Webhook Brevo (statistiques de délivrance), facultatif', value: `${config.API_PUBLIC_URL}/api/v1/hooks/brevo/${ws.settings.brevo_hook_token}` }] } : {}),
+    };
+    return CATALOG.map((c) => { const r = rows.find((x) => x.provider === c.provider); return { ...c, info: info[c.provider], status: r?.status ?? (envConfigured[c.provider] ? 'connected' : 'disconnected'), configured: !!r?.configured || !!envConfigured[c.provider], lastCheckAt: r?.last_check_at, lastError: r?.last_error, costEstimate: r?.monthly_cost_estimate }; });
   });
   app.put('/api/v1/integrations/:provider', { preHandler: requirePerm('integrations', 'update') }, async (req) => {
     const ctx = ctxOf(req); const provider = (req.params as any).provider;
@@ -198,7 +206,13 @@ export async function adminRoutes(app: FastifyInstance) {
     const ctx = ctxOf(req); const provider = (req.params as any).provider;
     let ok = true, error: string | null = null;
     try {
-      const to = z.object({ to: z.string().email().optional() }).parse(req.body ?? {}).to ?? ctx.email!;
+      const body = z.object({ to: z.string().max(200).optional() }).parse(req.body ?? {});
+      if (provider === 'whatsapp') {
+        if (!body.to) throw new Error('Indiquez le numéro WhatsApp qui recevra le test.');
+        const r = await sendWhatsApp(ctx.workspaceId, body.to, { template: 'hello_world', lang: 'en_US' });
+        if (r.provider === 'sandbox') throw new Error('WhatsApp n\'est pas configuré : l\'envoi est resté en mode test.');
+      }
+      const to = body.to && provider !== 'whatsapp' ? z.string().email('Adresse e-mail invalide').parse(body.to) : ctx.email!;
       if (['brevo', 'smtp'].includes(provider)) {
         const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });
         if (r.provider === 'sandbox') throw new Error('Aucun fournisseur e-mail actif : l\'envoi est resté en mode test.');

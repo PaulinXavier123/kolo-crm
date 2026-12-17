@@ -119,15 +119,16 @@ export async function commerceRoutes(app: FastifyInstance) {
   // WhatsApp Business : vérification Meta + messages entrants + statuts de délivrance.
   app.get('/api/v1/hooks/whatsapp', async (req, rep) => {
     const qy = req.query as any;
-    if (qy['hub.mode'] === 'subscribe' && config.WHATSAPP_VERIFY_TOKEN && qy['hub.verify_token'] === config.WHATSAPP_VERIFY_TOKEN) return rep.type('text/plain').send(qy['hub.challenge']);
+    const expected = config.WHATSAPP_VERIFY_TOKEN ?? (await one<any>(`select settings->>'wa_verify_token' as t from workspaces order by created_at limit 1`))?.t;
+    if (qy['hub.mode'] === 'subscribe' && expected && typeof qy['hub.verify_token'] === 'string' && safeEqual(qy['hub.verify_token'], expected)) return rep.type('text/plain').send(String(qy['hub.challenge'] ?? ''));
     return rep.code(403).send('forbidden');
   });
   app.post('/api/v1/hooks/whatsapp', { config: { rawBody: true } }, async (req, rep) => {
-    if (config.META_APP_SECRET) {
-      const sig = String(req.headers['x-hub-signature-256'] ?? '').replace('sha256=', '');
-      if (!safeEqual(hmac(config.META_APP_SECRET, (req as any).rawBody), sig)) return rep.code(401).send('signature invalide');
-    }
     const ws = (await one<any>('select id from workspaces order by created_at limit 1'))!.id; // déploiement mono-organisation
+    // Signature Meta obligatoire : sans clé secrète configurée, aucun message entrant n'est accepté.
+    const secret = config.META_APP_SECRET ?? (await providerConfig(ws, 'whatsapp'))?.app_secret;
+    const sig = String(req.headers['x-hub-signature-256'] ?? '').replace('sha256=', '');
+    if (!secret || !sig || !safeEqual(hmac(secret, (req as any).rawBody), sig)) return rep.code(401).send('signature invalide');
     for (const entry of (req.body as any)?.entry ?? []) for (const ch of entry.changes ?? []) {
       for (const st of ch.value?.statuses ?? []) {
         if (!(await firstTime('whatsapp', `${st.id}:${st.status}`))) continue;
@@ -136,9 +137,9 @@ export async function commerceRoutes(app: FastifyInstance) {
       }
       for (const msg of ch.value?.messages ?? []) {
         if (!(await firstTime('whatsapp', msg.id))) continue;
-        const phone = '+' + msg.from; const text = msg.text?.body ?? `[${msg.type}]`;
+        const phone = '+' + msg.from; const local = msg.from.startsWith('225') ? '0' + msg.from.slice(3) : null; const text = msg.text?.body ?? `[${msg.type}]`;
         await tx(async (c) => {
-          const ct = await one<any>(`select id from contacts where workspace_id=$1 and replace(phone,' ','')=$2 limit 1`, [ws, phone], c)
+          const ct = await one<any>(`select id from contacts where workspace_id=$1 and regexp_replace(phone,'[^0-9+]','','g') in ($2, $3, $4) limit 1`, [ws, phone, msg.from, local ?? phone], c)
             ?? await one<any>(`insert into contacts (workspace_id, phone, first_name, source, whatsapp_consent) values ($1,$2,$3,'whatsapp',true) returning id`, [ws, phone, ch.value?.contacts?.[0]?.profile?.name ?? null], c);
           const conv = await one<any>(`select id from conversations where workspace_id=$1 and channel='whatsapp' and contact_id=$2 and status<>'closed' order by last_message_at desc limit 1`, [ws, ct.id], c)
             ?? await one<any>(`insert into conversations (workspace_id, channel, contact_id, subject) values ($1,'whatsapp',$2,$3) returning id`, [ws, ct.id, text.slice(0, 80)], c);
