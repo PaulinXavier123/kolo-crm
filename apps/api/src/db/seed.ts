@@ -133,5 +133,5 @@ if (demo && !(await one(`select 1 from contacts where workspace_id=$1 limit 1`, 
   await q(`insert into reply_templates (workspace_id, name, body) values ($1,'Tarifs','Bonjour, merci pour votre message ! Nos prestations démarrent à 250 000 FCFA pour un audit de marque. Je vous propose un appel de 15 minutes pour cerner votre besoin.')`, [ws.id]);
   console.log('Jeu de démonstration créé : 10 entreprises, 60 contacts, 28 opportunités, campagnes, scénario, formulaire, landing page, tickets, produits, fidélité.');
 }
-console.log(`\nOrganisation : Kolo Brand Studio\nAdministrateur : ${adminEmail}${existingAdmin ? ' (existant, mot de passe inchangé)' : `\nMot de passe initial : ${adminPassword}\n→ Changez-le dès la première connexion et activez la MFA.`}`);
+console.log(`\nOrganisation : Kolo Brand Studio\nAdministrateur : ${adminEmail}${existingAdmin ? ' (existant, mot de passe inchangé)' : `\nMot de passe initial : ${process.env.SEED_ADMIN_PASSWORD ? 'celui de SEED_ADMIN_PASSWORD (non affiché)' : adminPassword}\n→ Changez-le dès la première connexion et activez la MFA.`}`);
 await pool.end();
