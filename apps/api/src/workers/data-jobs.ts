@@ -1,6 +1,6 @@
 import ExcelJS from 'exceljs';
 import { q, one, tx } from '../lib/db.js';
-import { redis } from '../lib/redis.js';
+import { kv } from '../lib/redis.js';
 import { toCsv } from '../modules/csv.js';
 import { storeFile } from '../modules/files.js';
 import { audit } from '../lib/audit.js';
@@ -40,7 +40,7 @@ export async function runExport(exportId: string) {
 }
 
 export async function commitImport(d: { ws: string; userId: string; token: string; mapping: Record<string, string>; onDuplicate: 'skip' | 'update'; listId?: string; consent: boolean }) {
-  const raw = await redis.get(`import:${d.token}`); if (!raw) throw new Error('Import expiré : recommencez l\'aperçu');
+  const raw = await kv.get(`import:${d.token}`); if (!raw) throw new Error('Import expiré : recommencez l\'aperçu');
   const { ws, rows } = JSON.parse(raw) as { ws: string; rows: Record<string, string>[] };
   if (ws !== d.ws) throw new Error('Espace de travail incohérent');
   let created = 0, updated = 0, skipped = 0;
@@ -76,7 +76,7 @@ export async function commitImport(d: { ws: string; userId: string; token: strin
       }
     });
   }
-  await redis.del(`import:${d.token}`);
+  await kv.del(`import:${d.token}`);
   await audit({ workspaceId: ws, actorId: d.userId, action: 'import.done', entity: 'contacts', metadata: { created, updated, skipped } });
   await notify(ws, d.userId, 'Import terminé', `${created} créés, ${updated} mis à jour, ${skipped} ignorés`, '/crm/contacts');
   return { created, updated, skipped };

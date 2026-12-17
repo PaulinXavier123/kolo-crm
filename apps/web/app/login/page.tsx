@@ -7,7 +7,7 @@ import { Button, Input, Label } from '@/components/ui';
 type Step = 'password' | 'mfa' | 'otp-request' | 'otp-verify' | 'forgot' | 'reset';
 
 function LoginForm() {
-  const sp = useSearchParams(); const next = sp.get('next') || '/';
+  const sp = useSearchParams()!; const next = sp.get('next') || '/';
   const [step, setStep] = useState<Step>('password');
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null); const [err, setErr] = useState<string | null>(null); const [busy, setBusy] = useState(false);

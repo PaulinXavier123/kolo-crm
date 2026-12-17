@@ -1,3 +1,4 @@
+import nodeCrypto from 'node:crypto';
 import vitalsRoutes from './modules/vitals.js';
 import Fastify, { FastifyError } from 'fastify';
 import cookie from '@fastify/cookie';
@@ -10,7 +11,8 @@ import swaggerUi from '@fastify/swagger-ui';
 import { ZodError } from 'zod';
 import { config, isProd } from './lib/config.js';
 import { HttpError } from './lib/errors.js';
-import { redis } from './lib/redis.js';
+import { redis, redisPing } from './lib/redis.js';
+import { processDue } from './lib/queue.js';
 import { requireAuth } from './lib/context.js';
 import { registerResource } from './lib/resource.js';
 import { one, q } from './lib/db.js';
@@ -46,7 +48,7 @@ export async function buildApp() {
   await app.register(cookie);
   // Règle 9 : compression Brotli/gzip des réponses JSON et HTML (> 1 Ko).
   await app.register(compress, { encodings: ['br', 'gzip'], threshold: 1024 });
-  await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute', redis, keyGenerator: (req) => req.ip, nameSpace: 'kolo-rl:' });
+  await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute', ...(redis ? { redis } : {}), keyGenerator: (req) => req.ip, nameSpace: 'kolo-rl:' });
   await app.register(multipart, { limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
   await app.register(swagger, { openapi: { info: { title: 'KOLO CRM API', version: '1.0.0', description: 'API REST versionnée de KOLO CRM. Authentification : cookie de session (interface) ou `Authorization: Bearer kolo_…` (clé API à portée limitée). Les écritures acceptent `Idempotency-Key`.' },
     components: { securitySchemes: { apiKey: { type: 'http', scheme: 'bearer' } } }, security: [{ apiKey: [] }] } });
@@ -81,7 +83,28 @@ export async function buildApp() {
   });
 
   app.get('/health', async () => ({ ok: true }));
-  app.get('/ready', async () => { await one('select 1'); await redis.ping(); return { ok: true }; });
+  app.get('/ready', async () => { await one('select 1'); await redisPing(); return { ok: true }; });
+
+  // Tâches planifiées appelées par Vercel Cron (voir apps/web/vercel.json). Vercel envoie « Authorization: Bearer <CRON_SECRET> ».
+  // En mode serveur, ces tâches tournent dans le worker BullMQ : les routes restent utilisables pour un déclenchement manuel.
+  const cronGuard = async (req: any) => {
+    const secret = config.CRON_SECRET;
+    if (!secret) throw Object.assign(new Error('CRON_SECRET manquante dans les variables du projet.'), { statusCode: 503 });
+    const given = String(req.headers.authorization ?? '');
+    const expected = `Bearer ${secret}`;
+    if (given.length !== expected.length || !nodeCrypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected))) throw Object.assign(new Error('Accès refusé'), { statusCode: 401 });
+  };
+  app.get('/api/cron/tick', { preHandler: cronGuard, config: { rateLimit: false } }, async () => {
+    const t0 = Date.now();
+    const { tick } = await import('./workers/maintenance.js');
+    await tick();
+    const jobs = config.QUEUE_DRIVER === 'postgres' ? await processDue(Math.max(5_000, 50_000 - (Date.now() - t0))) : null;
+    return { ok: true, jobs, ms: Date.now() - t0 };
+  });
+  app.get('/api/cron/daily', { preHandler: cronGuard, config: { rateLimit: false } }, async () => {
+    const { daily } = await import('./workers/maintenance.js');
+    await daily(); return { ok: true };
+  });
 
   await app.register(authRoutes);
   // Les routes publiques (formulaires, pages, suivi, réservation, chat, webhooks fournisseurs) sont déclarées dans leurs modules

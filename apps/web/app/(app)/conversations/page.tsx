@@ -10,7 +10,7 @@ import { Badge, Button, Empty, Select, Skeleton, Textarea, cx, useToast } from '
 import AiBox from '@/components/panels/AiBox';
 
 function Inbox() {
-  const sp = useSearchParams(); const router = useRouter(); const qc = useQueryClient(); const toast = useToast(); const users = useUsers();
+  const sp = useSearchParams()!; const router = useRouter(); const qc = useQueryClient(); const toast = useToast(); const users = useUsers();
   const [channel, setChannel] = useState(''); const [status, setStatus] = useState('open');
   const id = sp.get('id');
   const list = useQuery({ queryKey: ['conversations', 'list', { channel, status }], refetchInterval: 30_000,

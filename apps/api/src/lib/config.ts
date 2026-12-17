@@ -4,10 +4,18 @@ const Env = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
   DATABASE_URL: z.string().default('postgres://kolo:kolo_dev_pw@localhost:5432/kolo_crm'),
-  DB_POOL_MAX: z.coerce.number().default(20),
-  REDIS_URL: z.string().default('redis://localhost:6379'),
-  APP_URL: z.string().default('http://localhost:3000'),
-  API_PUBLIC_URL: z.string().default('http://localhost:3000'),
+  // Connexion directe (sans pooler) pour les migrations : fournie par l'intégration Neon de Vercel.
+  DATABASE_URL_UNPOOLED: z.string().optional(),
+  DB_POOL_MAX: z.coerce.number().optional(),
+  REDIS_URL: z.string().optional(),
+  APP_URL: z.string().optional(),
+  API_PUBLIC_URL: z.string().optional(),
+  // Hébergement : « vercel » (fonctions sans serveur) ou « server » (Docker, VPS). Détecté automatiquement sur Vercel.
+  KOLO_PLATFORM: z.enum(['vercel', 'server']).optional(),
+  VERCEL: z.string().optional(),
+  VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
+  VERCEL_URL: z.string().optional(),
+  CRON_SECRET: z.string().optional(),
   // Clé maîtresse pour chiffrer secrets et configurations des connecteurs (AES-256-GCM) :
   // 64 caractères hexadécimaux (openssl rand -hex 32) ou toute chaîne aléatoire d'au moins 32 caractères
   // (par exemple la valeur du bouton « Generate » de Render), convertie en clé de 32 octets par SHA-256.
@@ -40,12 +48,36 @@ const Env = z.object({
 
 // Valeurs nettoyées : espaces et retours à la ligne collés par erreur retirés, champ vide = non défini.
 const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined]));
+// Intégration Neon de Vercel : selon sa version, la base arrive en DATABASE_URL ou en POSTGRES_URL.
+raw.DATABASE_URL ??= raw.POSTGRES_URL;
+raw.DATABASE_URL_UNPOOLED ??= raw.POSTGRES_URL_NON_POOLING;
+if ((raw.KOLO_PLATFORM === 'vercel' || (!raw.KOLO_PLATFORM && raw.VERCEL)) && !raw.DATABASE_URL) {
+  throw new Error('Aucune base de données : dans Vercel, ouvrez l’onglet Storage, créez une base Neon (région Frankfurt), connectez-la au projet, puis relancez le déploiement.');
+}
 const result = Env.safeParse(raw);
 if (!result.success) {
   const vars = result.error.issues.map((i) => i.path.join('.')).join(', ');
-  throw new Error(`Configuration invalide : ${vars}. ENCRYPTION_KEY doit faire au moins 32 caractères, sans espace (openssl rand -hex 32 ou bouton « Generate » de Render).`);
+  throw new Error(`Configuration invalide : ${vars}. ENCRYPTION_KEY doit faire au moins 32 caractères, sans espace (par exemple : openssl rand -hex 32).`);
 }
-const parsed = result.data;
+const data = result.data;
+const platform = data.KOLO_PLATFORM ?? (data.VERCEL ? 'vercel' : 'server');
+const serverless = platform === 'vercel';
+// Sur Vercel, l'adresse publique est connue : pas besoin de la saisir.
+const vercelUrl = data.VERCEL_PROJECT_PRODUCTION_URL ?? data.VERCEL_URL;
+const appUrl = data.APP_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000');
+const parsed = {
+  ...data,
+  PLATFORM: platform,
+  SERVERLESS: serverless,
+  APP_URL: appUrl,
+  API_PUBLIC_URL: data.API_PUBLIC_URL ?? appUrl,
+  // Sans serveur : pas de Redis obligatoire (files et fichiers en base) ; un REDIS_URL fourni reste utilisé pour le cache.
+  REDIS_URL: data.REDIS_URL ?? (serverless ? undefined : 'redis://localhost:6379'),
+  // Chaque fonction Vercel garde peu de connexions : le pooler de Neon fait le reste.
+  DB_POOL_MAX: data.DB_POOL_MAX ?? (serverless ? 3 : 20),
+  QUEUE_DRIVER: (serverless ? 'postgres' : 'bullmq') as 'postgres' | 'bullmq',
+  STORAGE_DRIVER: (serverless ? 'postgres' : 'disk') as 'postgres' | 'disk',
+};
 if (parsed.NODE_ENV === 'production' && /^0+$/.test(parsed.ENCRYPTION_KEY)) {
   throw new Error('ENCRYPTION_KEY doit être définie en production (openssl rand -hex 32).');
 }

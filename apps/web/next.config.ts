@@ -1,21 +1,42 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 
-// L'API Fastify est servie derrière le même domaine (pas de CORS, cookies SameSite=Strict).
-// En production, Nginx route /api, /public, /t, /u, /p directement vers l'API ; en développement, Next réécrit.
+// Deux façons d'héberger KOLO CRM :
+//  - Vercel (variable VERCEL définie pendant le build, ou KOLO_PLATFORM=vercel) : le moteur (apps/api) tourne dans
+//    la fonction pages/api/[[...path]].ts, sur le même domaine que l'interface ;
+//  - serveur (Docker, VPS) : l'API Fastify est un processus à part ; Next réécrit /api, /public, /t, /u, /p vers elle.
+const onVercel = process.env.KOLO_PLATFORM ? process.env.KOLO_PLATFORM === 'vercel' : !!process.env.VERCEL;
 const API = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
-if (process.env.NETLIFY && !process.env.API_INTERNAL_URL) {
-  throw new Error('API_INTERNAL_URL manquante : indiquez l’URL publique de l’API (ex. https://kolo-api.onrender.com) dans les variables du site Netlify.');
-}
+const ROOT = path.join(__dirname, '..', '..');
+const PUBLIC_PREFIXES = ['/public', '/t', '/u', '/p'];
+
+// Modules du moteur exécutés tels quels par Node (modules natifs, chargements dynamiques) plutôt que regroupés.
+const ENGINE_PACKAGES = [
+  'fastify', '@fastify/cookie', '@fastify/helmet', '@fastify/rate-limit', '@fastify/compress', '@fastify/multipart',
+  '@fastify/swagger', '@fastify/swagger-ui', 'pg', 'argon2', 'bullmq', 'ioredis', 'exceljs', 'nodemailer', '@anthropic-ai/sdk',
+];
 
 const config: NextConfig = {
-  // Docker : sortie autonome. Netlify (variable NETLIFY définie pendant le build) utilise son propre runtime Next.js.
-  output: process.env.NETLIFY ? undefined : 'standalone',
+  output: onVercel ? undefined : 'standalone',
   poweredByHeader: false,
   reactStrictMode: true,
+  outputFileTracingRoot: ROOT,
+  turbopack: { root: ROOT },
+  // Le moteur (paquet de l'espace de travail @kolo/api, en TypeScript) est compilé avec l'interface.
+  transpilePackages: ['@kolo/api'],
+  serverExternalPackages: ENGINE_PACKAGES,
+  // Le moteur écrit ses imports en « .js » (ESM Node) : webpack les relie aux fichiers « .ts ».
+  webpack: (cfg) => {
+    cfg.resolve.extensionAlias = { ...(cfg.resolve.extensionAlias ?? {}), '.js': ['.ts', '.tsx', '.js'] };
+    return cfg;
+  },
   async rewrites() {
-    return ['/api/:path*', '/public/:path*', '/t/:path*', '/u/:path*', '/p/:path*'].map((source) => ({
-      source, destination: `${API}${source.replace('/:path*', '')}/:path*`,
-    }));
+    if (onVercel) {
+      return [...PUBLIC_PREFIXES.map((p) => ({ source: `${p}/:path*`, destination: `/api/__kolo${p}/:path*` })),
+        { source: '/health', destination: '/api/__kolo/health' }, { source: '/ready', destination: '/api/__kolo/ready' }];
+    }
+    // beforeFiles : l'API externe passe avant la passerelle pages/api (inutilisée hors Vercel).
+    return { beforeFiles: ['/api', ...PUBLIC_PREFIXES].map((p) => ({ source: `${p}/:path*`, destination: `${API}${p}/:path*` })), afterFiles: [], fallback: [] };
   },
   async headers() {
     return [{

@@ -12,7 +12,7 @@ import { MODULES, ACTIONS, can } from '../lib/permissions.js';
 import { assertPublicUrl } from '../lib/http.js';
 import { WEBHOOK_EVENTS } from '../lib/events.js';
 import { enqueue, queueHealth } from '../lib/queue.js';
-import { invalidate, redis } from '../lib/redis.js';
+import { invalidate, redisPing as pingRedis } from '../lib/redis.js';
 import { sendEmail } from '../providers/email.js';
 
 // Catalogue des connecteurs : chacun est configurable, testable, remplaçable. Les coûts sont ceux des fournisseurs, pas du CRM.
@@ -210,14 +210,16 @@ export async function adminRoutes(app: FastifyInstance) {
   app.get('/api/v1/system/health', { preHandler: requirePerm('admin', 'read') }, async () => {
     const t0 = Date.now();
     const [db, redisPing, queues, size, backups] = await Promise.all([
-      one('select 1 as ok').then(() => Date.now() - t0).catch(() => -1), redis.ping().catch(() => 'KO'), queueHealth().catch(() => ({})),
+      one('select 1 as ok').then(() => Date.now() - t0).catch(() => -1), pingRedis().catch(() => 'KO'), queueHealth().catch(() => ({})),
       one<any>(`select pg_size_pretty(pg_database_size(current_database())) as size`), q(`select file_name, size, status, verified_at, created_at from backups order by created_at desc limit 10`),
     ]);
-    const disk = await fs.statfs(path.resolve(config.STORAGE_DIR)).then((s) => ({ freeGb: Math.round((s.bavail * s.bsize) / 1e9) })).catch(() => null);
-    return { dbLatencyMs: db, redis: redisPing, queues, dbSize: size?.size, pool: { total: pool.totalCount, idle: pool.idleCount, waiting: pool.waitingCount }, disk, backups, uptimeSec: Math.round(process.uptime()), memoryMb: Math.round(process.memoryUsage().rss / 1e6) };
+    const disk = config.STORAGE_DRIVER === 'postgres' ? null : await fs.statfs(path.resolve(config.STORAGE_DIR)).then((s) => ({ freeGb: Math.round((s.bavail * s.bsize) / 1e9) })).catch(() => null);
+    return { platform: config.PLATFORM, queueDriver: config.QUEUE_DRIVER, storageDriver: config.STORAGE_DRIVER, dbLatencyMs: db, redis: redisPing, queues, dbSize: size?.size, pool: { total: pool.totalCount, idle: pool.idleCount, waiting: pool.waitingCount }, disk, backups, uptimeSec: Math.round(process.uptime()), memoryMb: Math.round(process.memoryUsage().rss / 1e6) };
   });
   app.post('/api/v1/system/backups', { preHandler: requirePerm('admin', 'create') }, async (req) => {
-    const ctx = ctxOf(req); await enqueue('maintenance', 'backup', { requestedBy: ctx.userId });
+    const ctx = ctxOf(req);
+    if (config.SERVERLESS) throw badRequest('Sur Vercel, les sauvegardes sont assurées par Neon (restauration à une minute précise depuis la console Neon).');
+    await enqueue('maintenance', 'backup', { requestedBy: ctx.userId });
     await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'backup.request', ip: req.ip }); return { ok: true, status: 'queued' };
   });
 

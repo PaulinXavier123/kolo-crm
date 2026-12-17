@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { one } from '../lib/db.js';
+import { one, q } from '../lib/db.js';
 import { config } from '../lib/config.js';
 import { requirePerm, ctxOf } from '../lib/context.js';
 import { badRequest, notFound } from '../lib/errors.js';
@@ -18,10 +18,24 @@ const ALLOWED: Record<string, (b: Buffer) => boolean> = {
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': (b) => b.subarray(0, 2).toString() === 'PK',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': (b) => b.subarray(0, 2).toString() === 'PK',
 };
-export async function storeFile(ws: string, userId: string | null, name: string, mime: string, buf: Buffer) {
-  const id = crypto.randomUUID(); const key = `${ws}/${id}`;
+// Stockage : disque en mode serveur ; table file_blobs sur Vercel (pas de disque persistant).
+async function writeBlob(key: string, buf: Buffer) {
+  if (config.STORAGE_DRIVER === 'postgres') { await q(`insert into file_blobs (storage_key, data) values ($1,$2) on conflict (storage_key) do update set data=excluded.data`, [key, buf]); return; }
   const full = path.resolve(config.STORAGE_DIR, key);
   await fs.mkdir(path.dirname(full), { recursive: true }); await fs.writeFile(full, buf);
+}
+async function readBlob(key: string): Promise<Buffer> {
+  if (config.STORAGE_DRIVER === 'postgres') {
+    const r = await one<{ data: Buffer }>(`select data from file_blobs where storage_key=$1`, [key]);
+    if (!r) throw notFound('Fichier');
+    return r.data;
+  }
+  return fs.readFile(path.resolve(config.STORAGE_DIR, key));
+}
+
+export async function storeFile(ws: string, userId: string | null, name: string, mime: string, buf: Buffer) {
+  const id = crypto.randomUUID(); const key = `${ws}/${id}`;
+  await writeBlob(key, buf);
   return one<any>(`insert into files (id, workspace_id, name, mime, size, storage_key, sha256, uploaded_by) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id, name, mime, size`,
     [id, ws, name.replace(/[^\w.\- ()À-ÿ]/g, '_').slice(0, 200), mime, buf.length, key, crypto.createHash('sha256').update(buf).digest('hex'), userId]);
 }
@@ -38,7 +52,7 @@ export async function fileRoutes(app: FastifyInstance) {
   app.get('/api/v1/files/:id', { preHandler: requirePerm('sales', 'read') }, async (req, rep) => {
     const ctx = ctxOf(req);
     const f = await one<any>(`select name, mime, storage_key from files where id=$1 and workspace_id=$2`, [(req.params as any).id, ctx.workspaceId]); if (!f) throw notFound('Fichier');
-    const buf = await fs.readFile(path.resolve(config.STORAGE_DIR, f.storage_key));
+    const buf = await readBlob(f.storage_key);
     const inline = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'].includes(f.mime) && (req.query as any).download !== '1';
     if (f.storage_key.includes('/exports/')) await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'export.download', entity: 'files', entityId: (req.params as any).id, ip: req.ip });
     rep.header('content-type', f.mime).header('content-disposition', `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(f.name)}`)

@@ -6,3 +6,4 @@ dist
 backups/
 storage/
 *.tsbuildinfo
+.vercel

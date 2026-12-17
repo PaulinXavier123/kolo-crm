@@ -8,7 +8,7 @@ Sans abonnement logiciel, sans facturation par utilisateur, sans module bloqué.
 - Données : PostgreSQL 16 (recherche plein texte), Redis 7 (cache, limitation de débit, files BullMQ).
 - Workers : campagnes, automatisations, webhooks, imports/exports, sauvegardes chiffrées.
 
-**Héberger sur Netlify : [guide pas à pas](docs/DEPLOIEMENT-NETLIFY.md).**
+**Mettre en ligne sur Vercel (tout-en-un, avec une base Neon) : [guide pas à pas](docs/DEPLOIEMENT-VERCEL.md).** Le mode serveur (Docker, section C) reste disponible.
 
 Documentation : [Architecture](docs/ARCHITECTURE.md) · [Sécurité](docs/SECURITE.md) · [Sauvegarde et reprise](docs/SAUVEGARDE.md) · [Intégrations](docs/INTEGRATIONS.md) · [Guide utilisateur et administrateur](docs/GUIDE.md) · [Audit de performance](docs/AUDIT-PERFORMANCE.md) · [Journal des versions](CHANGELOG.md)
 

@@ -4,7 +4,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/
 COPY apps/web/package.json apps/web/
-RUN npm ci --workspace apps/web --include-workspace-root
+# Le moteur (apps/api) est compilé avec l'interface : la passerelle Vercel pages/api en dépend (inutilisée en mode serveur).
+RUN npm ci
+COPY apps/api apps/api
 COPY apps/web apps/web
 ARG API_INTERNAL_URL=http://api:4000
 ENV API_INTERNAL_URL=$API_INTERNAL_URL NEXT_TELEMETRY_DISABLED=1

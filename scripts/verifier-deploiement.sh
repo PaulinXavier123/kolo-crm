@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Vérifie un déploiement KOLO CRM de bout en bout.
-#   bash scripts/verifier-deploiement.sh https://votre-site.netlify.app https://kolo-api.onrender.com
+#   Vercel (tout-en-un) : bash scripts/verifier-deploiement.sh https://kolo-crm.vercel.app
+#   Serveur séparé      : bash scripts/verifier-deploiement.sh https://crm.exemple.com https://api.exemple.com
 set -uo pipefail
-SITE="${1:?URL du site Netlify}"; API="${2:?URL de l’API Render}"
+SITE="${1:?URL du site (ex. https://kolo-crm.vercel.app)}"; API="${2:-$SITE}"
 ok=0; ko=0
 check() { local label="$1"; shift; if "$@" >/dev/null 2>&1; then echo "✔ $label"; ok=$((ok+1)); else echo "✘ $label"; ko=$((ko+1)); fi; }
 get() { curl -fsS --max-time 30 "$@"; }
@@ -19,7 +20,7 @@ site_cache()   { local js; js=$(get "$SITE/login" | grep -o '/_next/static/[^"]*
 site_gzip()    { curl -s -o /dev/null -D - --max-time 30 -H 'accept-encoding: br, gzip' "$SITE/login" | grep -qiE 'content-encoding: (br|gzip)'; }
 
 check "API en ligne ($API/health)" api_health
-check "API prête : base et Redis joignables" api_ready
+check "API prête : base de données joignable" api_ready
 check "Interface en ligne ($SITE/login)" site_login
 check "Le site relaie l'API (/api/v1/auth/me → 401)" site_proxy
 check "Documentation OpenAPI accessible via le site" site_docs

@@ -32,7 +32,7 @@ function BlockEditor({ b, onChange }: { b: Block; onChange: (b: Block) => void }
 }
 
 export default function CampaignEditor() {
-  const { id } = useParams<{ id: string }>(); const qc = useQueryClient(); const toast = useToast(); const router = useRouter();
+  const { id } = useParams<{ id: string }>()!; const qc = useQueryClient(); const toast = useToast(); const router = useRouter();
   const { data: c, isLoading } = useQuery({ queryKey: ['campaigns', id], queryFn: () => api<any>(`/campaigns/${id}`) });
   const [draft, setDraft] = useState<any>(null); const [tab, setTab] = useState('content'); const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [preview, setPreview] = useState(''); const [testTo, setTestTo] = useState(''); const [when, setWhen] = useState('');

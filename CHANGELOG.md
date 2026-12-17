@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.2.0 — Hébergement Vercel
+
+- Tout le CRM sur un seul projet Vercel : le moteur Fastify tourne dans une fonction (`apps/web/pages/api/[[...path]].ts`), même domaine que l'interface.
+- Base Neon (PostgreSQL) ; migrations et compte administrateur exécutés à chaque construction (`npm run build:vercel`).
+- File de tâches en PostgreSQL (table `jobs`) traitée après chaque requête et chaque minute par Vercel Cron (`/api/cron/tick`, `/api/cron/daily`, protégés par `CRON_SECRET`). BullMQ reste utilisé en mode serveur.
+- Fichiers stockés en base sur Vercel (`file_blobs`), Redis facultatif (`kv_store` pour les valeurs temporaires).
+- Adresse publique détectée sur Vercel ; messages d'erreur explicites si la base ou une variable manque.
+- Clé de chiffrement : toute valeur aléatoire d'au moins 32 caractères ; mot de passe administrateur jamais écrit dans les journaux.
+- Construction avec webpack (`next build --webpack`) pour compiler le moteur avec l'interface.
+- Retirés : configuration Netlify et Render.
+
 ## 1.1.0 — 17 décembre 2026
 - Performance (règles validées par Kolo) :
   - 14 : interface optimiste sur le pipeline, les tâches (nouvelle case « terminée ») et les notifications, avec retour arrière en cas d'erreur.

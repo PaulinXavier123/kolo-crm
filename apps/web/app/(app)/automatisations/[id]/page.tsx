@@ -38,7 +38,7 @@ function StepCard({ s, steps, onChange, onRemove }: { s: Step; steps: Step[]; on
 }
 
 export default function WorkflowEditor() {
-  const { id } = useParams<{ id: string }>(); const isNew = id === 'nouveau'; const router = useRouter(); const qc = useQueryClient(); const toast = useToast();
+  const { id } = useParams<{ id: string }>()!; const isNew = id === 'nouveau'; const router = useRouter(); const qc = useQueryClient(); const toast = useToast();
   const wf = useQuery({ queryKey: ['workflows', id], enabled: !isNew, queryFn: () => api<any>(`/workflows/${id}`) });
   const [d, setD] = useState<any>(isNew ? { name: 'Nouveau scénario', trigger: { type: 'contact.created' }, allow_reentry: false, steps: [{ key: 's1', type: 'send_email', config: { subject: 'Bienvenue {{contact.first_name|}}', body: 'Merci pour votre confiance.' }, next_key: null }] } : null);
   const [tab, setTab] = useState('builder'); const [execId, setExecId] = useState<string | null>(null);

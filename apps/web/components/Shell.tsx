@@ -14,7 +14,7 @@ function Logo() {
 }
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
-  const path = usePathname(); const { data: me } = useMe();
+  const path = usePathname() ?? '/'; const { data: me } = useMe();
   const sections = useMemo(() => NAV.filter((s) => can(me, s.module)), [me]);
   const activeKey = sections.find((s) => s.href === path || s.items?.some((i) => path.startsWith(i.href.split('?')[0])))?.key;
   const [open, setOpen] = useState<string | undefined>(activeKey);

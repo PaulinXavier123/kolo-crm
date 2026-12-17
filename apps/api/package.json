@@ -12,7 +12,9 @@
     "test": "vitest run",
     "build": "echo 'API exécutée via tsx (pas de transpilation nécessaire)'",
     "restore": "tsx src/db/restore.ts",
-    "test:unit": "vitest run test/unit.test.ts"
+    "test:unit": "vitest run test/unit.test.ts",
+    "migrate:direct": "KOLO_DB_DIRECT=1 NODE_ENV=production tsx src/db/migrate.ts",
+    "seed:direct": "KOLO_DB_DIRECT=1 NODE_ENV=production tsx src/db/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

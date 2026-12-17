@@ -1,6 +1,15 @@
 # Sauvegarde, restauration et plan de reprise
 
-## Ce qui est sauvegardé
+## Sur Vercel (base Neon)
+
+Pas de `pg_dump` sur Vercel : la base est chez Neon, qui garde l'historique des modifications et restaure la base à une
+minute précise (RPO de l'ordre de la minute ; durée de l'historique selon l'offre Neon, à vérifier).
+Restaurer : console Neon → projet → **Restore** (ou créer une branche à un instant passé pour vérifier avant).
+Copie hors de Neon, chaque semaine depuis un ordinateur avec PostgreSQL 16 :
+`pg_dump --format=custom --no-owner "$DATABASE_URL_UNPOOLED" > kolo-$(date +%F).dump`, puis rangez le fichier chiffré hors site.
+Les fichiers (pièces jointes, exports) sont dans la base : ils sont inclus.
+
+## Ce qui est sauvegardé (mode serveur)
 - **Base PostgreSQL** : `pg_dump` complet, chiffré AES-256-GCM (clé dérivée de `ENCRYPTION_KEY`), empreinte SHA-256 enregistrée. Planifiée par le worker toutes les 15 min par défaut (`BACKUP_CRON`) et déclenchable dans *Administration → Sauvegardes → Sauvegarder maintenant*. Historique et statut (ok / échec) dans le même onglet.
 - **Fichiers** : volume `files`, à synchroniser avec le même script hors site.
 

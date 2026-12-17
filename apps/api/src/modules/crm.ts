@@ -9,7 +9,7 @@ import { emit } from '../lib/events.js';
 import { enqueue } from '../lib/queue.js';
 import { GroupZ, buildSegmentWhere } from './segment-sql.js';
 import { parseCsv } from './csv.js';
-import { redis } from '../lib/redis.js';
+import { kv } from '../lib/redis.js';
 import { randomToken } from '../lib/crypto.js';
 
 const ImportCols = ['first_name', 'last_name', 'email', 'phone', 'job_title', 'city', 'country', 'source', 'status', 'website', 'tags', 'company'] as const;
@@ -110,7 +110,7 @@ export async function crmRoutes(app: FastifyInstance) {
       if (e && existing.has(e.toLowerCase())) duplicates++;
     });
     const token = randomToken(16);
-    await redis.set(`import:${token}`, JSON.stringify({ ws, rows }), 'EX', 3600); // fichier en attente de validation 1 h max
+    await kv.set(`import:${token}`, JSON.stringify({ ws, rows }), 3600); // fichier en attente de validation 1 h max
     return { token, total: rows.length, headers, mapping, sample: rows.slice(0, 10), errors: errors.slice(0, 200), errorCount: errors.length, duplicates, targetColumns: ImportCols };
   });
   app.post('/api/v1/contacts/import/commit', { preHandler: requirePerm('crm', 'create') }, async (req) => {

@@ -5,7 +5,7 @@ import { Button, Input, Label, Skeleton, cx } from '@/components/ui';
 
 // Page publique de prise de rendez-vous (aucune session requise, limitée à 5 réservations / minute / IP côté API).
 export default function Booking() {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug } = useParams<{ slug: string }>()!;
   const [b, setB] = useState<any>(null); const [err, setErr] = useState<string | null>(null); const [slot, setSlot] = useState<string | null>(null);
   const [f, setF] = useState({ name: '', email: '', phone: '', note: '' }); const [done, setDone] = useState(false); const [busy, setBusy] = useState(false);
   useEffect(() => { fetch(`/public/booking/${slug}`).then(async (r) => (r.ok ? setB(await r.json()) : setErr('Page de réservation introuvable.'))).catch(() => setErr('Service indisponible.')); }, [slug]);

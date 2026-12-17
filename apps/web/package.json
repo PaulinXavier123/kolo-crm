@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start -p 3000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:vercel": "npm --prefix ../api run migrate:direct && npm --prefix ../api run seed:direct && next build --webpack"
   },
   "dependencies": {
     "@fontsource/outfit": "^5.3.1",

@@ -6,7 +6,7 @@ import { requirePerm, ctxOf } from '../lib/context.js';
 import { badRequest, notFound } from '../lib/errors.js';
 import { audit } from '../lib/audit.js';
 import { emit } from '../lib/events.js';
-import { enqueue, queue } from '../lib/queue.js';
+import { enqueue, dequeue } from '../lib/queue.js';
 import { hmac, safeEqual } from '../lib/crypto.js';
 import { renderBlocks, emailLayout, landingHtml } from './render.js';
 import { sendEmail } from '../providers/email.js';
@@ -67,7 +67,7 @@ export async function marketingRoutes(app: FastifyInstance) {
     const ctx = ctxOf(req), id = (req.params as any).id;
     const c = await one<any>(`update campaigns set status='cancelled' where id=$1 and workspace_id=$2 and status in ('scheduled','draft') returning scheduled_at`, [id, ctx.workspaceId]);
     if (!c) throw badRequest('Seule une campagne non envoyée peut être annulée');
-    if (c.scheduled_at) await (await queue('messaging').getJob(`campaign-${id}-${new Date(c.scheduled_at).getTime()}`))?.remove().catch(() => {});
+    if (c.scheduled_at) await dequeue('messaging', `campaign-${id}-${new Date(c.scheduled_at).getTime()}`).catch(() => {});
     await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'campaign.cancel', entity: 'campaigns', entityId: id, ip: req.ip });
     return { ok: true };
   });

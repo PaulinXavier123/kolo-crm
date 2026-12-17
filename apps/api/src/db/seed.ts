@@ -18,6 +18,10 @@ if (!ws) ws = await one<any>(`insert into workspaces (name, legal_name, settings
 for (const r of SYSTEM_ROLES) await q(`insert into roles (workspace_id, key, name, permissions, is_system) values ($1,$2,$3,$4,true) on conflict (workspace_id, key) do update set permissions=excluded.permissions, name=excluded.name`, [ws.id, r.key, r.name, r.permissions]);
 const role = async (k: string) => (await one<any>(`select id from roles where workspace_id=$1 and key=$2`, [ws.id, k])).id;
 const existingAdmin = await one<any>(`select id from users where email=$1`, [adminEmail]);
+// Sur Vercel, le mot de passe ne doit jamais être tiré au hasard puis écrit dans le journal de build.
+if (!existingAdmin && !demo && process.env.VERCEL && !process.env.SEED_ADMIN_PASSWORD?.trim()) {
+  throw new Error('Ajoutez SEED_ADMIN_EMAIL et SEED_ADMIN_PASSWORD dans Settings → Environment Variables du projet Vercel, puis relancez le déploiement.');
+}
 const adminId = existingAdmin?.id ?? (await one<any>(`insert into users (workspace_id, email, name, password_hash, role_id) values ($1,$2,'Administrateur Kolo',$3,$4) returning id`, [ws.id, adminEmail, await hashPassword(adminPassword), await role('owner')])).id;
 for (const [p, f, r] of [['low', 48, 120], ['normal', 24, 72], ['high', 8, 24], ['urgent', 2, 8]] as const)
   await q(`insert into sla_policies (workspace_id, priority, first_response_hours, resolution_hours) values ($1,$2,$3,$4) on conflict do nothing`, [ws.id, p, f, r]);

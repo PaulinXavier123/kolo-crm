@@ -26,7 +26,7 @@ const PANELS: Record<string, React.ComponentType<{ id: string; row: any }>> = {
 };
 
 export default function DetailPage() {
-  const { resource, id } = useParams<{ resource: string; id: string }>();
+  const { resource, id } = useParams<{ resource: string; id: string }>()!;
   const { data: meta } = useResourceMeta(resource); const { data: me } = useMe();
   const qc = useQueryClient(); const toast = useToast(); const router = useRouter();
   const { data: row, isLoading, error } = useQuery({ queryKey: [resource, id], queryFn: () => api<any>(`/${resource}/${id}`) });

@@ -28,10 +28,14 @@ export async function daily() {
   const day = new Date().toISOString().slice(0, 10);
   for (const c of b) await emit(c.workspace_id, 'date.birthday', {}, { contactId: c.id, idempotencyKey: `bday-${c.id}-${day}` });
   await q(`update quotes set status='expired' where status='sent' and valid_until < current_date`);
+  // Fichiers supprimés : leur contenu stocké en base (Vercel) est retiré aussi.
+  if (config.STORAGE_DRIVER === 'postgres') await q(`delete from file_blobs b where not exists (select 1 from files f where f.storage_key = b.storage_key)`);
+  await q(`delete from kv_store where expires_at < now()`).catch(() => {});
 }
 
 // Sauvegarde chiffrée : pg_dump compressé puis chiffré AES-256-GCM (clé dérivée de ENCRYPTION_KEY). Copie hors site : voir infra/backup.sh.
 export async function backup() {
+  if (config.SERVERLESS) return { skipped: 'Sauvegardes assurées par Neon (hébergement Vercel).' };
   const dir = path.resolve(config.STORAGE_DIR, '..', 'backups'); fs.mkdirSync(dir, { recursive: true });
   const name = `kolo-${new Date().toISOString().replace(/[:.]/g, '-')}.dump.enc`; const file = path.join(dir, name);
   const row = await q<any>(`insert into backups (file_name, status) values ($1,'running') returning id`, [name]);
