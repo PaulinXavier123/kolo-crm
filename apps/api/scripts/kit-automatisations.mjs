@@ -5,7 +5,7 @@
 
 const APP = process.env.KIT_APP_URL ?? 'https://paulinxavier123.github.io/kolo-crm';
 const URL = {
-  audit: `${APP}/p/audit-offert/`, offres: `${APP}/p/nos-offres/`, lettre: `${APP}/p/le-regard-strategique/`,
+  app: APP, audit: `${APP}/p/audit-offert/`, offres: `${APP}/p/nos-offres/`, lettre: `${APP}/p/le-regard-strategique/`,
   rdv: `${APP}/reserver/audit-kolo/`, wa: 'https://wa.me/2250749623233', site: 'https://kolobrandstudio.netlify.app/',
 };
 const WA_TXT = 'Vous préférez WhatsApp ? Écrivez-nous au +225 07 49 62 32 33.';
@@ -189,6 +189,11 @@ const CAMPAIGNS = [
     'Avant de lancer, vérifiez que votre marque est prête : audit offert aux 10 premières entreprises inscrites en mars.', 'dirigeante'),
 ];
 
+// ——— Offres du site, secteurs, page de liens, promotions par offre (voir kit-offres.mjs) ———
+import { kitOffres } from './kit-offres.mjs';
+const K = kitOffres({ URL, P, photo, hello, sign, img, btn, txt, WA_TXT, mail });
+TEMPLATES.push(...K.TEMPLATES); FORMS.push(...K.FORMS); PAGES.push(...K.PAGES); WORKFLOWS.push(...K.WORKFLOWS); LISTS.push(...K.LISTS); CAMPAIGNS.push(...K.CAMPAIGNS);
+
 // ——— Génération SQL ———
 let n = 0;
 const lit = (s) => { const tag = `$k${++n}$`; if (String(s).includes(tag)) throw new Error('tag'); return `${tag}${s}${tag}`; };
@@ -212,6 +217,8 @@ for (const [name, desc] of LISTS) out.push(`  insert into lists (workspace_id, n
 for (const t of TEMPLATES) out.push(`  insert into email_templates (workspace_id, name, channel, category, subject, blocks, transactional) select ws, ${lit(t.name)}, 'email', ${lit(t.category)}, ${lit(t.subject)}, ${json(t.blocks)}, ${!!t.transactional} where not exists (select 1 from email_templates where workspace_id=ws and name=${lit(t.name)});`);
 for (const f of FORMS) out.push(`  insert into forms (workspace_id, name, slug, fields, list_id, consent_text, success_message) select ws, ${lit(f.name)}, ${lit(f.slug)}, ${json(f.fields)}, ${f.list ? `(select id from lists where workspace_id=ws and name=${lit(f.list)} limit 1)` : 'null'}, ${lit(f.consent)}, ${lit(f.success)} where not exists (select 1 from forms where slug=${lit(f.slug)});`);
 for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, title, slug, status, published_at, blocks, seo) select ws, ${lit(p.title)}, ${lit(p.slug)}, 'published', now(), ${json(p.blocks)}, ${json(p.seo)} where not exists (select 1 from landing_pages where slug=${lit(p.slug)});`);
+// Ancienne version de « Nos accompagnements » remplacée par les vraies offres, seulement si personne ne l'a modifiée.
+out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 out.push(`  insert into booking_pages (workspace_id, slug, title, owner_id, duration_min) select ws, 'audit-kolo', 'Audit de marque offert (30 min)', adm, 30 where not exists (select 1 from booking_pages where slug='audit-kolo');`);
 out.push(`  insert into coupons (workspace_id, code, kind, value) select ws, 'KOLOANNIV', 'percent', 10 where not exists (select 1 from coupons where workspace_id=ws and code='KOLOANNIV');`);
 out.push(`  insert into segments (workspace_id, name, definition) select ws, 'Prospects chauds (score ≥ 40)', ${json({ op: 'and', rules: [{ field: 'score', operator: 'gt', value: 39 }, { field: 'status', operator: 'neq', value: 'customer' }] })} where not exists (select 1 from segments where workspace_id=ws and name='Prospects chauds (score ≥ 40)');`);
@@ -225,7 +232,7 @@ for (const w of WORKFLOWS) {
 for (const c of CAMPAIGNS) {
   out.push(`  IF NOT EXISTS (select 1 from campaigns where workspace_id=ws and name=${lit(c.name)}) AND ${lit(c.at)}::timestamptz > now() THEN`);
   out.push(`    ts := ${lit(c.at)}::timestamptz;`);
-  out.push(`    insert into campaigns (workspace_id, name, channel, status, subject, sender_name, blocks, audience, scheduled_at, created_by) values (ws, ${lit(c.name)}, 'email', 'scheduled', ${lit(c.subject)}, 'Kolo Brand Studio', ${json(c.blocks)}, jsonb_build_object('list_ids', jsonb_build_array((select id from lists where workspace_id=ws and name='Newsletter — Le Regard Stratégique' limit 1)), 'segment_ids', '[]'::jsonb), ts, adm) returning id into cid;`);
+  out.push(`    insert into campaigns (workspace_id, name, channel, status, subject, sender_name, blocks, audience, scheduled_at, created_by) values (ws, ${lit(c.name)}, 'email', 'scheduled', ${lit(c.subject)}, 'Kolo Brand Studio', ${json(c.blocks)}, jsonb_build_object('list_ids', (select coalesce(jsonb_agg(id), '[]'::jsonb) from lists where workspace_id=ws and name = any(array[${(c.lists ?? ['Newsletter — Le Regard Stratégique']).map(lit).join(', ')}])), 'segment_ids', '[]'::jsonb), ts, adm) returning id into cid;`);
   out.push(`    insert into jobs (queue, name, data, job_key, run_at, max_attempts, backoff_ms) values ('messaging', 'campaign', jsonb_build_object('campaignId', cid), 'campaign-' || cid || '-' || (extract(epoch from ts) * 1000)::bigint, ts, 5, 5000) on conflict (job_key) do nothing;`);
   out.push(`  END IF;`);
 }

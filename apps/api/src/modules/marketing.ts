@@ -145,6 +145,7 @@ export async function marketingRoutes(app: FastifyInstance) {
   // Formulaire public : anti-spam (pot de miel + limitation par IP + délai), consentement, création/MAJ contact, liste, automatisation.
   app.post('/public/forms/:slug', { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } }, async (req, rep) => {
     const slug = (req.params as any).slug; const page = (req.query as any)?.page;
+    const src = String((req.query as any)?.src ?? '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || null; // réseau d'origine du lien
     const f = await one<any>(`select id, workspace_id, fields, list_id, success_message, redirect_url, consent_text from forms where slug=$1 and status='active'`, [slug]);
     if (!f) throw notFound('Formulaire');
     const body = (req.body ?? {}) as Record<string, any>;
@@ -154,13 +155,15 @@ export async function marketingRoutes(app: FastifyInstance) {
     for (const fd of (f.fields ?? []) as any[]) if (fd.required && !String(body[fd.key] ?? '').trim()) throw badRequest(`Champ obligatoire : ${fd.label ?? fd.key}`);
     const consent = body.consent === 'yes' || body.consent === true || body.consent === 'on';
     const data = Object.fromEntries(Object.entries(body).filter(([k]) => k !== 'website_url_hp').map(([k, v]) => [k.slice(0, 60), String(v).slice(0, 2000)]));
+    if (src) data.source_reseau = src;
     const contactId = await tx(async (c) => {
       const ct = await one<any>(`update contacts set first_name=coalesce(first_name,$3), last_name=coalesce(last_name,$4), phone=coalesce(phone,$5), email_consent = email_consent or $6, last_interaction_at=now()
           where id = (select id from contacts where workspace_id=$1 and email=$2 and archived_at is null order by created_at limit 1) returning id`, [f.workspace_id, email, data.first_name ?? null, data.last_name ?? null, data.phone ?? null, consent], c)
         ?? await one<any>(`insert into contacts (workspace_id, email, first_name, last_name, phone, source, email_consent, last_interaction_at) values ($1,$2,$3,$4,$5,$6,$7,now()) returning id`,
-          [f.workspace_id, email, data.first_name ?? null, data.last_name ?? null, data.phone ?? null, `formulaire:${slug}`, consent], c);
+          [f.workspace_id, email, data.first_name ?? null, data.last_name ?? null, data.phone ?? null, `formulaire:${slug}${src ? ` · ${src}` : ''}`, consent], c);
       // Réponses utiles à la qualification (entreprise, besoin, budget) : recopiées sur la fiche contact, sans écraser ce qui existe.
-      const extra = Object.fromEntries(['company', 'need', 'budget', 'sector'].filter((k) => data[k]).map((k) => [k, data[k]]));
+      const extra: Record<string, string> = Object.fromEntries(['company', 'need', 'budget', 'sector'].filter((k) => data[k]).map((k) => [k, data[k]]));
+      if (src) extra.source_reseau = src;
       if (Object.keys(extra).length) await q(`update contacts set attributes = $2::jsonb || coalesce(attributes, '{}'::jsonb) where id=$1`, [ct.id, extra], c);
       await q(`insert into form_submissions (workspace_id, form_id, contact_id, data, ip) values ($1,$2,$3,$4,$5)`, [f.workspace_id, f.id, ct.id, data, req.ip], c);
       await q(`update forms set submissions_count = submissions_count + 1 where id=$1`, [f.id], c);
@@ -188,7 +191,8 @@ export async function marketingRoutes(app: FastifyInstance) {
     const p = await one<any>(`select id, workspace_id, title, slug, blocks, seo from landing_pages where slug=$1 and status='published'`, [(req.params as any).slug]);
     if (!p) throw notFound('Page');
     q(`update landing_pages set views = views + 1 where id=$1`, [p.id]).catch(() => {});
-    return { title: p.seo?.title ?? p.title, html: landingHtml(p, config.API_PUBLIC_URL) };
+    const qs = req.query as any;
+    return { title: p.seo?.title ?? p.title, html: landingHtml(p, config.API_PUBLIC_URL, qs?.src ?? qs?.utm_source) };
   });
   app.get('/p/:slug', async (req, rep) => {
     if (config.CROSS_SITE) return rep.redirect(publicPageUrl((req.params as any).slug), 302);
@@ -196,7 +200,7 @@ export async function marketingRoutes(app: FastifyInstance) {
     if (!p) return rep.code(404).type('text/html').send('<h1>Page introuvable</h1>');
     q(`update landing_pages set views = views + 1 where id=$1`, [p.id]).catch(() => {});
     rep.header('content-type', 'text/html; charset=utf-8').header('cache-control', 'public, max-age=60');
-    return landingHtml(p, '');
+    return landingHtml(p, '', (req.query as any)?.src ?? (req.query as any)?.utm_source);
   });
 
   // Réservation publique de rendez-vous.

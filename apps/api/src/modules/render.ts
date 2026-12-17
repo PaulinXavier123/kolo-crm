@@ -77,20 +77,29 @@ ${qd.terms ? `<h3>Conditions</h3><p>${esc(qd.terms).replace(/\n/g, '<br>')}</p>`
 <p style="margin-top:48px;color:#6B7280;font-size:12px">Kolo Brand Studio — Votre marque, visible et rentable.</p></body></html>`;
 }
 
-export function landingHtml(p: any, apiBase: string) {
+const list = (a: any, max: number): any[] => (Array.isArray(a) ? a.slice(0, max) : []);
+// src : provenance de la visite (?utm_source= ou ?src= sur le lien partagé), transmise au formulaire pour mesurer chaque réseau.
+export function landingHtml(p: any, apiBase: string, src?: string) {
+  const from = src ? `&src=${encodeURIComponent(String(src).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40))}` : '';
   const blocks = (p.blocks ?? []).map((b: any) => {
     switch (b.type) {
       case 'hero': return `<section class="hero"><div><h1>${esc(b.title)}</h1><p>${esc(b.subtitle)}</p>${b.cta ? `<a class="btn" href="${esc(safeUrl(b.ctaHref ?? '#form'))}">${esc(b.cta)}</a>` : ''}</div>${b.image ? `<img src="${esc(safeUrl(b.image))}" alt="${esc(b.title)}" width="560" height="420" fetchpriority="high">` : ''}</section>`;
       case 'text': return `<section class="text"><h2>${esc(b.title ?? '')}</h2><p>${esc(b.text ?? '').replace(/\n/g, '<br>')}</p></section>`;
       case 'image': return `<section><img src="${esc(safeUrl(b.url))}" alt="${esc(b.alt)}" loading="lazy" width="1100" height="600"></section>`;
       case 'video': return `<section><a href="${esc(safeUrl(b.href))}" class="btn ghost">▶ ${esc(b.label ?? 'Voir la vidéo')}</a></section>`;
-      case 'form': return `<section id="form" class="form"><h2>${esc(b.title ?? 'Contactez-nous')}</h2><form method="post" action="${apiBase}/public/forms/${esc(b.formSlug)}?page=${esc(p.slug)}">
+      case 'form': return `<section id="form" class="form"><h2>${esc(b.title ?? 'Contactez-nous')}</h2><form method="post" action="${apiBase}/public/forms/${esc(b.formSlug)}?page=${esc(p.slug)}${esc(from)}">
         <input name="first_name" placeholder="Prénom" required><input name="last_name" placeholder="Nom"><input type="email" name="email" placeholder="E-mail professionnel" required><input name="phone" placeholder="Téléphone (WhatsApp)">
         ${(Array.isArray(b.extra) ? b.extra : []).slice(0, 6).map((x: any) => { const n = String(x.name ?? '').replace(/[^a-z_]/g, '').slice(0, 30); if (!n) return '';
           return Array.isArray(x.options) ? `<select name="${n}" aria-label="${esc(x.label)}"${x.required ? ' required' : ''}><option value="">${esc(x.label)}</option>${x.options.slice(0, 12).map((o: any) => `<option>${esc(o)}</option>`).join('')}</select>`
             : `<input name="${n}" placeholder="${esc(x.label)}"${x.required ? ' required' : ''}>`; }).join('')}
         <input name="website_url_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" value="yes" required> ${esc(b.consent ?? "J'accepte d'être recontacté(e) par Kolo Brand Studio.")}</label><button class="btn">${esc(b.cta ?? 'Envoyer')}</button></form></section>`;
+      case 'features': return `<section><h2>${esc(b.title ?? '')}</h2><div class="grid">${list(b.items, 9).map((x: any) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text ?? '').replace(/\n/g, '<br>')}</p></div>`).join('')}</div></section>`;
+      case 'offers': return `<section id="offres"><h2>${esc(b.title ?? 'Nos offres')}</h2>${b.text ? `<p class="lead">${esc(b.text)}</p>` : ''}<div class="grid">${list(b.items, 6).map((x: any) => `<div class="card${x.badge ? ' star' : ''}">${x.badge ? `<span class="badge">${esc(x.badge)}</span>` : ''}<h3>${esc(x.name)}</h3><p class="price">${esc(x.price ?? '')}<small>${esc(x.period ?? '')}</small></p><ul>${list(x.points, 8).map((pt: any) => `<li>${esc(pt)}</li>`).join('')}</ul>${x.cta ? `<a class="btn" href="${esc(safeUrl(x.href ?? '#form'))}">${esc(x.cta)}</a>` : ''}</div>`).join('')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
+      case 'faq': return `<section><h2>${esc(b.title ?? 'Questions fréquentes')}</h2>${list(b.items, 12).map((x: any) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a ?? '').replace(/\n/g, '<br>')}</p></details>`).join('')}</section>`;
+      case 'links': return `<section class="links">${b.title ? `<h2>${esc(b.title)}</h2>` : ''}${list(b.items, 20).map((x: any) => `<a class="btn${x.ghost ? ' ghost' : ''}" href="${esc(safeUrl(x.href))}">${esc(x.label)}</a>`).join('')}</section>`;
+      case 'cta': return `<section class="cta"><h2>${esc(b.title ?? '')}</h2>${b.text ? `<p>${esc(b.text)}</p>` : ''}<a class="btn" href="${esc(safeUrl(b.href ?? '#form'))}">${esc(b.cta ?? 'Je me lance')}</a></section>`;
+      case 'testimonial': return `<section class="text"><blockquote>« ${esc(b.quote ?? '')} »</blockquote><p>${esc(b.author ?? '')}</p></section>`;
       default: return '';
     }
   }).join('\n');
@@ -100,6 +109,9 @@ export function landingHtml(p: any, apiBase: string) {
 <style>body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#0A0A0A}section{max-width:1100px;margin:0 auto;padding:56px 24px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .hero h1{font-size:44px;line-height:1.1;margin:0 0 16px}.hero p{font-size:18px;color:#374151}img{max-width:100%;height:auto;border-radius:20px}.btn{display:inline-block;background:#0A0A0A;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:600;text-decoration:none;font-size:16px;cursor:pointer}
 .ghost{background:#E4E8F6;color:#0A0A0A}.form form{display:grid;gap:12px;max-width:520px}.form input,.form select{padding:14px;border:1px solid #E4E8F6;border-radius:12px;font:inherit;background:#fff}.consent{font-size:13px;color:#374151}
-.text{background:#F5F6F8;border-radius:24px}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}}</style></head><body>${blocks}
+.text{background:#F5F6F8;border-radius:24px}h2{font-size:30px;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.card{border:1px solid #E4E8F6;border-radius:20px;padding:24px;background:#fff;position:relative}
+.card h3{margin:0 0 8px;font-size:20px}.card p{color:#374151;line-height:1.6}.card ul{padding-left:18px;line-height:1.7;color:#374151}.star{background:#E4E8F6;border-color:#0A0A0A}.badge{position:absolute;top:-12px;left:24px;background:#0A0A0A;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px}
+.price{font-size:26px;font-weight:600;color:#0A0A0A!important;margin:8px 0}.price small{font-size:14px;font-weight:400;color:#6B7280}.lead,.note{color:#374151;max-width:760px}.note{font-size:14px;margin-top:20px}
+details{border-bottom:1px solid #E4E8F6;padding:16px 0}summary{font-weight:600;cursor:pointer}.links{max-width:520px;display:grid;gap:12px;text-align:center}.cta{background:#DCEBE4;border-radius:24px;text-align:center}blockquote{font-size:20px;margin:0 0 8px}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}}</style></head><body>${blocks}
 <footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio — Votre marque, visible et rentable.</footer></body></html>`;
 }

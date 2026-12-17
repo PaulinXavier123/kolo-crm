@@ -11,7 +11,9 @@ export default function PublicPage() {
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
     if (!slug || slug === '_') return;
-    fetch(apiUrl(`/public/pages/${encodeURIComponent(slug)}`))
+    // Provenance du lien (?utm_source=facebook ou ?src=facebook) : transmise au formulaire pour savoir quel réseau rapporte.
+    const sp = new URLSearchParams(window.location.search); const src = sp.get('utm_source') ?? sp.get('src');
+    fetch(apiUrl(`/public/pages/${encodeURIComponent(slug)}${src ? `?src=${encodeURIComponent(src)}` : ''}`))
       .then(async (r) => (r.ok ? setPage(await r.json()) : setErr('Cette page n’existe pas ou n’est plus publiée.')))
       .catch(() => setErr('Service momentanément indisponible. Réessayez dans un instant.'));
   }, [slug]);

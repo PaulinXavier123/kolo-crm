@@ -17,6 +17,6 @@ export default function PagePanel({ id, row }: { id: string; row: any }) {
     <p className="mb-4 text-sm">{row.views ?? 0} vues · {row.conversions ?? 0} conversions</p>
     <div className="flex gap-2">{row.status === 'published' ? <Button variant="ghost" onClick={() => act('unpublish')}>Dépublier</Button> : <Button onClick={() => act('publish')}>Publier</Button>}
       <a href={pageHref(row.slug)} target="_blank" rel="noopener"><Button variant="ghost">Voir la page</Button></a></div>
-    <p className="mt-4 text-xs text-muted">Blocs disponibles : hero, text, image, video, form, features, testimonial, cta. Modifiez-les dans « Paramètres avancés ».</p>
+    <p className="mt-4 text-xs text-muted">Blocs disponibles : hero, text, image, video, form, features, offers (tarifs), faq, links (liens), testimonial, cta. Modifiez-les dans « Paramètres avancés ».</p>
   </Card>;
 }
