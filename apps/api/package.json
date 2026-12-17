@@ -1,0 +1,44 @@
+{
+  "name": "@kolo/api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "worker": "tsx src/workers/index.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "seed": "tsx src/db/seed.ts",
+    "test": "vitest run",
+    "build": "echo 'API exécutée via tsx (pas de transpilation nécessaire)'",
+    "restore": "tsx src/db/restore.ts",
+    "test:unit": "vitest run test/unit.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@fastify/compress": "^9.4.2",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "argon2": "^0.45.3",
+    "bullmq": "^6.7.15",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

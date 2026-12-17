@@ -1,0 +1,29 @@
+{
+  "name": "kolo-crm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KOLO CRM — Toutes vos relations clients. Un seul espace.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:worker": "npm run worker -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "migrate": "npm run migrate -w apps/api",
+    "seed": "npm run seed -w apps/api",
+    "test": "npm test -w apps/api",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "seed:demo": "npm run seed -w apps/api -- --demo",
+    "reset:demo": "bash scripts/reset-demo.sh",
+    "restore": "npm run restore -w apps/api --",
+    "start:api": "npm run start -w apps/api",
+    "start:web": "npm run start -w apps/web",
+    "typecheck": "tsc --noEmit -p apps/api && tsc --noEmit -p apps/web",
+    "test:lent": "node scripts/test-reseau-lent.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

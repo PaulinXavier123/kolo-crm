@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_DB: kolo_crm, POSTGRES_USER: kolo, POSTGRES_PASSWORD: kolo_dev_pw }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    env: { NODE_ENV: test }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit -p apps/api
+      - run: npx tsc --noEmit -p apps/web
+      - run: npm run migrate && npm run seed:demo
+      - name: Démarrer l'API
+        run: (npm run dev:api > api.log 2>&1 &) && npx -y wait-on -t 60000 http://localhost:4000/health
+      - run: npm test
+      - run: npm run build -w apps/web
+      - run: npm audit --omit=dev --audit-level=critical

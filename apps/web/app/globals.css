@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Charte Kolo Brand Studio : noir et blanc comme base, lavande / rose / sauge en accents mesurés. */
+@theme {
+  --color-ink: #0A0A0A;
+  --color-paper: #FFFFFF;
+  --color-lavande: #E4E8F6;
+  --color-rose: #F1E5E9;
+  --color-sauge: #DCEBE4;
+  --color-mist: #F5F6F8;
+  --color-line: #E7E8EC;
+  --color-muted: #5E6270;
+  --color-danger: #B42318;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 14px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); font-weight: 400; }
+h1, h2, h3, strong, th { font-weight: 600; }
+*:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+
+/* Squelettes de chargement (règle 1) */
+.skeleton { background: linear-gradient(90deg, #F0F1F4 0%, #F7F8FA 50%, #F0F1F4 100%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: 8px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } * { transition: none !important; } }
+
+.scroll-thin { scrollbar-width: thin; }

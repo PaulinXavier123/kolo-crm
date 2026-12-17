@@ -1,0 +1,15 @@
+00:03  Étape 1 — Connexion sécurisée : mot de passe Argon2id, code à usage unique et double authentification
+00:09  Étape 2 — Tableau de bord : ventes, marketing et service client en un coup d’œil
+00:21  Étape 3 — Recherche globale (Ctrl K) : contacts, entreprises, opportunités, tickets
+00:26  Étape 4 — Contacts : recherche, filtres, tri, import et export
+00:46  Étape 5 — Pipeline commercial : glissez une opportunité d’une étape à l’autre
+00:56  Étape 6 — Prévisions : montant pondéré, ventes gagnées et perdues, par commercial
+01:05  Étape 7 — Segments dynamiques : conditions ET / OU / NON, aperçu immédiat
+01:11  Étape 8 — Campagnes e-mail, SMS et WhatsApp
+01:25  Étape 9 — Automatisations : déclencheurs, conditions, délais, e-mails, tâches, webhooks
+01:32  Étape 10 — Landing page publique : le formulaire crée le contact et lance le scénario
+01:43  Étape 11 — Boîte de réception unique : WhatsApp, e-mail, chat web, Instagram
+01:54  Étape 12 — Service client : tickets, priorités, SLA et base de connaissances
+01:59  Étape 13 — Analytics : performances par commercial, source et prestation
+02:05  Étape 14 — Assistant IA : données personnelles masquées, validation humaine (ici sans clé IA : réponse type)
+02:15  Étape 15 — Intégrations : e-mail, SMS Orange, WhatsApp, CinetPay, IA — testables et remplaçables

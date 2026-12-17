@@ -1,0 +1,61 @@
+// Client HTTP unique : cookie de session httpOnly + jeton CSRF en en-tête pour toute écriture.
+let csrf = '';
+export const setCsrf = (t: string) => { csrf = t; };
+export const getCsrf = () => csrf;
+
+export class ApiError extends Error {
+  constructor(message: string, public status: number, public details?: { path: string; message: string }[]) { super(message); }
+}
+
+type Opts = { method?: string; body?: unknown; signal?: AbortSignal };
+
+export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
+  const method = opts.method ?? (opts.body !== undefined ? 'POST' : 'GET');
+  const isForm = typeof FormData !== 'undefined' && opts.body instanceof FormData;
+  const headers: Record<string, string> = {};
+  if (opts.body !== undefined && !isForm) headers['content-type'] = 'application/json';
+  if (method !== 'GET') headers['x-csrf-token'] = csrf;
+  const res = await fetch(`/api/v1${path}`, {
+    method, headers, credentials: 'same-origin', signal: opts.signal,
+    body: opts.body === undefined ? undefined : isForm ? (opts.body as FormData) : JSON.stringify(opts.body),
+  });
+  if (res.status === 401 && !path.startsWith('/auth/')) {
+    if (typeof window !== 'undefined' && !location.pathname.startsWith('/login')) location.href = `/login?next=${encodeURIComponent(location.pathname)}`;
+    throw new ApiError('Session expirée', 401);
+  }
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({} as any));
+    throw new ApiError(j.message || `Erreur ${res.status}`, res.status, j.details);
+  }
+  if (res.status === 204) return undefined as T;
+  const ct = res.headers.get('content-type') ?? '';
+  return (ct.includes('json') ? res.json() : res.text()) as Promise<T>;
+}
+
+export const qs = (o: Record<string, unknown>) => {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== null && v !== '') p.set(k, String(v));
+  const s = p.toString(); return s ? `?${s}` : '';
+};
+
+/** Flux SSE de l'assistant IA : appelle onToken pour chaque fragment reçu (règle 13). */
+export async function streamAI(body: Record<string, unknown>, onToken: (t: string) => void, signal?: AbortSignal) {
+  const res = await fetch('/api/v1/ai/stream', {
+    method: 'POST', credentials: 'same-origin', signal,
+    headers: { 'content-type': 'application/json', 'x-csrf-token': csrf }, body: JSON.stringify(body),
+  });
+  if (!res.ok || !res.body) { const j = await res.json().catch(() => ({} as any)); throw new ApiError(j.message || 'IA indisponible', res.status); }
+  const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n\n')) >= 0) {
+      const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+      const line = chunk.split('\n').find((l) => l.startsWith('data: ')); if (!line) continue;
+      const d = JSON.parse(line.slice(6));
+      if (d.error) throw new ApiError(d.error, 500);
+      if (d.t) onToken(d.t);
+    }
+  }
+}
