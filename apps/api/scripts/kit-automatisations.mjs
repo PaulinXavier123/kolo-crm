@@ -13,80 +13,86 @@ const WA_TXT = 'Vous préférez WhatsApp ? Écrivez-nous au +225 07 49 62 32 33.
 const photo = (id, fmt = 'jpg') => `https://images.unsplash.com/photo-${id}?w=1120&fm=${fmt}&q=70`;
 const P = { atelier: '1552664730-d307ca884978', equipe: '1522202176988-66273c2fd55f', reunion: '1542744173-8e7e53415bb0', dirigeante: '1573497019940-1c28c88b4f3e', echange: '1556761175-5973dc0f32e7', collegues: '1600880292203-757bb62b4baf' };
 
+import { readFileSync } from 'node:fs';
+const URL_ = globalThis.URL;
+
 // ——— Blocs d'e-mail ———
 const hello = { type: 'heading', text: 'Bonjour {{contact.first_name|à vous}},' };
 const sign = [{ type: 'divider' }, { type: 'text', text: 'L’équipe Kolo Brand Studio\nVotre marque, visible et rentable.' }];
 const img = (k, alt) => ({ type: 'image', url: photo(P[k]), alt });
 const btn = (label, href) => ({ type: 'button', label, href });
+// Bouton vert #0D6B4E : réservé à l’action principale de conversion (la demande d’audit gratuit), selon le brand book.
+const btnA = (label, href) => ({ type: 'button', label, href, audit: true });
 const txt = (text) => ({ type: 'text', text });
 
 const TEMPLATES = [
-  { name: 'Audit — demande reçue', category: 'Transactionnel', transactional: true, subject: 'Votre demande d’audit de marque est bien reçue', blocks: [hello,
-    txt('Merci ! Votre demande d’audit est bien arrivée chez Kolo Brand Studio. Chaque mois, nous offrons cet audit aux 10 premières entreprises inscrites : votre place est réservée pour les prochains jours.'),
+  { name: 'Audit — demande reçue', category: 'Transactionnel', transactional: true, subject: 'Votre demande d’audit gratuit est bien reçue', blocks: [hello,
+    txt('Merci. Votre demande d’audit gratuit est bien arrivée chez Kolo Brand Studio. Chaque mois, cet audit est réservé aux 10 premières entreprises inscrites : les places sont attribuées dans l’ordre d’arrivée.'),
     img('atelier', 'Atelier de stratégie de marque chez Kolo Brand Studio'),
-    txt('Comment se passe l’audit :\n1. Un échange de 30 minutes, en visio ou à nos bureaux d’Abidjan.\n2. Nous analysons votre positionnement, votre identité visuelle et votre présence en ligne.\n3. Vous repartez avec 3 priorités concrètes, classées selon leur effet sur vos ventes.'),
-    btn('Choisir mon créneau', URL.rdv), txt(WA_TXT), ...sign] },
-  { name: 'Audit — choisissez votre créneau (J+2)', category: 'Prospection', subject: '{{contact.first_name|Votre audit}} : il ne reste qu’à choisir votre créneau', blocks: [hello,
-    txt('Vous avez demandé votre audit de marque offert. Il ne reste qu’une étape : choisir le moment qui vous arrange (30 minutes).'),
-    txt('Pour en tirer le maximum, préparez :\n• l’adresse de votre site ou de vos pages (Facebook, Instagram, LinkedIn) ;\n• votre logo et un ou deux supports que vous utilisez déjà ;\n• la question qui vous empêche d’avancer aujourd’hui.'),
-    img('equipe', 'Équipe au travail sur une stratégie de marque'), btn('Je réserve mon créneau', URL.rdv), txt(WA_TXT), ...sign] },
-  { name: 'Audit — dernières places du mois (J+5)', category: 'Prospection', subject: 'Dernières places d’audit offert ce mois-ci', blocks: [hello,
-    txt('Votre audit offert vous attend toujours, mais les 10 places du mois partent vite. Ensuite, il faudra attendre le mois prochain.'),
-    txt('Pourquoi 30 minutes suffisent : nous repérons ce qui freine votre marque (message flou, image incohérente, canaux mal choisis) et ce qu’il faut corriger en premier.'),
-    img('echange', 'Échange de conseil en stratégie de marque'), btn('Je réserve avant la fin du mois', URL.rdv),
-    txt('Ce n’est pas le bon moment ? Répondez simplement à cet e-mail pour nous le dire.'), ...sign] },
-  { name: 'Rendez-vous — confirmation', category: 'Transactionnel', transactional: true, subject: 'C’est noté : votre rendez-vous avec Kolo Brand Studio', blocks: [hello,
+    txt('Comment se passe l’audit :\n1. Vous nous envoyez le lien de votre page Facebook, Instagram ou de votre site.\n2. Nous analysons votre présence en ligne : message, visuels, régularité, moyens de contact.\n3. Nous vous présentons vos priorités lors d’un échange de 30 minutes, en visio, sur WhatsApp ou à Abidjan.\nSans engagement.'),
+    btnA('Choisir mon créneau', URL.rdv), txt(WA_TXT), ...sign] },
+  { name: 'Audit — choisissez votre créneau (J+2)', category: 'Prospection', subject: '{{contact.first_name|Votre audit}} : il reste à choisir votre créneau', blocks: [hello,
+    txt('Vous avez demandé votre audit gratuit. Il reste une étape : choisir le moment de l’échange (30 minutes).'),
+    txt('Pour que l’échange vous soit utile, préparez :\n• le lien de votre site ou de vos pages (Facebook, Instagram, LinkedIn) ;\n• votre logo et un ou deux supports que vous utilisez déjà ;\n• la question qui vous bloque aujourd’hui.'),
+    img('equipe', 'Équipe au travail sur une stratégie de marque'), btnA('Je réserve mon créneau', URL.rdv), txt(WA_TXT), ...sign] },
+  { name: 'Audit — dernières places du mois (J+5)', category: 'Prospection', subject: 'Votre audit gratuit du mois vous attend toujours', blocks: [hello,
+    txt('Votre audit gratuit n’est pas encore planifié. Les 10 places du mois sont attribuées dans l’ordre des réservations ; après, la prochaine session ouvre le mois suivant.'),
+    txt('Ce que nous regardons en 30 minutes : un message difficile à comprendre, une image qui change d’un support à l’autre, des moyens de contact peu visibles. Vous repartez avec ce qu’il faut corriger en premier.'),
+    img('echange', 'Échange de conseil en stratégie de marque'), btnA('Je réserve mon audit', URL.rdv),
+    txt('Ce n’est pas le bon moment ? Répondez à cet e-mail pour nous le dire.'), ...sign] },
+  { name: 'Rendez-vous — confirmation', category: 'Transactionnel', transactional: true, subject: 'Votre rendez-vous avec Kolo Brand Studio est confirmé', blocks: [hello,
     txt('Votre rendez-vous « {{event.title|Audit de marque}} » est confirmé pour le {{event.startLabel|créneau choisi}} (heure d’Abidjan).'),
-    txt('Pour préparer l’échange :\n• l’adresse de votre site ou de vos réseaux sociaux ;\n• votre logo et vos supports actuels ;\n• vos objectifs pour les 6 prochains mois.'),
-    img('reunion', 'Rendez-vous de conseil'), txt('Un empêchement ? Prévenez-nous sur WhatsApp au +225 07 49 62 32 33 : nous trouverons un autre créneau.'), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
-  { name: 'Lettre — bienvenue et 7 erreurs de marque', category: 'Lettre', subject: 'Bienvenue ! Les 7 erreurs de marque qui coûtent des clients', blocks: [hello,
-    txt('Bienvenue dans Le Regard Stratégique, la lettre de Kolo Brand Studio : une analyse, une méthode et un cas concret pour rendre votre marque visible et rentable.'),
-    txt('Comme promis, voici les 7 erreurs que nous rencontrons le plus souvent :\n1. Vouloir parler à tout le monde : un message pour tous ne convainc personne.\n2. Changer de style à chaque publication : sans cohérence, on ne vous reconnaît pas.\n3. Confondre logo et marque : la marque, c’est la promesse que vos clients retiennent.\n4. Publier sans objectif : chaque contenu doit mener vers une offre ou une prise de contact.\n5. Ignorer les avis et commentaires : la réputation se construit aussi dans les réponses.\n6. Répondre trop tard sur WhatsApp : un prospect qui attend est un prospect perdu.\n7. Ne rien mesurer : sans chiffres, impossible de savoir ce qui rapporte.'),
-    img('collegues', 'Équipe qui travaille sur sa marque'), txt('Laquelle vous parle le plus ? Répondez à cet e-mail : nous lisons toutes les réponses.'),
-    btn('Découvrir nos accompagnements', URL.offres), ...sign] },
+    txt('Pour préparer l’échange :\n• le lien de votre site ou de vos réseaux sociaux ;\n• votre logo et vos supports actuels ;\n• vos objectifs pour les 6 prochains mois.'),
+    img('reunion', 'Rendez-vous de conseil'), txt('Un empêchement ? Prévenez-nous sur WhatsApp : nous trouverons un autre créneau.'), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
+  { name: 'Lettre — bienvenue et 7 erreurs de marque', category: 'Lettre', subject: 'Bienvenue : les 7 erreurs de marque qui coûtent des clients', blocks: [hello,
+    txt('Bienvenue dans Le Regard Stratégique, la lettre de Kolo Brand Studio. Une fois par mois : une analyse, une méthode et un cas concret pour rendre votre marque claire, visible et rentable.'),
+    txt('Notre conviction tient en deux phrases : une marque claire attire. Une marque suivie vend.'),
+    txt('Voici les 7 erreurs que nous rencontrons le plus souvent :\n1. Vouloir parler à tout le monde : un message pour tous ne convainc personne.\n2. Changer de style à chaque publication : sans cohérence, on ne vous reconnaît pas.\n3. Confondre logo et marque : la marque, c’est la promesse que vos clients retiennent.\n4. Publier sans objectif : chaque contenu doit mener vers une offre ou une prise de contact.\n5. Laisser les avis et commentaires sans réponse : la réputation se construit aussi dans les réponses.\n6. Répondre tard sur WhatsApp : un prospect qui attend finit souvent par aller voir ailleurs.\n7. Ne rien mesurer : sans chiffres, impossible de savoir ce qui rapporte.'),
+    img('collegues', 'Équipe qui travaille sur sa marque'), txt('Laquelle vous concerne le plus ? Répondez à cet e-mail : nous lisons toutes les réponses.'),
+    btn('Voir nos accompagnements', URL.offres), ...sign] },
   { name: 'Lettre — positionnement en 3 questions (J+3)', category: 'Lettre', subject: 'Votre positionnement tient-il en une phrase ?', blocks: [hello,
     txt('Un positionnement clair se résume en une phrase. Pour l’écrire, répondez à trois questions :'),
-    txt('1. Pour qui ? Le client que vous servez le mieux, décrit précisément.\n2. Quel problème résolvez-vous mieux que les autres ?\n3. Pourquoi vous croire ? Une preuve : résultat, chiffre, témoignage, expérience.'),
-    txt('Exemple : « Nous aidons les PME ivoiriennes à transformer leur présence en ligne en demandes de devis, grâce à une méthode testée sur plus de 30 marques. »'),
-    img('dirigeante', 'Dirigeante qui définit le positionnement de sa marque'), txt('Vous hésitez sur une des trois réponses ? C’est exactement ce que nous travaillons pendant l’audit offert.'),
-    btn('Faire le point avec un expert', URL.audit), ...sign] },
+    txt('1. Pour qui ? Le client que vous servez le mieux, décrit précisément.\n2. Quel problème résolvez-vous mieux que les autres ?\n3. Pourquoi vous croire ? Une preuve vérifiable : une référence client, un résultat mesuré et daté, une expérience.'),
+    txt('Exemple : « Nous aidons les restaurants d’Abidjan à remplir leur salle en semaine, avec des contenus réguliers et des réservations par WhatsApp. » Pour qui, quel problème, comment : tout y est.'),
+    img('dirigeante', 'Dirigeante qui définit le positionnement de sa marque'), txt('Une des trois réponses vous pose problème ? C’est précisément ce que nous regardons pendant l’audit gratuit.'),
+    btnA('Je demande mon audit gratuit', URL.audit), ...sign] },
   { name: 'Lettre — votre audit offert (J+7)', category: 'Lettre', subject: '30 minutes pour savoir quoi corriger en premier sur votre marque', blocks: [hello,
-    txt('Depuis une semaine, vous recevez nos méthodes. Passons à votre cas : chaque mois, nous offrons un audit de marque aux 10 premières entreprises inscrites.'),
-    txt('En 30 minutes, vous obtenez :\n• un regard extérieur sur votre positionnement et votre image ;\n• l’analyse de vos réseaux sociaux et de votre site ;\n• 3 priorités concrètes, classées selon leur effet sur vos ventes.'),
-    img('atelier', 'Audit de marque en atelier'), btn('Je réserve mon audit offert', URL.rdv), txt(WA_TXT), ...sign] },
-  { name: 'Devis — demande reçue', category: 'Transactionnel', transactional: true, subject: 'Votre demande de devis est entre de bonnes mains', blocks: [hello,
+    txt('Depuis une semaine, vous recevez nos méthodes. Passons à votre cas : chaque mois, l’audit gratuit de la présence en ligne est réservé aux 10 premières entreprises inscrites.'),
+    txt('Vous nous envoyez le lien de votre page ou de votre site, nous l’analysons, puis en 30 minutes nous vous présentons :\n• ce que votre page dit aujourd’hui de votre marque ;\n• ce qui freine les prises de contact ;\n• vos priorités, dans l’ordre.\nSans engagement.'),
+    img('atelier', 'Audit de marque en atelier'), btnA('Je réserve mon audit gratuit', URL.rdv), txt(WA_TXT), ...sign] },
+  { name: 'Devis — demande reçue', category: 'Transactionnel', transactional: true, subject: 'Votre demande de devis est bien reçue', blocks: [hello,
     txt('Merci pour votre demande. Un membre de l’équipe Kolo Brand Studio vous recontacte sous 24 heures ouvrées pour préciser votre besoin.'),
-    txt('Pour vous proposer un devis juste, nous aborderons :\n• vos objectifs et votre calendrier ;\n• ce qui existe déjà (logo, site, réseaux) ;\n• votre budget et vos priorités.'),
-    img('reunion', 'Préparation d’une proposition'), txt(WA_TXT), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
-  { name: 'Client — bienvenue chez Kolo', category: 'Fidélisation', transactional: true, subject: 'Bienvenue chez Kolo Brand Studio : voici la suite', blocks: [hello,
-    txt('Merci pour votre confiance ! Nous sommes ravis de démarrer ce projet avec vous. Voici comment nous allons avancer :'),
-    txt('1. Réunion de lancement : objectifs, calendrier et interlocuteurs.\n2. Collecte de vos éléments : logo, textes, photos, accès utiles.\n3. Propositions et validations à chaque étape clé.\n4. Livraison, puis point de suivi pour mesurer les résultats.'),
+    txt('Pour vous proposer un devis juste, nous parlerons de :\n• vos objectifs et votre calendrier ;\n• ce qui existe déjà (logo, site, réseaux) ;\n• votre budget et vos priorités.\nLe périmètre et les montants sont ensuite confirmés par écrit dans la proposition commerciale.'),
+    img('reunion', 'Préparation d’une proposition'), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
+  { name: 'Client — bienvenue chez Kolo', category: 'Fidélisation', transactional: true, subject: 'Bienvenue chez Kolo Brand Studio : les prochaines étapes', blocks: [hello,
+    txt('Merci pour votre confiance. Voici comment nous allons avancer ensemble :'),
+    txt('1. Réunion de lancement : objectifs, calendrier, interlocuteurs et indicateurs suivis.\n2. Collecte de vos éléments : logo, textes, photos, accès utiles.\n3. Propositions, puis validation par vous à chaque étape clé.\n4. Production, puis un point de suivi pour présenter les résultats, avec leur source et la période mesurée.'),
     img('dirigeante', 'Accompagnement client chez Kolo Brand Studio'), txt('Une question à tout moment ? Écrivez-nous sur WhatsApp au +225 07 49 62 32 33.'), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
-  { name: 'Client — votre avis (J+30)', category: 'Fidélisation', subject: 'Votre avis compte : 2 minutes pour nous aider', blocks: [hello,
-    txt('Cela fait un mois que nous travaillons ensemble. Votre avis nous aide à progresser.'),
-    txt('Répondez simplement à cet e-mail avec :\n• une note de 1 à 10 ;\n• une phrase sur ce que Kolo vous a apporté.\nAvec votre accord, nous pourrons la partager comme témoignage.'),
+  { name: 'Client — votre avis (J+30)', category: 'Fidélisation', subject: 'Votre avis en 2 minutes', blocks: [hello,
+    txt('Cela fait un mois que nous travaillons ensemble. Votre avis nous aide à mieux vous accompagner.'),
+    txt('Répondez à cet e-mail avec :\n• une note de 1 à 10 ;\n• une phrase sur ce que Kolo vous a apporté, et ce que nous pouvons améliorer.\nNous ne publions rien sans votre accord écrit.'),
     img('collegues', 'Équipe Kolo à l’écoute de ses clients'), btn('Répondre sur WhatsApp', URL.wa), ...sign] },
-  { name: 'Client — recommandation (J+60)', category: 'Fidélisation', subject: 'Vous connaissez une entreprise qui mérite d’être vue ?', blocks: [hello,
-    txt('Nos meilleurs clients arrivent par recommandation. Si une entreprise de votre entourage veut gagner en visibilité, présentez-nous : elle passera en priorité pour l’audit de marque offert du mois.'),
-    img('echange', 'Mise en relation entre entrepreneurs'), btn('Recommander une entreprise', URL.wa), txt('Merci de faire grandir la communauté Kolo.'), ...sign] },
-  { name: 'Client — et maintenant ? (J+120)', category: 'Fidélisation', subject: 'Et maintenant, quelle est la prochaine étape pour votre marque ?', blocks: [hello,
-    txt('Votre marque a franchi une étape. Pour aller plus loin, voici ce que nos clients font ensuite :\n• une campagne de lancement pour un produit ou un service ;\n• un accompagnement réseaux sociaux mensuel ;\n• un site vitrine qui transforme les visites en demandes de devis.'),
-    img('equipe', 'Équipe au travail sur une campagne'), btn('Voir nos accompagnements', URL.offres), txt('Ou répondez à cet e-mail pour planifier un point de 20 minutes.'), ...sign] },
+  { name: 'Client — recommandation (J+60)', category: 'Fidélisation', subject: 'Une entreprise de votre entourage veut être plus visible ?', blocks: [hello,
+    txt('Si une entreprise de votre entourage veut une marque plus claire et plus visible, présentez-nous : elle passera en priorité pour l’audit gratuit du mois.'),
+    img('echange', 'Mise en relation entre entrepreneurs'), btn('Recommander une entreprise', URL.wa), txt('Merci pour votre confiance.'), ...sign] },
+  { name: 'Client — et maintenant ? (J+120)', category: 'Fidélisation', subject: 'Quelle est la prochaine étape pour votre marque ?', blocks: [hello,
+    txt('Votre marque a franchi une étape. Voici ce qui peut venir ensuite, selon vos objectifs :\n• une campagne pour lancer un produit ou un service ;\n• un accompagnement mensuel de vos réseaux sociaux ;\n• un site vitrine qui transforme les visites en demandes de devis.'),
+    img('equipe', 'Équipe au travail sur une campagne'), btn('Voir nos accompagnements', URL.offres), txt('Vous préférez en parler ? Répondez à cet e-mail pour planifier un point de 20 minutes.'), ...sign] },
   { name: 'Reprise de contact (opportunité perdue, J+60)', category: 'Prospection', subject: 'Où en est votre projet de marque ?', blocks: [hello,
     txt('Il y a deux mois, le moment n’était pas le bon pour avancer ensemble. Les priorités changent : où en est votre projet aujourd’hui ?'),
-    txt('Si le sujet revient sur la table, nous pouvons commencer simplement : un audit de 30 minutes, offert, pour savoir quoi corriger en premier.'),
-    img('reunion', 'Reprise de contact autour d’un projet de marque'), btn('Réserver un audit offert', URL.rdv), ...sign] },
-  { name: 'Paiement reçu — merci', category: 'Transactionnel', transactional: true, subject: 'Paiement bien reçu, merci !', blocks: [hello,
-    txt('Nous confirmons la bonne réception de votre paiement. Merci pour votre confiance.'),
-    txt('Votre projet suit son cours : votre interlocuteur Kolo vous tient informé(e) des prochaines étapes.'), img('collegues', 'Équipe Kolo Brand Studio'), txt(WA_TXT), ...sign] },
+    txt('Si le sujet revient, nous pouvons recommencer simplement : un audit gratuit de votre présence en ligne, pour savoir quoi corriger en premier.'),
+    img('reunion', 'Reprise de contact autour d’un projet de marque'), btnA('Réserver mon audit gratuit', URL.rdv), ...sign] },
+  { name: 'Paiement reçu — merci', category: 'Transactionnel', transactional: true, subject: 'Paiement bien reçu, merci', blocks: [hello,
+    txt('Nous confirmons la réception de votre paiement. Merci pour votre confiance.'),
+    txt('Votre projet continue : votre interlocuteur Kolo vous informe des prochaines étapes.'), img('collegues', 'Équipe Kolo Brand Studio'), txt(WA_TXT), ...sign] },
   { name: 'Panier abandonné — rappel', category: 'E-commerce', subject: 'Votre commande vous attend', blocks: [hello,
-    txt('Vous avez commencé une commande sans la finaliser. Un souci de paiement ou une question ? Nous sommes là pour vous aider.'),
+    txt('Vous avez commencé une commande sans la finaliser. Un problème de paiement ou une question ? Un conseiller peut vous aider sur WhatsApp.'),
     img('echange', 'Conseiller disponible pour vous aider'), btn('Finaliser avec un conseiller', URL.wa), ...sign] },
-  { name: 'Anniversaire — code -10 %', category: 'Fidélisation', subject: 'Joyeux anniversaire {{contact.first_name|}} !', blocks: [hello,
-    txt('Toute l’équipe Kolo Brand Studio vous souhaite un très joyeux anniversaire !'),
-    txt('Pour l’occasion, profitez de 10 % de réduction sur votre prochain accompagnement avec le code KOLOANNIV, valable 30 jours.'),
-    img('collegues', 'L’équipe Kolo vous souhaite un joyeux anniversaire'), btn('En profiter', URL.wa), ...sign] },
-  { name: 'Ticket — accusé de réception', category: 'Transactionnel', transactional: true, subject: 'Nous avons bien reçu votre demande n° {{event.tickets.number|}}', blocks: [hello,
+  { name: 'Anniversaire — code -10 %', category: 'Fidélisation', subject: 'Joyeux anniversaire {{contact.first_name|}}', blocks: [hello,
+    txt('Toute l’équipe Kolo Brand Studio vous souhaite un joyeux anniversaire.'),
+    txt('Pour l’occasion : 10 % de réduction sur votre prochain accompagnement avec le code KOLOANNIV, valable 30 jours.'),
+    img('collegues', 'L’équipe Kolo vous souhaite un joyeux anniversaire'), btn('Utiliser mon code', URL.wa), ...sign] },
+  { name: 'Ticket — accusé de réception', category: 'Transactionnel', transactional: true, subject: 'Votre demande n° {{event.tickets.number|}} est bien reçue', blocks: [hello,
     txt('Votre demande « {{event.tickets.subject|}} » est enregistrée sous le numéro {{event.tickets.number|}}. Nous vous répondons sous 24 heures ouvrées.'),
     img('collegues', 'Service client Kolo Brand Studio'), txt(WA_TXT), ...sign] },
 ];
@@ -173,25 +179,25 @@ const WORKFLOWS = [
 ];
 
 // ——— Campagnes de promotion programmées (9 h, heure d'Abidjan = UTC) ———
-const promo = (name, at, subject, intro, offer, imgKey) => ({ name, at, subject, blocks: [hello, txt(intro), img(imgKey, 'Kolo Brand Studio'), txt(offer), btn('Je réserve mon audit offert', URL.rdv), txt(WA_TXT), ...sign] });
+const promo = (name, at, subject, intro, offer, imgKey) => ({ name, at, subject, blocks: [hello, txt(intro), img(imgKey, 'Kolo Brand Studio'), txt(offer), btnA('Je réserve mon audit gratuit', URL.rdv), txt(WA_TXT), ...sign] });
 const CAMPAIGNS = [
-  promo('Promo décembre — préparez 2027', '2026-12-22T09:00:00Z', '2027 se prépare maintenant : votre audit de marque offert',
-    'L’année se termine : c’est le meilleur moment pour regarder votre marque avec du recul et décider de ce qui changera en 2027.',
-    'Jusqu’au 31 décembre, réservez votre audit de marque offert (30 minutes) : vous commencerez janvier avec 3 priorités claires.', 'atelier'),
-  promo('Promo janvier — nouvelle année, nouvelle marque', '2027-01-06T09:00:00Z', 'Nouvelle année : 10 audits de marque offerts en janvier',
-    'Bonne année ! Nouveaux objectifs, nouveaux clients à convaincre : votre marque est-elle prête à vous suivre ?',
-    'En janvier, nous offrons l’audit de marque aux 10 premières entreprises inscrites. Positionnement, image, réseaux : en 30 minutes, vous savez quoi corriger en premier.', 'equipe'),
-  promo('Promo février — faites aimer votre marque', '2027-02-03T09:00:00Z', 'Février : et si vos clients tombaient amoureux de votre marque ?',
-    'En février, on parle d’amour… et de fidélité. Une marque aimée, c’est une marque qu’on recommande et qu’on choisit sans hésiter.',
-    'Les 10 audits offerts de février sont ouverts : découvrez ce qui rend votre marque attachante et ce qui la freine encore.', 'collegues'),
-  promo('Promo mars — le bon moment pour lancer', '2027-03-03T09:00:00Z', 'Mars : lancez votre produit ou votre campagne avec une marque prête',
-    'Le premier trimestre s’achève : c’est le moment de lancer ce qui était prévu pour cette année.',
-    'Avant de lancer, vérifiez que votre marque est prête : audit offert aux 10 premières entreprises inscrites en mars.', 'dirigeante'),
+  promo('Promo décembre — préparez 2027', '2026-12-22T09:00:00Z', 'Préparez 2027 avec un audit gratuit de votre marque',
+    'L’année se termine. C’est le bon moment pour regarder votre marque avec du recul et décider de ce qui change en 2027.',
+    'Jusqu’au 31 décembre, réservez votre audit gratuit : vous nous envoyez le lien de votre page, nous l’analysons, et vous commencez janvier avec vos priorités en main. Sans engagement.', 'atelier'),
+  promo('Promo janvier — nouvelle année, nouvelle marque', '2027-01-06T09:00:00Z', 'Janvier : 10 audits gratuits de marque',
+    'Bonne année. Nouveaux objectifs, nouveaux clients à convaincre : votre marque est-elle prête à vous suivre ?',
+    'En janvier, l’audit gratuit est réservé aux 10 premières entreprises inscrites. Message, image, réseaux, moyens de contact : en 30 minutes, vous savez quoi corriger en premier.', 'equipe'),
+  promo('Promo février — faites aimer votre marque', '2027-02-03T09:00:00Z', 'Février : ce qui fait qu’un client revient et vous recommande',
+    'Un client qui revient et qui vous recommande a d’abord compris ce que vous promettez, puis constaté que vous tenez cette promesse à chaque contact.',
+    'Les 10 audits gratuits de février sont ouverts : nous regardons ce qui rend votre marque claire et ce qui freine encore les prises de contact.', 'collegues'),
+  promo('Promo mars — le bon moment pour lancer', '2027-03-03T09:00:00Z', 'Mars : préparez votre lancement avec une marque prête',
+    'Le premier trimestre se termine : c’est le moment de lancer ce qui était prévu pour cette année.',
+    'Avant de lancer, vérifiez que votre marque est prête : audit gratuit pour les 10 premières entreprises inscrites en mars.', 'dirigeante'),
 ];
 
 // ——— Offres du site, secteurs, page de liens, promotions par offre (voir kit-offres.mjs) ———
 import { kitOffres } from './kit-offres.mjs';
-const K = kitOffres({ URL, P, photo, hello, sign, img, btn, txt, WA_TXT, mail });
+const K = kitOffres({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail });
 TEMPLATES.push(...K.TEMPLATES); FORMS.push(...K.FORMS); PAGES.push(...K.PAGES); WORKFLOWS.push(...K.WORKFLOWS); LISTS.push(...K.LISTS); CAMPAIGNS.push(...K.CAMPAIGNS);
 
 // ——— Génération SQL ———
@@ -219,6 +225,23 @@ for (const f of FORMS) out.push(`  insert into forms (workspace_id, name, slug, 
 for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, title, slug, status, published_at, blocks, seo) select ws, ${lit(p.title)}, ${lit(p.slug)}, 'published', now(), ${json(p.blocks)}, ${json(p.seo)} where not exists (select 1 from landing_pages where slug=${lit(p.slug)});`);
 // Ancienne version de « Nos accompagnements » remplacée par les vraies offres, seulement si personne ne l'a modifiée.
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
+// Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
+// seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
+const V1 = JSON.parse(readFileSync(new URL_('./kit-version-1.json', import.meta.url), 'utf8'));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+for (const t of TEMPLATES) {
+  const o = V1.templates[t.name];
+  if (o && !(o.subject === t.subject && same(o.blocks, t.blocks))) out.push(`  update email_templates set subject=${lit(t.subject)}, blocks=${json(t.blocks)} where workspace_id=ws and name=${lit(t.name)} and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
+}
+for (const c of CAMPAIGNS) {
+  const o = V1.campaigns[c.name];
+  if (o && !(o.subject === c.subject && same(o.blocks, c.blocks))) out.push(`  update campaigns set subject=${lit(c.subject)}, blocks=${json(c.blocks)} where workspace_id=ws and name=${lit(c.name)} and status='scheduled' and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
+}
+for (const p of PAGES) {
+  const o = p.slug === 'nos-offres' ? V1.nosOffres : V1.pages[p.slug]?.blocks;
+  const nb = p.slug === 'nos-offres' ? K.NOS_OFFRES : p.blocks;
+  if (o && !same(o, nb)) out.push(`  update landing_pages set blocks=${json(nb)}, updated_at=now() where slug=${lit(p.slug)} and blocks=${json(o)};`);
+}
 out.push(`  insert into booking_pages (workspace_id, slug, title, owner_id, duration_min) select ws, 'audit-kolo', 'Audit de marque offert (30 min)', adm, 30 where not exists (select 1 from booking_pages where slug='audit-kolo');`);
 out.push(`  insert into coupons (workspace_id, code, kind, value) select ws, 'KOLOANNIV', 'percent', 10 where not exists (select 1 from coupons where workspace_id=ws and code='KOLOANNIV');`);
 out.push(`  insert into segments (workspace_id, name, definition) select ws, 'Prospects chauds (score ≥ 40)', ${json({ op: 'and', rules: [{ field: 'score', operator: 'gt', value: 39 }, { field: 'status', operator: 'neq', value: 'customer' }] })} where not exists (select 1 from segments where workspace_id=ws and name='Prospects chauds (score ≥ 40)');`);

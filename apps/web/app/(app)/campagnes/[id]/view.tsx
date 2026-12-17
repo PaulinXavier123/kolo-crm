@@ -24,7 +24,7 @@ function BlockEditor({ b, onChange }: { b: Block; onChange: (b: Block) => void }
     {multi ? <Textarea value={b[k] ?? ''} onChange={(e) => onChange({ ...b, [k]: e.target.value })} /> : <Input value={b[k] ?? ''} onChange={(e) => onChange({ ...b, [k]: e.target.value })} />}</label>;
   return <div className="space-y-2">
     {b.type === 'heading' && f('text')}{b.type === 'text' && f('text', true)}{b.type === 'image' && <>{f('url')}{f('alt')}</>}
-    {b.type === 'button' && <>{f('label')}{f('href')}</>}{b.type === 'video' && <>{f('url')}{f('href')}</>}{b.type === 'html' && f('html', true)}
+    {b.type === 'button' && <>{f('label')}{f('href')}<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!b.audit} onChange={(e) => onChange({ ...b, audit: e.target.checked || undefined })} /> Bouton vert : réservé à la demande d’audit gratuit</label></>}{b.type === 'video' && <>{f('url')}{f('href')}</>}{b.type === 'html' && f('html', true)}
     {b.type === 'columns' && <p className="text-xs text-muted">Colonnes : modifiez le contenu en JSON dans « Paramètres avancés » de la campagne.</p>}
     {b.type !== 'divider' && <details className="text-sm"><summary className="cursor-pointer text-muted">Style et contenu conditionnel</summary><div className="mt-2 space-y-2">{f('css')}
       <div className="grid grid-cols-2 gap-2"><label><Label>Afficher si le champ</Label><Input placeholder="contact.city" value={b.condition?.field ?? ''} onChange={(e) => onChange({ ...b, condition: e.target.value ? { field: e.target.value, equals: b.condition?.equals ?? '' } : undefined })} /></label>

@@ -18,7 +18,7 @@ export function sanitizeHtml(html: unknown) {
     .replace(/(href|src)\s*=\s*("|')\s*(javascript|data|vbscript):[^"']*\2/gi, '$1="#"');
 }
 
-export type Block = { type: string; text?: string; url?: string; href?: string; label?: string; alt?: string; html?: string; css?: string; columns?: Block[][]; condition?: { field: string; equals: string } };
+export type Block = { type: string; text?: string; url?: string; href?: string; label?: string; audit?: boolean; alt?: string; html?: string; css?: string; columns?: Block[][]; condition?: { field: string; equals: string } };
 
 export function personalize(tpl: string, vars: Record<string, unknown>) {
   return tpl.replace(/\{\{\s*([\w.]+)\s*(?:\|\s*([^}]*))?\}\}/g, (_, k, def) => {
@@ -38,7 +38,7 @@ export function renderBlocks(blocks: Block[], vars: Record<string, unknown>): st
       case 'heading': return `<h1 style="font-family:Outfit,Arial,sans-serif;font-size:26px;font-weight:600;color:#0A0A0A;margin:0 0 16px;${style}">${personalize(b.text ?? '', vars)}</h1>`;
       case 'text': return `<p style="font-family:Outfit,Arial,sans-serif;font-size:16px;line-height:1.6;color:#0A0A0A;margin:0 0 16px;${style}">${personalize(b.text ?? '', vars).replace(/\n/g, '<br>')}</p>`;
       case 'image': return `<img src="${esc(safeUrl(b.url))}" alt="${esc(b.alt)}" width="560" style="display:block;max-width:100%;height:auto;border-radius:12px;margin:0 0 16px;${style}">`;
-      case 'button': return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="background:#0A0A0A;border-radius:999px;${style}"><a href="${esc(safeUrl(b.href))}" style="display:inline-block;padding:14px 28px;color:#FFFFFF;font-family:Outfit,Arial,sans-serif;font-weight:600;text-decoration:none">${esc(b.label ?? 'En savoir plus')}</a></td></tr></table>`;
+      case 'button': return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="background:${b.audit ? '#0D6B4E' : '#0A0A0A'};border-radius:999px;${style}"><a href="${esc(safeUrl(b.href))}" style="display:inline-block;padding:14px 28px;color:#FFFFFF;font-family:Outfit,Arial,sans-serif;font-weight:600;text-decoration:none">${esc(b.label ?? 'En savoir plus')}</a></td></tr></table>`;
       case 'divider': return `<hr style="border:none;border-top:1px solid #E4E8F6;margin:24px 0">`;
       case 'video': return `<a href="${esc(safeUrl(b.href))}"><img src="${esc(safeUrl(b.url))}" alt="Lire la vidéo" width="560" style="display:block;max-width:100%;border-radius:12px"></a>`;
       case 'columns': return `<table role="presentation" width="100%"><tr>${(b.columns ?? []).map((col) => `<td valign="top" style="padding:0 8px">${renderBlocks(col, vars)}</td>`).join('')}</tr></table>`;
@@ -55,7 +55,7 @@ export function emailLayout(inner: string, opts: { unsubscribeUrl?: string; pixe
 <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;padding:32px"><tr><td>
 ${inner}
 </td></tr></table>
-<p style="font-family:Outfit,Arial,sans-serif;font-size:12px;color:#6B7280;margin:16px">${esc(opts.company ?? 'Kolo Brand Studio')} — Votre marque, visible et rentable.${opts.unsubscribeUrl ? ` <a href="${esc(opts.unsubscribeUrl)}" style="color:#6B7280">Se désinscrire</a>` : ''}</p>
+<p style="font-family:Outfit,Arial,sans-serif;font-size:12px;color:#6B7280;margin:16px">${esc(opts.company ?? 'Kolo Brand Studio')} · Votre marque, visible et rentable.${opts.unsubscribeUrl ? ` <a href="${esc(opts.unsubscribeUrl)}" style="color:#6B7280">Se désinscrire</a>` : ''}</p>
 </td></tr></table>${opts.pixelUrl ? `<img src="${esc(opts.pixelUrl)}" width="1" height="1" alt="" style="display:none">` : ''}</body></html>`;
 }
 
@@ -74,7 +74,7 @@ th{background:#F5F6F8;text-align:left;padding:10px;font-weight:600}td{padding:10
 <table class="tot" style="width:320px;margin-left:auto"><tr><td>Sous-total</td><td class="r">${money(qd.subtotal, qd.currency)}</td></tr><tr><td>Remises</td><td class="r">− ${money(qd.discount_total, qd.currency)}</td></tr>
 <tr><td>Taxes</td><td class="r">${money(qd.tax_total, qd.currency)}</td></tr><tr class="big"><td>Total TTC</td><td class="r">${money(qd.total, qd.currency)}</td></tr></table>
 ${qd.terms ? `<h3>Conditions</h3><p>${esc(qd.terms).replace(/\n/g, '<br>')}</p>` : ''}
-<p style="margin-top:48px;color:#6B7280;font-size:12px">Kolo Brand Studio — Votre marque, visible et rentable.</p></body></html>`;
+<p style="margin-top:48px;color:#6B7280;font-size:12px">Kolo Brand Studio · Votre marque, visible et rentable.</p></body></html>`;
 }
 
 // Lien interne (#form) : reste dans la page (target _self), sinon la balise <base target="_top"> de l'aperçu l'enverrait hors de la page.
@@ -115,5 +115,5 @@ export function landingHtml(p: any, apiBase: string, src?: string) {
 .card h3{margin:0 0 8px;font-size:20px}.card p{color:#374151;line-height:1.6}.card ul{padding-left:18px;line-height:1.7;color:#374151}.star{background:#E4E8F6;border-color:#0A0A0A}.badge{position:absolute;top:-12px;left:24px;background:#0A0A0A;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px}
 .price{font-size:26px;font-weight:600;color:#0A0A0A!important;margin:8px 0}.price small{font-size:14px;font-weight:400;color:#6B7280}.lead,.note{color:#374151;max-width:760px}.note{font-size:14px;margin-top:20px}
 details{border-bottom:1px solid #E4E8F6;padding:16px 0}summary{font-weight:600;cursor:pointer}.links{max-width:520px;display:grid;gap:12px;text-align:center}.cta{background:#DCEBE4;border-radius:24px;text-align:center}blockquote{font-size:20px;margin:0 0 8px}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}}</style></head><body>${blocks}
-<footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio — Votre marque, visible et rentable.</footer></body></html>`;
+<footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio · Votre marque, visible et rentable.</footer></body></html>`;
 }

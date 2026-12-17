@@ -3,13 +3,13 @@
 // pour les réseaux sociaux et des campagnes de promotion par offre. Importé par kit-automatisations.mjs.
 
 export function kitOffres(h) {
-  const { URL, P, photo, hello, sign, img, btn, txt, WA_TXT, mail } = h;
+  const { URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail } = h;
   const CONDITIONS = 'Engagement minimum de 3 mois pour les offres mensuelles. Budget publicitaire payé directement par vous, sur votre propre compte publicitaire. Paiement par Wave, Orange Money, MTN Money ou virement, au début de chaque mois.';
   const FAQ_COMMUNE = [
     { q: 'Y a-t-il un engagement ?', a: 'Oui, 3 mois minimum pour les offres mensuelles, afin de laisser le temps de mesurer les résultats. Les prestations ponctuelles (audit, identité, site) n’ont pas d’engagement.' },
     { q: 'Comment payer ?', a: 'Par Wave, Orange Money, MTN Money ou virement, au début de chaque mois.' },
     { q: 'Le budget publicitaire est-il inclus ?', a: 'Non. Il est payé directement par vous, sur votre propre compte publicitaire. Vous gardez le contrôle.' },
-    { q: 'En combien de temps voit-on des résultats ?', a: 'Les premières évolutions se mesurent dès les premières semaines. L’ampleur dépend du secteur, du budget publicitaire et de la régularité des publications ; nous les présentons chaque mois, chiffres à l’appui.' },
+    { q: 'En combien de temps voit-on des résultats ?', a: 'Les indicateurs sont fixés avec vous au démarrage : demandes reçues, messages WhatsApp, visites, abonnés. Chaque mois, nous vous présentons les chiffres obtenus, avec leur source et la période mesurée. Les résultats dépendent du secteur, du budget publicitaire et de la régularité des publications : nous ne promettons pas de chiffre d’affaires.' },
   ];
   const METHODE = [
     { title: '1. Diagnostic', text: 'Nous comprenons vos besoins et analysons votre situation : pages, concurrents, image, canaux.' },
@@ -23,25 +23,25 @@ export function kitOffres(h) {
 
   // ——— Les 7 offres du site ———
   const O = [
-    { key: 'essentiel', slug: 'offre-essentiel', nom: 'Offre Essentiel', prix: '250 000 FCFA', periode: ' / mois', valeur: 750000, pole: 'Kolo Communication Studio', ph: 'collegues', ph2: 'equipe',
+    { key: 'essentiel', slug: 'offre-essentiel', nom: 'Offre Essentiel', prix: '250 000 FCFA', periode: ' / mois', valeur: 750000, pole: 'Kolo Communication Studio', ph: 'collegues', ph2: 'equipe', badge: 'La plus choisie',
       accroche: 'Des réseaux sociaux réguliers, professionnels et pilotés pour vous.',
       sous: '20 publications par mois sur 2 à 3 réseaux, un calendrier validé avec vous, un reporting et un appel stratégique. Vous vous concentrez sur votre métier, Kolo fait vivre votre marque.',
       inclus: ['20 publications par mois, sur 2 à 3 réseaux', 'Calendrier éditorial validé avec vous', 'Reporting mensuel des résultats', '1 appel stratégique par mois'],
       pourqui: 'Les entreprises qui publient « quand elles ont le temps », sans ligne éditoriale, et qui veulent une présence régulière et cohérente sans recruter.',
       mois1: 'Semaine 1 : analyse de vos pages et définition de la ligne éditoriale.\nSemaine 2 : calendrier du mois validé avec vous.\nSemaines 3 et 4 : publications régulières, puis premier reporting et appel stratégique.',
       preuve: 'Akiba Boulangerie-Pâtisserie, Sengol Voyage, l’Agence Africaine d’Import-Export (2AIE) : des visuels et publications réguliers pour des entreprises qui devaient rester visibles toute l’année.',
-      objection: { q: '« Je peux publier moi-même. »', a: 'Bien sûr. La différence se joue sur la régularité et la cohérence : 20 publications pensées dans un calendrier, avec un objectif pour chacune, et un reporting pour savoir ce qui fonctionne. C’est ce qui transforme des abonnés en demandes.' },
+      objection: { q: '« Je peux publier moi-même. »', a: 'Bien sûr. La différence se joue sur la régularité et la cohérence : 20 publications pensées dans un calendrier, avec un objectif pour chacune, et un reporting pour savoir ce qui fonctionne. C’est ce qui aide à transformer des abonnés en demandes.' },
       relais: { titre: 'Pas encore prêt(e) pour un accompagnement mensuel ?', texte: 'Commencez par l’audit gratuit de votre page : un premier regard sur vos visuels, la régularité de vos publications et vos moyens de contact, avec les priorités d’amélioration. Réservé aux 10 premières entreprises du mois.', cta: 'Je demande l’audit gratuit', href: URL.audit } },
-    { key: 'croissance', slug: 'offre-croissance', nom: 'Offre Croissance', prix: '400 000 FCFA', periode: ' / mois', valeur: 1200000, pole: 'Kolo Communication Studio et Kolo Digital Marketing', ph: 'equipe', ph2: 'reunion', badge: 'La plus choisie',
+    { key: 'croissance', slug: 'offre-croissance', nom: 'Offre Croissance', prix: '400 000 FCFA', periode: ' / mois', valeur: 1200000, pole: 'Kolo Communication Studio et Kolo Digital Marketing', ph: 'equipe', ph2: 'reunion', badge: 'Pour vendre',
       accroche: 'Vos réseaux sociaux et vos publicités Meta, pilotés pour générer des demandes.',
-      sous: 'Tout l’Essentiel, plus vos campagnes Meta Ads gérées, un suivi hebdomadaire des résultats et 2 appels stratégiques par mois. La formule la plus choisie par nos clients.',
+      sous: 'Tout l’Essentiel, plus vos campagnes Meta Ads gérées, un suivi hebdomadaire des résultats et 2 appels stratégiques par mois.',
       inclus: ['Tout le contenu de l’offre Essentiel (20 publications, calendrier, reporting)', 'Campagnes Meta Ads (Facebook et Instagram) gérées', 'Suivi hebdomadaire des résultats', '2 appels stratégiques par mois'],
       pourqui: 'Les entreprises qui veulent plus que de la visibilité : des messages WhatsApp, des demandes de devis et des clients, grâce à la publicité ciblée.',
       mois1: 'Semaine 1 : audit de vos pages et de vos comptes publicitaires, choix des cibles.\nSemaine 2 : calendrier éditorial et premières campagnes Meta Ads.\nSemaines 3 et 4 : optimisation hebdomadaire selon les résultats, puis bilan et 2e appel stratégique.',
       preuve: 'Hôtel Yatchenin (Abidjan et Yamoussoukro), HCS Consulting, DigiTourisme Forum : des marques accompagnées pour leur visibilité, leurs lancements et leurs événements.',
       objection: { q: '« La publicité Facebook, j’ai déjà essayé, ça n’a rien donné. »', a: 'Souvent, le problème vient du ciblage, du message ou de l’absence de suivi. Avec Croissance, les campagnes sont suivies chaque semaine et ajustées selon les chiffres. Et le budget publicitaire reste sur votre compte : vous voyez chaque franc dépensé.' },
       relais: { titre: 'Vous préférez commencer par les réseaux sociaux seuls ?', texte: 'L’offre Essentiel (250 000 FCFA / mois) installe une présence régulière et professionnelle. Vous pourrez ajouter la publicité ensuite, quand votre page sera prête à convertir.', cta: 'Découvrir l’offre Essentiel', href: lien('offre-essentiel') } },
-    { key: 'sur-mesure', slug: 'offre-sur-mesure', nom: 'Offre Sur mesure', prix: 'Sur devis', periode: '', valeur: 0, pole: 'Toutes les familles Kolo', ph: 'reunion', ph2: 'dirigeante',
+    { key: 'sur-mesure', slug: 'offre-sur-mesure', nom: 'Offre Sur mesure', prix: 'Sur devis', periode: '', valeur: 0, pole: 'Toutes les familles Kolo', ph: 'reunion', ph2: 'dirigeante', badge: 'Sur devis',
       accroche: 'Un accompagnement construit autour de vos objectifs, pas l’inverse.',
       sous: 'Pôles et services choisis selon vos objectifs, volume de contenus et réseaux ajustés, budget publicitaire et canaux définis avec vous, durée d’engagement flexible. Toutes les familles Kolo, combinées selon vos besoins.',
       inclus: ['Pôles et services choisis selon vos objectifs', 'Volume de contenus et réseaux ajustés à votre activité', 'Budget publicitaire et canaux définis avec vous', 'Rythme de suivi et d’appels stratégiques à votre convenance', 'Durée d’engagement flexible, évolutive à tout moment'],
@@ -75,7 +75,7 @@ export function kitOffres(h) {
       pourqui: 'Les dirigeants dont l’offre est solide mais mal comprise, et les entreprises qui se repositionnent ou préparent un rebranding.',
       mois1: 'Mois 1 : diagnostic, entretiens et positionnement.\nMois 2 : plateforme de marque et messages clés.\nMois 3 : déploiement, outils et mesure des premiers effets.',
       preuve: 'Kolo relie stratégie, branding, communication et croissance commerciale : la stratégie de marque est le socle de tous nos accompagnements.',
-      objection: { q: '« On n’a pas le temps de faire de la stratégie, on doit vendre. »', a: 'Justement : un positionnement clair fait vendre plus vite, parce que vos prospects comprennent immédiatement pourquoi vous choisir. Trois mois pour des années de messages cohérents.' },
+      objection: { q: '« On n’a pas le temps de faire de la stratégie, on doit vendre. »', a: 'Justement : un positionnement clair fait vendre plus vite, parce que vos prospects comprennent immédiatement pourquoi vous choisir. En trois mois, vous obtenez des messages clairs, réutilisables dans toutes vos communications.' },
       relais: { titre: 'Vous voulez commencer par l’image ?', texte: 'L’identité de marque (logo, couleurs, charte, à partir de 200 000 FCFA) est souvent la première étape visible d’une stratégie de marque.', cta: 'Découvrir l’identité de marque', href: lien('identite-de-marque') } },
     { key: 'site', slug: 'site-vitrine', nom: 'Site vitrine professionnel', prix: 'À partir de 400 000 FCFA', periode: '', valeur: 400000, pole: 'Kolo Growth Partners', ph: 'echange', ph2: 'equipe',
       accroche: 'Un site qui transforme vos visiteurs en demandes de devis.',
@@ -101,31 +101,32 @@ export function kitOffres(h) {
     const t = (s) => `${o.nom} — ${s}`;
     TEMPLATES.push(
       { name: t('demande reçue (J0)'), category: 'Transactionnel', transactional: true, subject: `Votre demande « ${o.nom} » est bien reçue`, blocks: [hello,
-        txt(`Merci pour votre intérêt pour ${o.nom} (${o.prix}${o.periode}). Un membre de l’équipe Kolo Brand Studio vous contacte sur WhatsApp dans les 2 heures ouvrées pour préciser vos objectifs.`),
-        img(o.ph, `${o.nom} — Kolo Brand Studio`),
+        txt(`Merci pour votre intérêt pour ${o.nom} (${o.prix}${o.periode}). Un membre de l’équipe Kolo Brand Studio vous écrit sur WhatsApp, aux heures ouvrées, pour préciser vos objectifs.`),
+        img(o.ph, `${o.nom}, Kolo Brand Studio`),
         txt(`Ce qui est inclus :\n• ${o.inclus.join('\n• ')}`),
-        txt(`Pilotée par : ${o.pole}.`),
+        txt(`Pôle en charge : ${o.pole}.${o.periode ? ' Le périmètre et les montants sont confirmés dans la proposition commerciale.' : ''}`),
         btn('Choisir un créneau d’échange', URL.rdv), txt(WA_TXT), ...sign] },
-      { name: t('comment ça se passe (J+1)'), category: 'Relance offre', subject: `${o.nom} : vos 30 premiers jours avec Kolo`, blocks: [hello,
-        txt(`Hier, vous avez demandé ${o.nom}. Voici concrètement comment nous démarrons :`),
+      { name: t('comment ça se passe (J+1)'), category: 'Relance offre', subject: `${o.nom} : comment nous démarrons`, blocks: [hello,
+        txt(`Hier, vous avez demandé ${o.nom}. Voici comment nous démarrons :`),
         txt(o.mois1), img(o.ph2, `Équipe Kolo au travail sur ${o.nom}`),
         txt(`Pour qui ? ${o.pourqui}`),
-        btn('Planifier mon échange', URL.rdv), txt('Une question ? Répondez simplement à cet e-mail.'), ...sign] },
+        btn('Planifier mon échange', URL.rdv), txt('Une question ? Répondez à cet e-mail.'), ...sign] },
       { name: t('ils nous ont fait confiance (J+2)'), category: 'Relance offre', subject: 'Ce que nous avons réalisé pour des entreprises comme la vôtre', blocks: [hello,
         txt(o.preuve),
-        txt('AMS, 2AIE, DigiTourisme Forum, Hôtel Yatchenin, HCS Consulting, Akiba, Sengol Voyage, FIHB, Mairie de Korhogo : industrie, hôtellerie, voyage, sport, institutions… Chaque marque avait un objectif différent, et une stratégie construite pour elle.'),
-        img('collegues', 'Réalisations Kolo Brand Studio'), btn('Voir nos réalisations', `${URL.site}#realisations`),
-        txt(`Votre marque peut être la prochaine. ${o.nom} : ${o.prix}${o.periode}.`), btn(`Je démarre avec ${o.nom}`, page), ...sign] },
+        txt('AMS, 2AIE, DigiTourisme Forum, Hôtel Yatchenin, HCS Consulting, Akiba, Sengol Voyage, FIHB, Mairie de Korhogo : industrie, hôtellerie, voyage, sport, institutions. Chaque marque avait un objectif différent, et une stratégie construite pour elle.'),
+        img('collegues', 'Réalisations Kolo Brand Studio'),
+        txt(`Nos réalisations sont présentées sur notre site : ${URL.site}`),
+        txt(`${o.nom} : ${o.prix}${o.periode}.`), btn(`Je démarre avec ${o.nom}`, page), ...sign] },
       { name: t('vos questions (J+4)'), category: 'Relance offre', subject: `${o.nom} : les réponses à vos questions`, blocks: [hello,
-        txt('Avant de se lancer, nos clients nous posent souvent les mêmes questions. Voici nos réponses, sans détour.'),
+        txt('Avant de démarrer, nos clients nous posent souvent les mêmes questions. Voici nos réponses.'),
         txt(`${o.objection.q}\n${o.objection.a}`),
         txt(FAQ_COMMUNE.map((f) => `${f.q}\n${f.a}`).join('\n\n')),
-        img('reunion', 'Échange avec un conseiller Kolo'), btn('Poser ma question sur WhatsApp', URL.wa), btn('Réserver un échange de 30 minutes', URL.rdv), ...sign] },
+        img('reunion', 'Échange avec un conseiller Kolo'), btn('Réserver un échange de 30 minutes', URL.rdv), txt(WA_TXT), ...sign] },
       { name: t('dernière relance et alternative (J+7)'), category: 'Relance offre', subject: `{{contact.first_name|Votre projet}} : on avance ensemble ?`, blocks: [hello,
-        txt(`Il y a une semaine, vous vous êtes intéressé(e) à ${o.nom}. Nous ne voulons pas encombrer votre boîte e-mail : c’est notre dernier message à ce sujet.`),
+        txt(`Il y a une semaine, vous vous êtes intéressé(e) à ${o.nom}. C’est notre dernier message à ce sujet.`),
         txt(`Si le moment est le bon : ${o.prix}${o.periode}, et un premier échange pour cadrer vos objectifs.`), btn('Je confirme mon intérêt', URL.rdv),
         img('echange', 'Conseiller Kolo disponible'),
-        txt(`${o.relais.titre}\n${o.relais.texte}`), btn(o.relais.cta, o.relais.href), ...sign] },
+        txt(`${o.relais.titre}\n${o.relais.texte}\n${o.relais.cta} : ${o.relais.href}`), ...sign] },
     );
     FORMS.push({ name: `Demande — ${o.nom}`, slug: `demande-${o.key}`, list: LISTE, consent: 'J’accepte que Kolo Brand Studio me recontacte au sujet de ma demande (e-mail et WhatsApp).', success: `Merci ! Votre demande pour ${o.nom} est bien reçue : un e-mail de confirmation arrive dans la minute et nous vous écrivons sur WhatsApp.`,
       fields: [{ key: 'first_name', label: 'Prénom', required: true }, { key: 'email', label: 'E-mail', required: true }, { key: 'phone', label: 'Téléphone (WhatsApp)' }, { key: 'company', label: 'Entreprise' }, { key: 'sector', label: 'Secteur' }, { key: 'need', label: 'Message' }] });
@@ -134,7 +135,7 @@ export function kitOffres(h) {
       { type: 'offers', title: 'Ce qui est inclus', items: [{ name: o.nom, price: o.prix, period: o.periode, badge: o.badge, points: o.inclus, cta: 'Je demande cette offre', href: '#form' }], note: o.periode ? CONDITIONS : 'Paiement par Wave, Orange Money, MTN Money ou virement.' },
       { type: 'text', title: 'Pour qui ?', text: o.pourqui },
       { type: 'features', title: 'Comment ça se passe', items: METHODE },
-      { type: 'image', url: photo(P[o.ph2], 'webp'), alt: `Équipe Kolo Brand Studio — ${o.nom}` },
+      { type: 'image', url: photo(P[o.ph2], 'webp'), alt: `Équipe Kolo Brand Studio, ${o.nom}` },
       { type: 'text', title: 'Ils nous ont fait confiance', text: `${o.preuve}\nAMS · 2AIE · DigiTourisme Forum · Hôtel Yatchenin · HCS Consulting · Akiba · Sengol Voyage · FIHB · Mairie de Korhogo` },
       { type: 'faq', items: [{ q: o.objection.q, a: o.objection.a }, ...FAQ_COMMUNE] },
       { type: 'form', formSlug: `demande-${o.key}`, title: `Demander ${o.nom}`, cta: 'Envoyer ma demande', consent: 'J’accepte que Kolo Brand Studio me recontacte au sujet de ma demande (e-mail et WhatsApp).', extra: [{ name: 'company', label: 'Entreprise', required: true }, { name: 'sector', label: 'Secteur d’activité', options: SECTEURS }, { name: 'need', label: 'Votre objectif principal (facultatif)' }] },
@@ -160,7 +161,7 @@ export function kitOffres(h) {
     ['Restaurants et hôtellerie', 'Image, visibilité et fréquentation', 'Vos clients choisissent avec les yeux : photos de plats, ambiance, avis et réponses rapides sur WhatsApp. Hôtel Yatchenin et Akiba ont misé sur des visuels réguliers et soignés.', 'offre-essentiel'],
     ['Immobilier', 'Notoriété et génération de prospects', 'En immobilier, la confiance précède la visite. Une marque solide et des campagnes ciblées génèrent des prospects qualifiés, pas seulement des « j’aime ».', 'offre-croissance'],
     ['Commerce et distribution', 'Communication et ventes', 'Promotions, nouveautés, disponibilité : votre communication doit faire venir en boutique et vendre en ligne. Des publications régulières et des campagnes ciblées y contribuent directement.', 'offre-croissance'],
-    ['Santé et bien-être', 'Réputation et visibilité', 'Dans la santé et le bien-être, la réputation est tout : un discours rassurant, des contenus utiles et une image irréprochable font la différence.', 'offre-essentiel'],
+    ['Santé et bien-être', 'Réputation et visibilité', 'Dans la santé et le bien-être, la réputation compte beaucoup : un discours rassurant, des contenus utiles et une image irréprochable font la différence.', 'offre-essentiel'],
     ['Institutions et organisations', 'Communication et influence', 'Une institution doit informer, mobiliser et rassurer. La Mairie de Korhogo et la FIHB nous ont confié leur communication : actualités, cérémonies, campagnes et grands rendez-vous.', 'offre-sur-mesure'],
     ['Événementiel', 'Image, promotion et mobilisation', 'Un événement réussi se joue avant le jour J : affiche, annonces, intervenants, rappels. Pour DigiTourisme Forum, nous avons accompagné toute la communication de la 1re édition.', 'offre-sur-mesure'],
     ['Industrie', 'Structuration et croissance institutionnelle', 'Les industriels gagnent des marchés avec une image à la hauteur de leur savoir-faire. Pour AMS, nous montrons chantiers, structures et expertise technique.', 'identite-de-marque'],
@@ -169,15 +170,16 @@ export function kitOffres(h) {
   const secSteps = [];
   S.forEach(([sec, enjeu, texte, offre], i) => {
     TEMPLATES.push({ name: `Secteur — ${sec}`, category: 'Transactionnel', transactional: true, subject: `${sec} : votre diagnostic Kolo commence`, blocks: [hello,
-      txt(`Merci ! Votre demande de diagnostic pour le secteur « ${sec} » est bien reçue. Enjeu principal de votre secteur : ${enjeu.toLowerCase()}.`),
-      txt(texte), img(['atelier', 'equipe', 'reunion', 'dirigeante', 'echange', 'collegues'][i % 6], `Kolo Brand Studio — ${sec}`),
-      txt(`L’offre la plus adaptée à votre secteur pour commencer : ${nomO[offre]}. Mais avant tout, faisons le point ensemble lors de votre audit gratuit (30 minutes, réservé aux 10 premières entreprises du mois).`),
-      btn('Choisir mon créneau d’audit', URL.rdv), btn(`Découvrir ${nomO[offre]}`, lien(offre)), txt(WA_TXT), ...sign] });
+      txt(`Merci. Votre demande de diagnostic pour le secteur « ${sec} » est bien reçue. L’enjeu principal de votre secteur : ${enjeu.toLowerCase()}.`),
+      txt(texte), img(['atelier', 'equipe', 'reunion', 'dirigeante', 'echange', 'collegues'][i % 6], `Kolo Brand Studio, secteur ${sec}`),
+      txt(`Première étape : l’audit gratuit de votre présence en ligne, réservé aux 10 premières entreprises du mois. Vous nous envoyez le lien de votre page, nous l’analysons, puis nous vous présentons vos priorités en 30 minutes. Sans engagement.`),
+      btnA('Je réserve mon audit gratuit', URL.rdv),
+      txt(`L’offre souvent adaptée à votre secteur pour la suite : ${nomO[offre]}, détaillée ici : ${lien(offre)}`), txt(WA_TXT), ...sign] });
     secSteps.push([`q${i}`, 'condition', { field: 'attributes.sector', operator: 'eq', value: sec }, `m${i}`, i < S.length - 1 ? `q${i + 1}` : 'mx'], [`m${i}`, 'send_email', mail(`Secteur — ${sec}`, true), 'tag']);
   });
   TEMPLATES.push({ name: 'Secteur — autre activité', category: 'Transactionnel', transactional: true, subject: 'Votre diagnostic Kolo commence', blocks: [hello,
-    txt('Merci ! Votre demande de diagnostic est bien reçue. Quel que soit votre secteur, la même question se pose : votre marque est-elle vue, et surtout choisie ?'),
-    img('atelier', 'Diagnostic de marque Kolo'), txt('Réservez votre audit gratuit (30 minutes, 10 places par mois) : nous identifierons ensemble vos priorités.'), btn('Choisir mon créneau d’audit', URL.rdv), txt(WA_TXT), ...sign] });
+    txt('Merci. Votre demande de diagnostic est bien reçue. Quel que soit votre secteur, la même question se pose : votre marque est-elle vue, et surtout choisie ?'),
+    img('atelier', 'Diagnostic de marque Kolo'), txt('Première étape : l’audit gratuit de votre présence en ligne, réservé aux 10 premières entreprises du mois. Vous nous envoyez le lien de votre page, nous l’analysons, puis nous vous présentons vos priorités en 30 minutes. Sans engagement.'), btnA('Je réserve mon audit gratuit', URL.rdv), txt(WA_TXT), ...sign] });
   FORMS.push({ name: 'Diagnostic par secteur', slug: 'diagnostic-secteur', list: LISTE, consent: 'J’accepte que Kolo Brand Studio me recontacte au sujet de ma demande (e-mail et WhatsApp).', success: 'Merci ! Votre diagnostic sectoriel arrive dans votre boîte e-mail dans la minute.',
     fields: [{ key: 'first_name', label: 'Prénom', required: true }, { key: 'email', label: 'E-mail', required: true }, { key: 'sector', label: 'Secteur', required: true }] });
   PAGES.push({ title: 'Kolo pour votre secteur', slug: 'votre-secteur', seo: { title: 'Une stratégie de marque pour votre secteur — Kolo Brand Studio', description: 'PME, start-up, hôtellerie, immobilier, commerce, santé, institutions, événementiel, industrie : un diagnostic adapté à votre secteur et un audit gratuit.', image: photo(P.equipe) }, blocks: [
@@ -207,13 +209,13 @@ export function kitOffres(h) {
     { type: 'hero', title: 'Kolo Brand Studio', subtitle: 'Votre marque, visible et rentable. Studio de développement des marques et de croissance commerciale, à Abidjan.', image: photo(P.collegues, 'webp') },
     { type: 'links', items: [
       { label: 'Audit gratuit de ma page (10 places / mois)', href: URL.audit },
-      { label: 'Offre Essentiel — 250 000 FCFA / mois', href: lien('offre-essentiel'), ghost: true },
-      { label: 'Offre Croissance — 400 000 FCFA / mois', href: lien('offre-croissance'), ghost: true },
+      { label: 'Offre Essentiel : 250 000 FCFA / mois', href: lien('offre-essentiel'), ghost: true },
+      { label: 'Offre Croissance : 400 000 FCFA / mois', href: lien('offre-croissance'), ghost: true },
       { label: 'Offre Sur mesure', href: lien('offre-sur-mesure'), ghost: true },
-      { label: 'Audit digital complet — dès 50 000 FCFA', href: lien('audit-digital-complet'), ghost: true },
-      { label: 'Identité de marque — dès 200 000 FCFA', href: lien('identite-de-marque'), ghost: true },
-      { label: 'Stratégie de marque 3 mois — dès 300 000 FCFA', href: lien('strategie-de-marque'), ghost: true },
-      { label: 'Site vitrine — dès 400 000 FCFA', href: lien('site-vitrine'), ghost: true },
+      { label: 'Audit digital complet : dès 50 000 FCFA', href: lien('audit-digital-complet'), ghost: true },
+      { label: 'Identité de marque : dès 200 000 FCFA', href: lien('identite-de-marque'), ghost: true },
+      { label: 'Stratégie de marque 3 mois : dès 300 000 FCFA', href: lien('strategie-de-marque'), ghost: true },
+      { label: 'Site vitrine : dès 400 000 FCFA', href: lien('site-vitrine'), ghost: true },
       { label: 'Diagnostic pour mon secteur', href: lien('votre-secteur'), ghost: true },
       { label: 'Recevoir la lettre Le Regard Stratégique', href: URL.lettre, ghost: true },
       { label: 'Écrire sur WhatsApp', href: URL.wa },
@@ -231,15 +233,15 @@ export function kitOffres(h) {
 
   // ——— Campagnes de promotion par offre (9 h, heure d'Abidjan) : lettre + prospects des offres ———
   const camp = (at, o, subject, intro) => ({ name: `Promo — ${o.nom}`, at, subject, lists: ['Newsletter — Le Regard Stratégique', LISTE], blocks: [hello, txt(intro), img(o.ph, o.nom),
-    txt(`${o.nom} · ${o.prix}${o.periode}\n• ${o.inclus.join('\n• ')}`), btn('Je découvre l’offre', lien(o.slug)), txt(`${o.relais.titre} ${o.relais.texte}`), btn(o.relais.cta, o.relais.href), txt(WA_TXT), ...sign] });
+    txt(`${o.nom} · ${o.prix}${o.periode}\n• ${o.inclus.join('\n• ')}`), btn('Je découvre l’offre', lien(o.slug)), txt(`${o.relais.titre} ${o.relais.texte}\n${o.relais.cta} : ${o.relais.href}`), txt(WA_TXT), ...sign] });
   const by = Object.fromEntries(O.map((o) => [o.key, o]));
   CAMPAIGNS.push(
     camp('2027-01-13T09:00:00Z', by.essentiel, 'Vos réseaux sociaux enfin réguliers en 2027', 'Bonne résolution 2027 : publier régulièrement, avec une ligne claire, sans y passer vos soirées. C’est exactement ce que fait l’offre Essentiel.'),
     camp('2027-01-20T09:00:00Z', by.site, 'Votre site vitrine prêt pour vos prospects de 2027', 'Vos prospects vérifient votre sérieux en ligne avant de vous appeler. Votre site les rassure-t-il, ou les fait-il partir ?'),
     camp('2027-01-27T09:00:00Z', by.identite, 'Votre logo reflète-t-il encore votre niveau de service ?', 'Une identité « faite vite » au lancement finit par freiner une entreprise qui a grandi. Logo, couleurs, charte : une image qui inspire confiance au premier regard.'),
-    camp('2027-02-10T09:00:00Z', by.croissance, 'Des demandes WhatsApp chaque semaine grâce à Meta Ads', 'Être visible, c’est bien. Recevoir des demandes, c’est mieux. L’offre Croissance associe contenus réguliers et campagnes Meta Ads suivies chaque semaine.'),
+    camp('2027-02-10T09:00:00Z', by.croissance, 'Meta Ads suivies chaque semaine pour générer des demandes', 'Être visible ne suffit pas : il faut que les bonnes personnes vous écrivent. L’offre Croissance associe contenus réguliers et campagnes Meta Ads suivies chaque semaine.'),
     camp('2027-02-17T09:00:00Z', by.strategie, 'Votre offre est solide. Est-elle bien comprise ?', 'Quand une offre de qualité vend mal, le problème est souvent le positionnement. En 3 mois, nous clarifions qui vous servez, ce que vous promettez et comment le dire.'),
-    camp('2027-02-24T09:00:00Z', by['audit-digital'], 'Savez-vous ce que vous rapporte votre communication ?', 'Vous publiez, vous faites peut-être de la publicité… mais savez-vous ce qui rapporte vraiment ? L’audit digital complet analyse vos pages, vos concurrents et vos publicités.'),
+    camp('2027-02-24T09:00:00Z', by['audit-digital'], 'Savez-vous ce que vous rapporte votre communication ?', 'Vous publiez, vous faites peut-être de la publicité. Savez-vous ce qui rapporte vraiment ? L’audit digital complet analyse vos pages, vos concurrents et vos publicités.'),
     camp('2027-03-10T09:00:00Z', by['sur-mesure'], 'Un accompagnement construit autour de vos objectifs', 'Institutions, fédérations, PME aux besoins multiples : quand aucune formule ne vous ressemble, nous assemblons les pôles Kolo selon vos objectifs.'),
   );
 
