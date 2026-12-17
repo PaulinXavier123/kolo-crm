@@ -4,6 +4,7 @@ export const metadata: Metadata = { title: 'Politique de confidentialité — Ko
 
 const SITE = 'https://kolobrandstudio.netlify.app/';
 const MAJ = '17 décembre 2026';
+const WA = { label: '+225 07 49 62 32 33', href: 'https://wa.me/2250749623233' };
 
 // Page publique exigée par Meta (WhatsApp Business Platform) et par la loi ivoirienne n° 2013-450 du 19 juin 2013.
 export default function Confidentialite() {
@@ -13,7 +14,7 @@ export default function Confidentialite() {
     <p className="mt-4">Kolo Brand Studio accompagne les entreprises dans leur stratégie de marque, de marketing et de développement commercial. Cette politique explique quelles données personnelles nous traitons lorsque vous échangez avec nous, notamment par e-mail, formulaire, SMS ou WhatsApp, pourquoi nous les traitons et quels sont vos droits.</p>
 
     <Section titre="1. Responsable du traitement">
-      <p>Le responsable du traitement est Kolo Brand Studio, entreprise établie en Côte d'Ivoire. Pour toute question sur vos données, contactez-nous via notre site : <a className="underline" href={SITE}>{SITE.replace('https://', '').replace(/\/$/, '')}</a>.</p>
+      <p>Le responsable du traitement est Kolo Brand Studio, entreprise établie en Côte d'Ivoire. Pour toute question sur vos données, contactez-nous sur WhatsApp au <a className="underline" href={WA.href}>{WA.label}</a> ou via notre site : <a className="underline" href={SITE}>{SITE.replace('https://', '').replace(/\/$/, '')}</a>.</p>
     </Section>
 
     <Section titre="2. Données que nous traitons">
@@ -56,7 +57,7 @@ export default function Confidentialite() {
       <p>Conformément à la loi ivoirienne n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, vous disposez des droits suivants : accès, rectification, opposition, effacement et portabilité de vos données, ainsi que le retrait de votre consentement.</p>
       <p className="mt-2"><strong>Pour demander la suppression de vos données :</strong></p>
       <ol className="list-decimal space-y-1 pl-6">
-        <li>Écrivez-nous via notre site ou répondez à l'un de nos messages, en précisant « Suppression de mes données » et le numéro ou l'adresse e-mail concerné.</li>
+        <li>Écrivez-nous sur WhatsApp au <a className="underline" href={WA.href}>{WA.label}</a>, via notre site ou en répondant à l'un de nos messages, en précisant « Suppression de mes données » et le numéro ou l'adresse e-mail concerné.</li>
         <li>Nous vérifions votre identité, puis supprimons ou anonymisons vos données dans un délai d'un mois, sauf obligation légale de conservation.</li>
         <li>Nous vous confirmons la suppression.</li>
       </ol>
