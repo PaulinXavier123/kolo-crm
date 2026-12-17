@@ -1,4 +1,4 @@
-:HL["/kolo-crm/_next/static/css/8812098a35835586.css","style"]
+:HL["/kolo-crm/_next/static/css/30e0c03711dffc8c.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"merci","h":96,"c":"$Q2"}]]
-0:{"b":"GXItY_dqCRcaIXf6y0Sn3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"IZsie_nea5Nzfk6tKAqgA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

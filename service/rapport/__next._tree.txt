@@ -1,6 +1,6 @@
-:HL["/kolo-crm/_next/static/css/8812098a35835586.css","style"]
+:HL["/kolo-crm/_next/static/css/30e0c03711dffc8c.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"rapport","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"service","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"GXItY_dqCRcaIXf6y0Sn3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"IZsie_nea5Nzfk6tKAqgA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

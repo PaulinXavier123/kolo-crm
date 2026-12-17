@@ -1,0 +1,5 @@
+:HL["/kolo-crm/_next/static/css/30e0c03711dffc8c.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"liens","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
+0:{"b":"IZsie_nea5Nzfk6tKAqgA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
