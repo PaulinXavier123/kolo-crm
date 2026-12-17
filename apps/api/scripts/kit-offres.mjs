@@ -245,5 +245,17 @@ export function kitOffres(h) {
     camp('2027-03-10T09:00:00Z', by['sur-mesure'], 'Un accompagnement construit autour de vos objectifs', 'Institutions, fédérations, PME aux besoins multiples : quand aucune formule ne vous ressemble, nous assemblons les pôles Kolo selon vos objectifs.'),
   );
 
-  return { O, TEMPLATES, FORMS, PAGES, WORKFLOWS, CAMPAIGNS, LISTS, NOS_OFFRES, SECTEURS };
+  // ——— Catalogue produits : une fiche par offre, reprise dans les devis ———
+  const PRODUCTS = O.map((o, i) => {
+    const mensuelle = !!o.periode;
+    const prix = mensuelle ? Number(o.prix.replace(/\D/g, '')) : o.valeur;
+    const condition = mensuelle
+      ? `Prix mensuel. ${CONDITIONS}`
+      : prix ? `Prix de départ : ${o.prix.toLowerCase()}. Montant final confirmé dans la proposition commerciale. Paiement par Wave, Orange Money, MTN Money ou virement.`
+        : 'Sur devis : périmètre et montant confirmés dans la proposition commerciale.';
+    return { name: o.nom, sku: `KOLO-${String(i + 1).padStart(2, '0')}-${o.key.toUpperCase()}`, category: mensuelle || !prix ? 'Formule mensuelle' : 'Prestation ponctuelle', price: prix,
+      description: `${o.pole}.\n• ${o.inclus.join('\n• ')}\n${condition}\nPage de l’offre : ${lien(o.slug)}`, image_url: photo(P[o.ph]) };
+  });
+
+  return { O, TEMPLATES, FORMS, PAGES, WORKFLOWS, CAMPAIGNS, LISTS, NOS_OFFRES, SECTEURS, PRODUCTS };
 }
