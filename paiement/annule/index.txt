@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+2:"static/chunks/538-556fde42d21bf75c.js"
+3:"static/chunks/9375-6d8ba6ff5b0a1224.js"
+4:"static/chunks/3397-3168fae8ce46d128.js"
+5:"static/chunks/app/layout-e3437d1de80b0cde.js"
+6:I[3978,["538","$2","9375","$3","3397","$4","7177","$5"],"default"]
+7:I[9630,[],""]
+8:I[1380,[],""]
+d:I[887,[],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[887,[],"$10"]
+13:"MetadataBoundary"
+14:I[887,[],"$13"]
+16:I[5718,[],"default",1]
+:HL["/kolo-crm/_next/static/css/8812098a35835586.css","style"]
+a:X
+c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto max-w-lg px-6 py-20","children":[["$","p",null,{"className":"text-sm font-semibold","children":"Kolo Brand Studio"}],["$","h1",null,{"className":"mt-2 text-3xl font-semibold","children":"Paiement non finalisé"}],["$","p",null,{"className":"mt-3 text-lg","children":"Le paiement a été annulé ou n’a pas abouti : aucun montant n’a été prélevé. Vous pouvez réessayer depuis le lien reçu, ou nous contacter pour choisir un autre moyen de paiement."}],["$","p",null,{"className":"mt-8 text-sm text-muted","children":["Une question ? Écrivez-nous sur WhatsApp au ",["$","a",null,{"className":"underline","href":"https://wa.me/2250749623233","children":"+225 07 49 62 32 33"}],"."]}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+b:[["children",{"s":"annule","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qc"}]]
+9:[["children",{"s":"paiement","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","paiement","annule",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/kolo-crm/_next/static/css/8812098a35835586.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"fr","children":["$","body",null,{"className":"min-h-dvh antialiased","children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"lUWdIQtPfsDgg1ZiBgzxH"}
+a:C
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0A0A0A"}]]
+f:null
+15:[["$","title","0",{"children":"Paiement non finalisé — Kolo Brand Studio · KOLO CRM"}],["$","meta","1",{"name":"description","content":"KOLO CRM — Toutes vos relations clients. Un seul espace."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}]]
