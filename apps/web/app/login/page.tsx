@@ -3,6 +3,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api, ApiError, setCsrf } from '@/lib/api';
 import { Button, Input, Label } from '@/components/ui';
+import { appHref } from '@/lib/site';
 
 type Step = 'password' | 'mfa' | 'otp-request' | 'otp-verify' | 'forgot' | 'reset';
 
@@ -12,7 +13,7 @@ function LoginForm() {
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [code, setCode] = useState('');
   const [msg, setMsg] = useState<string | null>(null); const [err, setErr] = useState<string | null>(null); const [busy, setBusy] = useState(false);
 
-  const done = (csrf: string) => { setCsrf(csrf); location.href = next.startsWith('/') && !next.startsWith('//') ? next : '/'; };
+  const done = (csrf: string) => { setCsrf(csrf); location.href = appHref(next.startsWith('/') && !next.startsWith('//') ? next : '/'); };
   const run = async (fn: () => Promise<void>) => { setBusy(true); setErr(null); try { await fn(); } catch (e) { setErr(e instanceof ApiError ? e.message : 'Connexion impossible'); } finally { setBusy(false); } };
 
   const submit = (e: React.FormEvent) => { e.preventDefault(); run(async () => {

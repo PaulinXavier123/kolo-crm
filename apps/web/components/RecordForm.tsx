@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api, ApiError, qs } from '@/lib/api';
+import { api, ApiError, openApi, qs } from '@/lib/api';
 import { FieldMeta, ResourceMeta, useDebounced, useUsers } from '@/lib/hooks';
 import { fieldLabel, refResource, valueLabel } from '@/lib/labels';
 import { labelOf } from '@/lib/format';
@@ -57,7 +57,7 @@ export function FileInput({ value, onChange }: { value: string | null; onChange:
     const file = e.target.files?.[0]; if (!file) return; setState('Envoi…');
     const fd = new FormData(); fd.append('file', file);
     try { const r = await api<any>('/files', { body: fd }); onChange(r.id); setState(`${r.name} (${Math.round(r.size / 1024)} Ko)`); } catch (x) { setState(x instanceof ApiError ? x.message : 'Échec de l’envoi'); }
-  }} />{state && <span className="text-xs text-muted">{state}</span>}{value && <a className="text-xs underline" href={`/api/v1/files/${value}?download=1`}>Télécharger</a>}</div>;
+  }} />{state && <span className="text-xs text-muted">{state}</span>}{value && <button type="button" className="text-xs underline" onClick={() => openApi(`/api/v1/files/${value}?download=1`, { download: true }).catch(() => {})}>Télécharger</button>}</div>;
 }
 const toLocal = (v: string) => { const d = new Date(v); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 

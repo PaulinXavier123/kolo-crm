@@ -8,6 +8,7 @@ import { NAV } from '@/lib/nav';
 import { can, useDebounced, useMe } from '@/lib/hooks';
 import { cx, Skeleton } from './ui';
 import { dateTime, initials } from '@/lib/format';
+import { apiUrl, appHref, appPath, CROSS_SITE } from '@/lib/site';
 
 function Logo() {
   return <Link href="/" className="flex items-center gap-2 px-2"><span className="grid size-8 place-items-center rounded-lg bg-ink text-sm font-semibold text-white">K</span><span className="text-[15px] font-semibold tracking-tight">KOLO CRM</span></Link>;
@@ -103,7 +104,7 @@ function Notifications() {
 
 function UserMenu() {
   const { data: me } = useMe(); const [open, setOpen] = useState(false);
-  const logout = async () => { await api('/auth/logout', { method: 'POST' }).catch(() => {}); location.href = '/login'; };
+  const logout = async () => { await api('/auth/logout', { method: 'POST' }).catch(() => {}); location.href = appHref('/login'); };
   return (
     <div className="relative">
       <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 hover:bg-mist" aria-label="Mon compte">
@@ -112,7 +113,7 @@ function UserMenu() {
       </button>
       {open && <div className="absolute right-0 top-12 z-40 w-56 overflow-hidden rounded-xl border border-line bg-white text-sm shadow-lg">
         <Link href="/compte" onClick={() => setOpen(false)} className="block px-4 py-2.5 hover:bg-mist">Mon compte et sécurité</Link>
-        <a href="/api/docs" target="_blank" rel="noopener" className="block px-4 py-2.5 hover:bg-mist">Documentation API</a>
+        <a href={apiUrl(CROSS_SITE ? '/api/docs/json' : '/api/docs')} target="_blank" rel="noopener" className="block px-4 py-2.5 hover:bg-mist">Documentation API</a>
         <button onClick={logout} className="block w-full px-4 py-2.5 text-left text-danger hover:bg-rose">Se déconnecter</button>
       </div>}
     </div>
@@ -121,7 +122,7 @@ function UserMenu() {
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const { data: me, isLoading, isError } = useMe(); const [mobile, setMobile] = useState(false); const router = useRouter();
-  useEffect(() => { if (isError) router.replace(`/login?next=${encodeURIComponent(location.pathname)}`); }, [isError, router]);
+  useEffect(() => { if (isError) router.replace(`/login?next=${encodeURIComponent(appPath())}`); }, [isError, router]);
   if (isLoading || !me) return <div className="grid min-h-dvh place-items-center"><div className="w-64 space-y-3"><Skeleton className="h-8 w-32" /><Skeleton /><Skeleton className="h-4 w-2/3" /></div></div>;
   return (
     <div className="flex min-h-dvh">

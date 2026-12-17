@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { getCsrf } from '@/lib/api';
+import { apiUrl, appPath, credentials } from '@/lib/site';
 
 // Règle 30 — mesure de la vitesse réelle chez les utilisateurs (Core Web Vitals), sans bibliothèque tierce.
 // Une mesure par chargement de page : LCP, FCP, TTFB, CLS et INP (pire interaction de la visite).
@@ -8,7 +9,7 @@ import { getCsrf } from '@/lib/api';
 export default function WebVitals() {
   useEffect(() => {
     if (typeof PerformanceObserver === 'undefined') return;
-    const page = location.pathname;
+    const page = appPath();
     const m: Record<string, number> = {};
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     if (nav) m.TTFB = nav.responseStart;
@@ -28,8 +29,8 @@ export default function WebVitals() {
       if (!csrf || !metrics.length) return;
       sent = true;
       const conn = (navigator as any).connection?.effectiveType as string | undefined;
-      fetch('/api/v1/rum', {
-        method: 'POST', keepalive: true, credentials: 'same-origin',
+      fetch(apiUrl('/api/v1/rum'), {
+        method: 'POST', keepalive: true, credentials,
         headers: { 'content-type': 'application/json', 'x-csrf-token': csrf },
         body: JSON.stringify({ page, connection: conn, device: matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop', metrics }),
       }).catch(() => {});

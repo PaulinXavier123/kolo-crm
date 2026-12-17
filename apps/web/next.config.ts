@@ -6,6 +6,9 @@ import type { NextConfig } from 'next';
 //    la fonction pages/api/[[...path]].ts, sur le même domaine que l'interface ;
 //  - serveur (Docker, VPS) : l'API Fastify est un processus à part ; Next réécrit /api, /public, /t, /u, /p vers elle.
 const onVercel = process.env.KOLO_PLATFORM ? process.env.KOLO_PLATFORM === 'vercel' : !!process.env.VERCEL;
+//  - statique (KOLO_PLATFORM=static) : interface exportée en fichiers (GitHub Pages), API sur un autre domaine (Supabase),
+//    voir NEXT_PUBLIC_API_BASE et NEXT_PUBLIC_BASE_PATH, et scripts/build-static.mjs.
+const isStatic = process.env.KOLO_PLATFORM === 'static';
 const API = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
 const ROOT = path.join(__dirname, '..', '..');
 const PUBLIC_PREFIXES = ['/public', '/t', '/u', '/p'];
@@ -16,7 +19,18 @@ const ENGINE_PACKAGES = [
   '@fastify/swagger', '@fastify/swagger-ui', 'pg', 'argon2', 'bullmq', 'ioredis', 'exceljs', 'nodemailer', '@anthropic-ai/sdk',
 ];
 
-const config: NextConfig = {
+const staticConfig: NextConfig = {
+  output: 'export',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  poweredByHeader: false,
+  reactStrictMode: true,
+  images: { unoptimized: true },
+  outputFileTracingRoot: ROOT,
+  turbopack: { root: ROOT },
+};
+
+const config: NextConfig = isStatic ? staticConfig : {
   output: onVercel ? undefined : 'standalone',
   poweredByHeader: false,
   reactStrictMode: true,

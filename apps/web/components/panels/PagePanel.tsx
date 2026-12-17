@@ -2,6 +2,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '@/lib/api';
 import { Badge, Button, Card, useToast } from '../ui';
+import { apiUrl } from '@/lib/site';
 
 export default function PagePanel({ id, row }: { id: string; row: any }) {
   const qc = useQueryClient(); const toast = useToast();
@@ -10,10 +11,10 @@ export default function PagePanel({ id, row }: { id: string; row: any }) {
     catch (e) { toast(e instanceof ApiError ? e.message : 'Erreur', 'error'); }
   };
   return <Card title="Publication" action={<Badge value={row.status} />}>
-    <p className="mb-3 text-sm text-muted">Adresse publique : <a className="underline" href={`/p/${row.slug}`} target="_blank" rel="noopener">/p/{row.slug}</a>{row.custom_domain && <> · domaine personnalisé : {row.custom_domain} (CNAME vers le serveur KOLO)</>}</p>
+    <p className="mb-3 text-sm text-muted">Adresse publique : <a className="underline" href={apiUrl(`/p/${row.slug}`)} target="_blank" rel="noopener">/p/{row.slug}</a>{row.custom_domain && <> · domaine personnalisé : {row.custom_domain} (CNAME vers le serveur KOLO)</>}</p>
     <p className="mb-4 text-sm">{row.views ?? 0} vues · {row.conversions ?? 0} conversions</p>
     <div className="flex gap-2">{row.status === 'published' ? <Button variant="ghost" onClick={() => act('unpublish')}>Dépublier</Button> : <Button onClick={() => act('publish')}>Publier</Button>}
-      <a href={`/p/${row.slug}`} target="_blank" rel="noopener"><Button variant="ghost">Voir la page</Button></a></div>
+      <a href={apiUrl(`/p/${row.slug}`)} target="_blank" rel="noopener"><Button variant="ghost">Voir la page</Button></a></div>
     <p className="mt-4 text-xs text-muted">Blocs disponibles : hero, text, image, video, form, features, testimonial, cta. Modifiez-les dans « Paramètres avancés ».</p>
   </Card>;
 }

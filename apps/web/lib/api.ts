@@ -1,3 +1,5 @@
+import { appHref, appPath, apiUrl, credentials } from './site';
+
 // Client HTTP unique : cookie de session httpOnly + jeton CSRF en en-tête pour toute écriture.
 let csrf = '';
 export const setCsrf = (t: string) => { csrf = t; };
@@ -15,12 +17,12 @@ export async function api<T = any>(path: string, opts: Opts = {}): Promise<T> {
   const headers: Record<string, string> = {};
   if (opts.body !== undefined && !isForm) headers['content-type'] = 'application/json';
   if (method !== 'GET') headers['x-csrf-token'] = csrf;
-  const res = await fetch(`/api/v1${path}`, {
-    method, headers, credentials: 'same-origin', signal: opts.signal,
+  const res = await fetch(apiUrl(`/api/v1${path}`), {
+    method, headers, credentials, signal: opts.signal,
     body: opts.body === undefined ? undefined : isForm ? (opts.body as FormData) : JSON.stringify(opts.body),
   });
   if (res.status === 401 && !path.startsWith('/auth/')) {
-    if (typeof window !== 'undefined' && !location.pathname.startsWith('/login')) location.href = `/login?next=${encodeURIComponent(location.pathname)}`;
+    if (typeof window !== 'undefined' && !appPath().startsWith('/login')) location.href = appHref(`/login?next=${encodeURIComponent(appPath())}`);
     throw new ApiError('Session expirée', 401);
   }
   if (!res.ok) {
@@ -40,8 +42,8 @@ export const qs = (o: Record<string, unknown>) => {
 
 /** Flux SSE de l'assistant IA : appelle onToken pour chaque fragment reçu (règle 13). */
 export async function streamAI(body: Record<string, unknown>, onToken: (t: string) => void, signal?: AbortSignal) {
-  const res = await fetch('/api/v1/ai/stream', {
-    method: 'POST', credentials: 'same-origin', signal,
+  const res = await fetch(apiUrl('/api/v1/ai/stream'), {
+    method: 'POST', credentials, signal,
     headers: { 'content-type': 'application/json', 'x-csrf-token': csrf }, body: JSON.stringify(body),
   });
   if (!res.ok || !res.body) { const j = await res.json().catch(() => ({} as any)); throw new ApiError(j.message || 'IA indisponible', res.status); }
@@ -58,4 +60,18 @@ export async function streamAI(body: Record<string, unknown>, onToken: (t: strin
       if (d.t) onToken(d.t);
     }
   }
+}
+
+/** Ouvre ou télécharge une ressource protégée de l'API (fichier, aperçu HTML) avec la session courante. */
+export async function openApi(path: string, opts: { download?: boolean } = {}) {
+  const res = await fetch(apiUrl(path), { credentials });
+  if (!res.ok) { const j = await res.json().catch(() => ({} as any)); throw new ApiError(j.message || `Erreur ${res.status}`, res.status); }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  if (opts.download) {
+    const name = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(res.headers.get('content-disposition') ?? '')?.[1];
+    const a = Object.assign(document.createElement('a'), { href: url, download: name ? decodeURIComponent(name) : 'fichier' });
+    document.body.appendChild(a); a.click(); a.remove();
+  } else window.open(url, '_blank', 'noopener');
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
