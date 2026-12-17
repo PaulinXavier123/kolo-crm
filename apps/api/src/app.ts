@@ -49,7 +49,7 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
   await app.register(helmet, { contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: config.CROSS_SITE ? 'cross-origin' : 'same-site' }, hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false });
   await app.register(cookie);
   // Interface sur un autre domaine que l'API (GitHub Pages + Supabase) : seule l'adresse de l'interface est autorisée, avec cookies.
-  if (config.CROSS_SITE) await app.register(cors, { origin: new URL(config.APP_URL).origin, credentials: true, maxAge: 86400,
+  if (config.CROSS_SITE) await app.register(cors, { origin: new URL(config.APP_URL).origin, credentials: true, maxAge: 86400, methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['content-type', 'x-csrf-token', 'idempotency-key', 'x-request-id'], exposedHeaders: ['x-request-id', 'server-timing', 'content-disposition'] });
   // Règle 9 : compression Brotli/gzip des réponses JSON et HTML (> 1 Ko). Sur Supabase, la passerelle compresse déjà.
   if (config.PLATFORM !== 'supabase') await app.register(compress, { encodings: ['br', 'gzip'], threshold: 1024 });
