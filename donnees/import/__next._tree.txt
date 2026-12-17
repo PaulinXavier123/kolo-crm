@@ -1,6 +1,6 @@
-:HL["/kolo-crm/_next/static/css/3b0c29e797dd2d7f.css","style"]
+:HL["/kolo-crm/_next/static/css/313bb872dbb7d3be.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"import","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"donnees","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"YfKCANqXQI51DbhGuNSdv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"QOOBo0JxTUNXwoyRWywts","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
