@@ -5,7 +5,7 @@ import { requirePerm, ctxOf } from '../lib/context.js';
 import { badRequest, notFound } from '../lib/errors.js';
 import { audit } from '../lib/audit.js';
 
-export const TRIGGERS = ['contact.created', 'contact.updated', 'form.submitted', 'contact.subscribed', 'email.clicked', 'order.created', 'cart.abandoned', 'deal.created', 'deal.updated', 'deal.won', 'meeting.booked', 'date.birthday', 'api.event', 'payment.succeeded', 'ticket.created'] as const;
+export const TRIGGERS = ['contact.created', 'contact.updated', 'form.submitted', 'contact.subscribed', 'email.clicked', 'order.created', 'cart.abandoned', 'deal.created', 'deal.updated', 'deal.won', 'deal.lost', 'meeting.booked', 'date.birthday', 'api.event', 'payment.succeeded', 'ticket.created'] as const;
 export const STEP_TYPES = ['send_email', 'send_sms', 'send_whatsapp', 'notify', 'set_attribute', 'add_tag', 'remove_tag', 'create_task', 'create_deal', 'assign', 'webhook', 'wait', 'condition', 'add_to_list', 'end'] as const;
 
 const StepZ = z.object({

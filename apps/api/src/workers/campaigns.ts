@@ -12,9 +12,11 @@ import { invalidatePrefix } from '../lib/redis.js';
 const BATCH = 200, CONCURRENCY = 8;
 
 // Ajoute suivi des clics (liens signés) à chaque lien http(s) du contenu.
-function trackLinks(html: string, mid: string) {
+export function trackLinks(html: string, mid: string) {
   return html.replace(/href="(https?:\/\/[^"]+)"/g, (_, url) => {
     const u = url.replace(/&amp;/g, '&');
+    // Le lien de désinscription n'est jamais compté comme un clic (sinon : points d'intérêt et scénarios déclenchés à tort).
+    if (u.startsWith(`${config.API_PUBLIC_URL}/u/`)) return `href="${url}"`;
     return `href="${config.API_PUBLIC_URL}/t/c/${mid}?u=${encodeURIComponent(u)}&s=${signLink(mid, u)}"`;
   });
 }

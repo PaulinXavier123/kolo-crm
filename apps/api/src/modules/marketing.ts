@@ -159,6 +159,9 @@ export async function marketingRoutes(app: FastifyInstance) {
           where id = (select id from contacts where workspace_id=$1 and email=$2 and archived_at is null order by created_at limit 1) returning id`, [f.workspace_id, email, data.first_name ?? null, data.last_name ?? null, data.phone ?? null, consent], c)
         ?? await one<any>(`insert into contacts (workspace_id, email, first_name, last_name, phone, source, email_consent, last_interaction_at) values ($1,$2,$3,$4,$5,$6,$7,now()) returning id`,
           [f.workspace_id, email, data.first_name ?? null, data.last_name ?? null, data.phone ?? null, `formulaire:${slug}`, consent], c);
+      // Réponses utiles à la qualification (entreprise, besoin, budget) : recopiées sur la fiche contact, sans écraser ce qui existe.
+      const extra = Object.fromEntries(['company', 'need', 'budget', 'sector'].filter((k) => data[k]).map((k) => [k, data[k]]));
+      if (Object.keys(extra).length) await q(`update contacts set attributes = $2::jsonb || coalesce(attributes, '{}'::jsonb) where id=$1`, [ct.id, extra], c);
       await q(`insert into form_submissions (workspace_id, form_id, contact_id, data, ip) values ($1,$2,$3,$4,$5)`, [f.workspace_id, f.id, ct.id, data, req.ip], c);
       await q(`update forms set submissions_count = submissions_count + 1 where id=$1`, [f.id], c);
       if (consent) await q(`insert into consent_records (workspace_id, contact_id, channel, granted, source, proof, ip) values ($1,$2,'email',true,$3,$4,$5)`, [f.workspace_id, ct.id, `formulaire:${slug}`, f.consent_text ?? 'case cochée', req.ip], c);
@@ -228,7 +231,7 @@ export async function marketingRoutes(app: FastifyInstance) {
       return one<any>(`insert into meetings (workspace_id, title, starts_at, ends_at, owner_id, contact_id, booking_page_id, description) values ($1,$2,$3,$4,$5,$6,$7,$8) returning id, contact_id`,
         [b.workspace_id, `${b.title} — ${d.name}`, start, end, b.owner_id, ct.id, b.id, d.note ?? null], c);
     });
-    await emit(b.workspace_id, 'meeting.booked', { meetingId: m.id, start: start.toISOString() }, { contactId: m.contact_id });
+    await emit(b.workspace_id, 'meeting.booked', { meetingId: m.id, start: start.toISOString(), startLabel: new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Africa/Abidjan' }).format(start), title: b.title }, { contactId: m.contact_id });
     return { ok: true, meetingId: m.id };
   });
 }

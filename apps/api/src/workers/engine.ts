@@ -8,6 +8,9 @@ import { sendWhatsApp } from '../providers/whatsapp.js';
 import { renderBlocks, emailLayout, personalize } from '../modules/render.js';
 import { notify } from '../modules/notify.js';
 import { emit } from '../lib/events.js';
+import { config } from '../lib/config.js';
+import { unsubToken } from '../modules/marketing.js';
+import { trackLinks } from './campaigns.js';
 
 const MAX_STEPS_PER_RUN = 50; // garde-fou anti-boucle
 
@@ -101,8 +104,13 @@ const log = (id: string, step: string | null, status: string, message: string) =
 
 async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branch?: 'else'; message?: string }> {
   const cfg = step.config ?? {}; const ws = ex.workspace_id; const vars = { contact: c, event: ex.context?.payload ?? {} };
-  const record = async (channel: string, to: string, subject: string | null, res: { provider: string; messageId: string }) => {
-    await q(`insert into messages (workspace_id, contact_id, channel, to_address, subject, provider, provider_message_id, status, sent_at, template_key) values ($1,$2,$3,$4,$5,$6,$7,'sent',now(),$8)`, [ws, c.id, channel, to, subject, res.provider, res.messageId, `workflow:${ex.workflow_id}`]);
+  // Le message est enregistré avant l'envoi : son identifiant sert au lien de désinscription et au suivi des ouvertures et clics.
+  const send = async (channel: string, to: string, subject: string | null, transactional: boolean, go: (mid: string) => Promise<{ provider: string; messageId: string }>) => {
+    const m = await one<any>(`insert into messages (workspace_id, contact_id, channel, to_address, subject, status, template_key, transactional) values ($1,$2,$3,$4,$5,'queued',$6,$7) returning id`, [ws, c.id, channel, to, subject, `workflow:${ex.workflow_id}`, transactional]);
+    try {
+      const res = await go(m.id);
+      await q(`update messages set provider=$2, provider_message_id=$3, status='sent', sent_at=now() where id=$1`, [m.id, res.provider, res.messageId]);
+    } catch (e: any) { await q(`update messages set status='failed', error=$2 where id=$1`, [m.id, String(e.message).slice(0, 300)]); throw e; }
     await q(`insert into activities (workspace_id, type, subject, contact_id) values ($1,$2,$3,$4)`, [ws, channel, `${channel.toUpperCase()} automatique : ${subject ?? ''}`.slice(0, 300), c.id]);
   };
   switch (step.type) {
@@ -111,26 +119,39 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
       return { wait: new Date(Date.now() + Math.max(ms, 60_000)) };
     }
     case 'condition': {
-      const v = String(cfg.field ?? '').split('.').reduce((o: any, p: string) => o?.[p], vars);
-      const ok = cfg.operator === 'has_tag' ? (c.tags ?? []).includes(cfg.value) : cfg.operator === 'gt' ? Number(v) > Number(cfg.value) : cfg.operator === 'not_empty' ? v != null && v !== '' : String(v ?? '') === String(cfg.value ?? '');
+      // « status » ou « contact.status » : un champ sans préfixe désigne le contact.
+      const path = String(cfg.field ?? ''); const full = /^(contact|event)\./.test(path) ? path : `contact.${path}`;
+      const v = full.split('.').reduce((o: any, p: string) => o?.[p], vars);
+      const sv = String(v ?? '').toLowerCase(), cv = String(cfg.value ?? '').toLowerCase();
+      const ok = cfg.operator === 'has_tag' ? (c.tags ?? []).map((t: string) => t.toLowerCase()).includes(cv)
+        : cfg.operator === 'gt' ? Number(v) > Number(cfg.value) : cfg.operator === 'lt' ? Number(v) < Number(cfg.value)
+        : cfg.operator === 'not_empty' ? v != null && v !== '' : cfg.operator === 'contains' ? sv.includes(cv)
+        : cfg.operator === 'neq' ? sv !== cv : sv === cv;
       return ok ? { message: 'Condition vraie' } : { branch: 'else', message: 'Condition fausse' };
     }
     case 'send_email': {
-      if (!c.email || !c.email_consent) return { message: 'Ignoré : pas d\'e-mail ou pas de consentement' };
-      const sup = await one(`select 1 from suppression_lists where workspace_id=$1 and channel='email' and value=$2`, [ws, c.email]); if (sup) return { message: 'Ignoré : adresse en liste de suppression' };
+      // Un e-mail transactionnel (confirmation demandée par la personne) part sans consentement marketing ; les autres le respectent.
+      const isTx = cfg.transactional === true;
+      if (!c.email || (!isTx && !c.email_consent)) return { message: 'Ignoré : pas d\'e-mail ou pas de consentement' };
+      if (!isTx) { const sup = await one(`select 1 from suppression_lists where workspace_id=$1 and channel='email' and value=$2`, [ws, c.email]); if (sup) return { message: 'Ignoré : adresse en liste de suppression' }; }
       const tpl = cfg.templateId ? await one<any>(`select subject, blocks from email_templates where id=$1 and workspace_id=$2`, [cfg.templateId, ws]) : null;
       const subject = personalize(tpl?.subject ?? cfg.subject ?? '', vars);
-      const html = emailLayout(renderBlocks(tpl?.blocks ?? [{ type: 'text', text: cfg.body ?? '' }], vars), {});
-      await record('email', c.email, subject, await sendEmail(ws, { to: c.email, subject, html }));
+      const transactional = isTx;
+      await send('email', c.email, subject, transactional, async (mid) => {
+        const unsub = `${config.API_PUBLIC_URL}/u/${unsubToken(mid)}`;
+        const inner = renderBlocks(tpl?.blocks ?? [{ type: 'text', text: cfg.body ?? '' }], vars);
+        const html = trackLinks(emailLayout(inner, { unsubscribeUrl: transactional ? undefined : unsub, pixelUrl: `${config.API_PUBLIC_URL}/t/o/${mid}`, preheader: personalize(cfg.preheader ?? '', vars) }), mid);
+        return sendEmail(ws, { to: c.email, subject, html, headers: transactional ? undefined : { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+      });
       return { message: `E-mail envoyé : ${subject}` };
     }
     case 'send_sms': {
       if (!c.phone || !c.sms_consent) return { message: 'Ignoré : pas de téléphone ou pas de consentement' };
-      const body = personalize(cfg.body ?? '', vars); await record('sms', c.phone, body.slice(0, 60), await sendSms(ws, c.phone, body)); return { message: 'SMS envoyé' };
+      const body = personalize(cfg.body ?? '', vars); await send('sms', c.phone, body.slice(0, 60), false, (mid) => sendSms(ws, c.phone, `${body}\nStop SMS : ${config.API_PUBLIC_URL}/u/${unsubToken(mid)}`, 'marketing')); return { message: 'SMS envoyé' };
     }
     case 'send_whatsapp': {
       if (!c.phone || !c.whatsapp_consent) return { message: 'Ignoré : pas de consentement WhatsApp' };
-      await record('whatsapp', c.phone, cfg.template, await sendWhatsApp(ws, c.phone, { template: cfg.template, variables: (cfg.variables ?? []).map((v: string) => personalize(v, vars)) })); return { message: 'WhatsApp envoyé' };
+      await send('whatsapp', c.phone, cfg.template, false, () => sendWhatsApp(ws, c.phone, { template: cfg.template, variables: (cfg.variables ?? []).map((v: string) => personalize(v, vars)) })); return { message: 'WhatsApp envoyé' };
     }
     case 'notify': {
       const uid = cfg.userId ?? c.owner_id; if (uid) await notify(ws, uid, personalize(cfg.title ?? 'Notification d\'automatisation', vars), personalize(cfg.body ?? '', vars), `/crm/contacts/${c.id}`);
@@ -139,7 +160,7 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
     case 'add_tag': await q(`update contacts set tags = array(select distinct unnest(tags || $2::text)) where id=$1`, [c.id, cfg.tag]); return { message: `Tag ajouté : ${cfg.tag}` };
     case 'remove_tag': await q(`update contacts set tags = array_remove(tags, $2) where id=$1`, [c.id, cfg.tag]); return { message: `Tag retiré : ${cfg.tag}` };
     case 'set_attribute': {
-      const allowed = ['status', 'source', 'city', 'job_title'];
+      const allowed = ['status', 'source', 'city', 'job_title']; cfg.field = String(cfg.field ?? '').replace(/^(contact\.)?attributes\./, '').replace(/^contact\./, '');
       if (allowed.includes(cfg.field)) await q(`update contacts set ${cfg.field}=$2 where id=$1`, [c.id, personalize(String(cfg.value ?? ''), vars)]);
       else await q(`update contacts set attributes = attributes || jsonb_build_object($2::text, $3::text) where id=$1`, [c.id, String(cfg.field).slice(0, 60), String(cfg.value ?? '')]);
       await q(`insert into contact_attributes (workspace_id, contact_id, key, value, source) values ($1,$2,$3,$4,'automation')`, [ws, c.id, cfg.field, JSON.stringify(cfg.value ?? null)]);

@@ -16,6 +16,7 @@ const newKey = (steps: Step[]) => { let i = steps.length + 1; while (steps.some(
 
 function StepCard({ s, steps, onChange, onRemove }: { s: Step; steps: Step[]; onChange: (s: Step) => void; onRemove: () => void }) {
   const users = useUsers(); const lists = useQuery({ queryKey: ['lists', 'list', {}], queryFn: () => api<any>('/lists?pageSize=100') });
+  const templates = useQuery({ queryKey: ['templates', 'list', {}], queryFn: () => api<any>('/templates?pageSize=100'), enabled: s.type === 'send_email' });
   const set = (k: string, v: any) => onChange({ ...s, config: { ...s.config, [k]: v } });
   const others = steps.filter((x) => x.key !== s.key);
   return <div className={cx('rounded-[14px] border bg-white p-4', s.type === 'condition' ? 'border-ink' : s.type === 'wait' ? 'border-line bg-lavande/40' : 'border-line')}>
@@ -27,6 +28,7 @@ function StepCard({ s, steps, onChange, onRemove }: { s: Step; steps: Step[]; on
         : kind === 'number' ? <Input type="number" value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value === '' ? undefined : Number(e.target.value))} />
         : kind === 'user' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value || undefined)}><option value="">— Responsable du contact —</option>{users.data?.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select>
         : kind === 'list' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)}><option value="">—</option>{lists.data?.data.map((l: any) => <option key={l.id} value={l.id}>{l.name}</option>)}</Select>
+        : kind === 'template' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value || undefined)}><option value="">— Aucun : objet et message ci-dessous —</option>{templates.data?.data.filter((t: any) => (t.channel ?? 'email') === 'email').map((t: any) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select>
         : kind === 'select' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)}><option value="">—</option>{opts!.map((o) => <option key={o} value={o}>{valueLabel(o)}</option>)}</Select>
         : <Input value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)} />}</label>)}
       {s.type === 'assign' && <label className="sm:col-span-2"><Label>Répartition entre (tour de rôle)</Label><div className="flex flex-wrap gap-3">{users.data?.map((u) => <label key={u.id} className="flex items-center gap-1 text-sm"><input type="checkbox" className="accent-ink" checked={(s.config.userIds ?? []).includes(u.id)} onChange={(e) => set('userIds', e.target.checked ? [...(s.config.userIds ?? []), u.id] : (s.config.userIds ?? []).filter((x: string) => x !== u.id))} />{u.name}</label>)}</div></label>}
@@ -66,7 +68,7 @@ export default function WorkflowEditor() {
       <Card title="Déclencheur"><div className="space-y-3">
         <label className="block"><Label>Nom</Label><Input value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} /></label>
         <label className="block"><Label>Quand</Label><Select value={d.trigger.type} onChange={(e) => setD({ ...d, trigger: { ...d.trigger, type: e.target.value } })}>{Object.entries(TRIGGER_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></label>
-        <label className="block"><Label hint="JSON, facultatif">Filtre sur l’événement</Label><Input placeholder='{"form_slug":"demande-audit"}' defaultValue={d.trigger.filter ? JSON.stringify(d.trigger.filter) : ''} onBlur={(e) => { try { setD({ ...d, trigger: { ...d.trigger, filter: e.target.value ? JSON.parse(e.target.value) : undefined } }); } catch { toast('Filtre JSON invalide', 'error'); } }} /></label>
+        <label className="block"><Label hint="JSON, facultatif">Filtre sur l’événement</Label><Input placeholder='{"slug":"demande-audit"}' defaultValue={d.trigger.filter ? JSON.stringify(d.trigger.filter) : ''} onBlur={(e) => { try { setD({ ...d, trigger: { ...d.trigger, filter: e.target.value ? JSON.parse(e.target.value) : undefined } }); } catch { toast('Filtre JSON invalide', 'error'); } }} /></label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-ink" checked={!!d.allow_reentry} onChange={(e) => setD({ ...d, allow_reentry: e.target.checked })} />Un contact peut repasser dans le scénario</label>
         <p className="text-xs text-muted">Protection : un même événement ne déclenche jamais deux exécutions (contrôle de doublons) ; 50 étapes maximum par exécution.</p>
       </div></Card>

@@ -98,7 +98,8 @@ export async function listResource(def: ResourceDef, ws: string, query: Record<s
 }
 
 export async function getResource(def: ResourceDef, ws: string, id: string) {
-  const cols = (def.detail ?? ['id', 'created_at', 'updated_at', ...def.fields.map((f) => f.name), ...(def.softDelete ? ['archived_at'] : [])]).map((c) => `t.${ident(c)}`);
+  // Sans liste « detail » : champs modifiables + colonnes affichées en liste (numéro, total… calculés par la base), sans doublon.
+  const cols = (def.detail ?? [...new Set(['id', 'created_at', 'updated_at', ...def.fields.map((f) => f.name), ...(def.list ?? []), ...(def.softDelete ? ['archived_at'] : [])])]).map((c) => `t.${ident(c)}`);
   const joinSel = (def.joins ?? []).flatMap((j) => j.select);
   const row = await one(`select ${[...cols, ...joinSel].join(', ')} from ${ident(def.table)} t ${(def.joins ?? []).map((j) => j.sql).join(' ')} where t.id=$1 and t.workspace_id=$2`, [id, ws]);
   if (!row) throw notFound(def.label);

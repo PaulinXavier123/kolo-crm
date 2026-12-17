@@ -47,18 +47,20 @@ export async function salesRoutes(app: FastifyInstance) {
       const status = st.kind === 'open' ? 'open' : st.kind;
       await q(`update deals set stage_id=$2, status=$3, position=coalesce($4, position), probability=$5, lost_reason=coalesce($6, lost_reason), closed_at = case when $3='open' then null else coalesce(closed_at, now()) end where id=$1`,
         [id, st.id, status, b.position ?? null, st.probability, b.lostReason ?? null], c);
+      const contacts = await q<any>('select contact_id from deal_contacts where deal_id=$1 order by created_at', [id], c);
       if (d.stage_id !== st.id) {
-        const contacts = await q<any>('select contact_id from deal_contacts where deal_id=$1', [id], c);
         await q(`insert into activities (workspace_id,type,subject,deal_id,contact_id,user_id,metadata) values ($1,'stage_change',$2,$3,$4,$5,$6)`,
           [ctx.workspaceId, `Étape : ${st.name}`, id, contacts[0]?.contact_id ?? null, ctx.userId, { from: d.stage_id, to: st.id }], c);
         if (status !== 'open') await q(`update contacts set status='customer' where id = any($1) and $2='won'`, [contacts.map((x) => x.contact_id), status], c);
       }
-      return { d, st, status, changed: d.stage_id !== st.id };
+      return { d, st, status, changed: d.stage_id !== st.id, contactId: (contacts[0]?.contact_id ?? null) as string | null };
     });
     if (result.changed) {
-      await emit(ctx.workspaceId, 'deal.updated', { id, stage: result.st.name });
-      if (result.status === 'won') await emit(ctx.workspaceId, 'deal.won', { id, name: result.d.name, value: result.d.value });
-      if (result.status === 'lost') await emit(ctx.workspaceId, 'deal.lost', { id, name: result.d.name, reason: b.lostReason });
+      // Le contact principal de l'opportunité accompagne l'événement : sans lui, aucun scénario (remerciement, fidélisation) ne peut démarrer.
+      const who = { contactId: result.contactId };
+      await emit(ctx.workspaceId, 'deal.updated', { id, stage: result.st.name }, who);
+      if (result.status === 'won') await emit(ctx.workspaceId, 'deal.won', { id, name: result.d.name, value: result.d.value }, who);
+      if (result.status === 'lost') await emit(ctx.workspaceId, 'deal.lost', { id, name: result.d.name, reason: b.lostReason }, who);
       await invalidatePrefix(`dash:${ctx.workspaceId}`);
     }
     return { ok: true, status: result.status };

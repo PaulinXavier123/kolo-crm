@@ -85,9 +85,12 @@ export function landingHtml(p: any, apiBase: string) {
       case 'image': return `<section><img src="${esc(safeUrl(b.url))}" alt="${esc(b.alt)}" loading="lazy" width="1100" height="600"></section>`;
       case 'video': return `<section><a href="${esc(safeUrl(b.href))}" class="btn ghost">▶ ${esc(b.label ?? 'Voir la vidéo')}</a></section>`;
       case 'form': return `<section id="form" class="form"><h2>${esc(b.title ?? 'Contactez-nous')}</h2><form method="post" action="${apiBase}/public/forms/${esc(b.formSlug)}?page=${esc(p.slug)}">
-        <input name="first_name" placeholder="Prénom" required><input name="last_name" placeholder="Nom"><input type="email" name="email" placeholder="E-mail professionnel" required><input name="phone" placeholder="Téléphone">
+        <input name="first_name" placeholder="Prénom" required><input name="last_name" placeholder="Nom"><input type="email" name="email" placeholder="E-mail professionnel" required><input name="phone" placeholder="Téléphone (WhatsApp)">
+        ${(Array.isArray(b.extra) ? b.extra : []).slice(0, 6).map((x: any) => { const n = String(x.name ?? '').replace(/[^a-z_]/g, '').slice(0, 30); if (!n) return '';
+          return Array.isArray(x.options) ? `<select name="${n}" aria-label="${esc(x.label)}"${x.required ? ' required' : ''}><option value="">${esc(x.label)}</option>${x.options.slice(0, 12).map((o: any) => `<option>${esc(o)}</option>`).join('')}</select>`
+            : `<input name="${n}" placeholder="${esc(x.label)}"${x.required ? ' required' : ''}>`; }).join('')}
         <input name="website_url_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="consent" value="yes" required> J'accepte d'être recontacté(e) par Kolo Brand Studio.</label><button class="btn">${esc(b.cta ?? 'Envoyer')}</button></form></section>`;
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> ${esc(b.consent ?? "J'accepte d'être recontacté(e) par Kolo Brand Studio.")}</label><button class="btn">${esc(b.cta ?? 'Envoyer')}</button></form></section>`;
       default: return '';
     }
   }).join('\n');
@@ -96,7 +99,7 @@ export function landingHtml(p: any, apiBase: string) {
 <meta name="description" content="${esc(seo.description ?? '')}"><meta property="og:title" content="${esc(seo.title ?? p.title)}"><meta property="og:description" content="${esc(seo.description ?? '')}">${seo.image ? `<meta property="og:image" content="${esc(seo.image)}">` : ''}
 <style>body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#0A0A0A}section{max-width:1100px;margin:0 auto;padding:56px 24px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .hero h1{font-size:44px;line-height:1.1;margin:0 0 16px}.hero p{font-size:18px;color:#374151}img{max-width:100%;height:auto;border-radius:20px}.btn{display:inline-block;background:#0A0A0A;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:600;text-decoration:none;font-size:16px;cursor:pointer}
-.ghost{background:#E4E8F6;color:#0A0A0A}.form form{display:grid;gap:12px;max-width:520px}.form input{padding:14px;border:1px solid #E4E8F6;border-radius:12px;font:inherit}.consent{font-size:13px;color:#374151}
+.ghost{background:#E4E8F6;color:#0A0A0A}.form form{display:grid;gap:12px;max-width:520px}.form input,.form select{padding:14px;border:1px solid #E4E8F6;border-radius:12px;font:inherit;background:#fff}.consent{font-size:13px;color:#374151}
 .text{background:#F5F6F8;border-radius:24px}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}}</style></head><body>${blocks}
 <footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio — Votre marque, visible et rentable.</footer></body></html>`;
 }
