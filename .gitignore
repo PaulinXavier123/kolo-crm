@@ -7,3 +7,4 @@ backups/
 storage/
 *.tsbuildinfo
 .vercel
+apps/web/out/

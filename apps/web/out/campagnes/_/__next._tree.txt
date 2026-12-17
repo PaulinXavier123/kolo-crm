@@ -1,6 +1,0 @@
-:HL["/kolo-crm/_next/static/css/79e1fb107e9ac6e2.css","style"]
-4:[["children",{"s":"__PAGE__","h":160}]]
-3:[["children",{"s":{"n":"id","t":"d","k":"_","s":[]},"h":96,"c":"$Q4"}]]
-2:[["children",{"s":"campagnes","h":96,"c":"$Q3"}]]
-1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"eycndrIHQqilkAylSmJV1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -32,8 +32,8 @@ import { aiRoutes } from './modules/ai-routes.js';
 
 export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = {}) {
   const app = Fastify({
-    ...(opts.rewriteUrl ? { rewriteUrl: (req: { url?: string }) => opts.rewriteUrl!(req.url ?? '/') } as any : {}),
     logger: config.NODE_ENV === 'test' ? false : { level: isProd ? 'info' : 'debug', redact: ['req.headers.authorization', 'req.headers.cookie', 'req.headers["x-csrf-token"]'] },
+    rewriteUrl: opts.rewriteUrl ? (req) => opts.rewriteUrl!(req.url ?? '/') : undefined,
     trustProxy: true, bodyLimit: 2 * 1024 * 1024, requestTimeout: 30_000,
     // Corrélation : chaque requête porte un identifiant, renvoyé dans X-Request-Id (traçabilité des lenteurs et erreurs).
     genReqId: (req) => String(req.headers['x-request-id'] ?? crypto.randomUUID()), requestIdHeader: 'x-request-id',
