@@ -15,7 +15,7 @@ Adresse du CRM : https://paulinxavier123.github.io/kolo-crm/
 2. Interface : `node apps/web/scripts/build-static.mjs`, puis copier `apps/web/out/` dans la branche `gh-pages` et pousser.
 
 ## Limites connues
-- Supabase sert le HTML de ses fonctions en texte brut : les landing pages, formulaires publics et pages de désinscription rendus par l'API s'affichent mal sur cette adresse (à servir depuis l'interface).
+- Supabase sert le HTML de ses fonctions en texte brut : l'API redirige donc vers l'interface pour les landing pages (`/p/<slug>/`, affichées dans un cadre isolé), la confirmation des formulaires (`/merci/`) et la désinscription (`/desinscription/`).
 - Interface et API sur deux domaines : cookie de session `SameSite=None; Partitioned`. Vérifié sur Chromium.
 - Offre gratuite Supabase : 500 Mo de base ; un projet inactif peut être mis en pause (les tâches planifiées l'appellent chaque minute).
 - Sauvegardes : celles de Supabase (quotidiennes) ; pas de restauration à la minute en offre gratuite.
