@@ -17,7 +17,7 @@ import { sendEmail } from '../providers/email.js';
 
 // Catalogue des connecteurs : chacun est configurable, testable, remplaçable. Les coûts sont ceux des fournisseurs, pas du CRM.
 export const CATALOG = [
-  { provider: 'brevo', category: 'E-mail', label: 'Brevo (API e-mail transactionnel et marketing)', fields: ['api_key'], cost: 'Selon volume d\'envoi Brevo' },
+  { provider: 'brevo', category: 'E-mail', label: 'Brevo (API e-mail transactionnel et marketing)', fields: ['api_key', 'sender_email', 'sender_name'], labels: { api_key: 'Clé API Brevo (commence par xkeysib-)', sender_email: 'Adresse d\'expéditeur validée dans Brevo', sender_name: 'Nom d\'expéditeur (ex. : Kolo Brand Studio)' }, help: 'Brevo → menu en haut à droite → SMTP et API → onglet Clés API → Générer une nouvelle clé. Plan gratuit : 300 e-mails par jour.', cost: 'Gratuit jusqu\'à 300 e-mails/jour, puis selon volume Brevo' },
   { provider: 'smtp', category: 'E-mail', label: 'Serveur SMTP (Google Workspace, Microsoft 365, Mailjet, SES…)', fields: ['url'], cost: 'Inclus ou au volume' },
   { provider: 'orange_sms', category: 'SMS', label: 'Orange SMS API (Côte d\'Ivoire)', fields: ['client_id', 'client_secret', 'sender'], cost: 'Bundles SMS Orange' },
   { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, VoIP)', fields: ['account_sid', 'auth_token', 'from'], cost: 'Au message / à la minute' },
@@ -198,7 +198,11 @@ export async function adminRoutes(app: FastifyInstance) {
     const ctx = ctxOf(req); const provider = (req.params as any).provider;
     let ok = true, error: string | null = null;
     try {
-      if (['brevo', 'smtp'].includes(provider)) await sendEmail(ctx.workspaceId, { to: ctx.email!, subject: 'Test de connexion KOLO CRM', html: '<p>Le connecteur e-mail fonctionne.</p>' });
+      const to = z.object({ to: z.string().email().optional() }).parse(req.body ?? {}).to ?? ctx.email!;
+      if (['brevo', 'smtp'].includes(provider)) {
+        const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });
+        if (r.provider === 'sandbox') throw new Error('Aucun fournisseur e-mail actif : l\'envoi est resté en mode test.');
+      }
       else if (provider === 'anthropic') { /* testé via l'assistant */ }
     } catch (e: any) { ok = false; error = String(e.message).slice(0, 300); }
     await q(`insert into integrations (workspace_id, provider, category, status, last_check_at, last_error) values ($1,$2,'—',$3,now(),$4)
@@ -218,7 +222,7 @@ export async function adminRoutes(app: FastifyInstance) {
   });
   app.post('/api/v1/system/backups', { preHandler: requirePerm('admin', 'create') }, async (req) => {
     const ctx = ctxOf(req);
-    if (config.SERVERLESS) throw badRequest('Sur Vercel, les sauvegardes sont assurées par Neon (restauration à une minute précise depuis la console Neon).');
+    if (config.SERVERLESS) throw badRequest(config.PLATFORM === 'supabase' ? 'Les sauvegardes sont assurées automatiquement chaque jour par Supabase (tableau de bord Supabase → Database → Backups).' : 'Sur Vercel, les sauvegardes sont assurées par Neon (restauration à une minute précise depuis la console Neon).');
     await enqueue('maintenance', 'backup', { requestedBy: ctx.userId });
     await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'backup.request', ip: req.ip }); return { ok: true, status: 'queued' };
   });
