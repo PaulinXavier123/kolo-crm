@@ -1,0 +1,4 @@
+:HL["/kolo-crm/_next/static/css/79e1fb107e9ac6e2.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"eycndrIHQqilkAylSmJV1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
