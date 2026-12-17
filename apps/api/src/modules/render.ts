@@ -77,13 +77,15 @@ ${qd.terms ? `<h3>Conditions</h3><p>${esc(qd.terms).replace(/\n/g, '<br>')}</p>`
 <p style="margin-top:48px;color:#6B7280;font-size:12px">Kolo Brand Studio — Votre marque, visible et rentable.</p></body></html>`;
 }
 
+// Lien interne (#form) : reste dans la page (target _self), sinon la balise <base target="_top"> de l'aperçu l'enverrait hors de la page.
+const link = (href: any) => { const h = safeUrl(href ?? '#form'); return `href="${esc(h)}"${String(h).startsWith('#') ? ' target="_self"' : ''}`; };
 const list = (a: any, max: number): any[] => (Array.isArray(a) ? a.slice(0, max) : []);
 // src : provenance de la visite (?utm_source= ou ?src= sur le lien partagé), transmise au formulaire pour mesurer chaque réseau.
 export function landingHtml(p: any, apiBase: string, src?: string) {
   const from = src ? `&src=${encodeURIComponent(String(src).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40))}` : '';
   const blocks = (p.blocks ?? []).map((b: any) => {
     switch (b.type) {
-      case 'hero': return `<section class="hero"><div><h1>${esc(b.title)}</h1><p>${esc(b.subtitle)}</p>${b.cta ? `<a class="btn" href="${esc(safeUrl(b.ctaHref ?? '#form'))}">${esc(b.cta)}</a>` : ''}</div>${b.image ? `<img src="${esc(safeUrl(b.image))}" alt="${esc(b.title)}" width="560" height="420" fetchpriority="high">` : ''}</section>`;
+      case 'hero': return `<section class="hero"><div><h1>${esc(b.title)}</h1><p>${esc(b.subtitle)}</p>${b.cta ? `<a class="btn" ${link(b.ctaHref)}>${esc(b.cta)}</a>` : ''}</div>${b.image ? `<img src="${esc(safeUrl(b.image))}" alt="${esc(b.title)}" width="560" height="420" fetchpriority="high">` : ''}</section>`;
       case 'text': return `<section class="text"><h2>${esc(b.title ?? '')}</h2><p>${esc(b.text ?? '').replace(/\n/g, '<br>')}</p></section>`;
       case 'image': return `<section><img src="${esc(safeUrl(b.url))}" alt="${esc(b.alt)}" loading="lazy" width="1100" height="600"></section>`;
       case 'video': return `<section><a href="${esc(safeUrl(b.href))}" class="btn ghost">▶ ${esc(b.label ?? 'Voir la vidéo')}</a></section>`;
@@ -95,10 +97,10 @@ export function landingHtml(p: any, apiBase: string, src?: string) {
         <input name="website_url_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" value="yes" required> ${esc(b.consent ?? "J'accepte d'être recontacté(e) par Kolo Brand Studio.")}</label><button class="btn">${esc(b.cta ?? 'Envoyer')}</button></form></section>`;
       case 'features': return `<section><h2>${esc(b.title ?? '')}</h2><div class="grid">${list(b.items, 9).map((x: any) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.text ?? '').replace(/\n/g, '<br>')}</p></div>`).join('')}</div></section>`;
-      case 'offers': return `<section id="offres"><h2>${esc(b.title ?? 'Nos offres')}</h2>${b.text ? `<p class="lead">${esc(b.text)}</p>` : ''}<div class="grid">${list(b.items, 6).map((x: any) => `<div class="card${x.badge ? ' star' : ''}">${x.badge ? `<span class="badge">${esc(x.badge)}</span>` : ''}<h3>${esc(x.name)}</h3><p class="price">${esc(x.price ?? '')}<small>${esc(x.period ?? '')}</small></p><ul>${list(x.points, 8).map((pt: any) => `<li>${esc(pt)}</li>`).join('')}</ul>${x.cta ? `<a class="btn" href="${esc(safeUrl(x.href ?? '#form'))}">${esc(x.cta)}</a>` : ''}</div>`).join('')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
+      case 'offers': return `<section id="offres"><h2>${esc(b.title ?? 'Nos offres')}</h2>${b.text ? `<p class="lead">${esc(b.text)}</p>` : ''}<div class="grid">${list(b.items, 6).map((x: any) => `<div class="card${x.badge ? ' star' : ''}">${x.badge ? `<span class="badge">${esc(x.badge)}</span>` : ''}<h3>${esc(x.name)}</h3><p class="price">${esc(x.price ?? '')}<small>${esc(x.period ?? '')}</small></p><ul>${list(x.points, 8).map((pt: any) => `<li>${esc(pt)}</li>`).join('')}</ul>${x.cta ? `<a class="btn" ${link(x.href)}>${esc(x.cta)}</a>` : ''}</div>`).join('')}</div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</section>`;
       case 'faq': return `<section><h2>${esc(b.title ?? 'Questions fréquentes')}</h2>${list(b.items, 12).map((x: any) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a ?? '').replace(/\n/g, '<br>')}</p></details>`).join('')}</section>`;
-      case 'links': return `<section class="links">${b.title ? `<h2>${esc(b.title)}</h2>` : ''}${list(b.items, 20).map((x: any) => `<a class="btn${x.ghost ? ' ghost' : ''}" href="${esc(safeUrl(x.href))}">${esc(x.label)}</a>`).join('')}</section>`;
-      case 'cta': return `<section class="cta"><h2>${esc(b.title ?? '')}</h2>${b.text ? `<p>${esc(b.text)}</p>` : ''}<a class="btn" href="${esc(safeUrl(b.href ?? '#form'))}">${esc(b.cta ?? 'Je me lance')}</a></section>`;
+      case 'links': return `<section class="links">${b.title ? `<h2>${esc(b.title)}</h2>` : ''}${list(b.items, 20).map((x: any) => `<a class="btn${x.ghost ? ' ghost' : ''}" ${link(x.href)}>${esc(x.label)}</a>`).join('')}</section>`;
+      case 'cta': return `<section class="cta"><h2>${esc(b.title ?? '')}</h2>${b.text ? `<p>${esc(b.text)}</p>` : ''}<a class="btn" ${link(b.href)}>${esc(b.cta ?? 'Je me lance')}</a></section>`;
       case 'testimonial': return `<section class="text"><blockquote>« ${esc(b.quote ?? '')} »</blockquote><p>${esc(b.author ?? '')}</p></section>`;
       default: return '';
     }
@@ -106,7 +108,7 @@ export function landingHtml(p: any, apiBase: string, src?: string) {
   const seo = p.seo ?? {};
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(seo.title ?? p.title)}</title>
 <meta name="description" content="${esc(seo.description ?? '')}"><meta property="og:title" content="${esc(seo.title ?? p.title)}"><meta property="og:description" content="${esc(seo.description ?? '')}">${seo.image ? `<meta property="og:image" content="${esc(seo.image)}">` : ''}
-<style>body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#0A0A0A}section{max-width:1100px;margin:0 auto;padding:56px 24px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+<style>html{scroll-behavior:smooth}body{margin:0;font-family:Outfit,system-ui,sans-serif;color:#0A0A0A}section{max-width:1100px;margin:0 auto;padding:56px 24px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .hero h1{font-size:44px;line-height:1.1;margin:0 0 16px}.hero p{font-size:18px;color:#374151}img{max-width:100%;height:auto;border-radius:20px}.btn{display:inline-block;background:#0A0A0A;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:600;text-decoration:none;font-size:16px;cursor:pointer}
 .ghost{background:#E4E8F6;color:#0A0A0A}.form form{display:grid;gap:12px;max-width:520px}.form input,.form select{padding:14px;border:1px solid #E4E8F6;border-radius:12px;font:inherit;background:#fff}.consent{font-size:13px;color:#374151}
 .text{background:#F5F6F8;border-radius:24px}h2{font-size:30px;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.card{border:1px solid #E4E8F6;border-radius:20px;padding:24px;background:#fff;position:relative}

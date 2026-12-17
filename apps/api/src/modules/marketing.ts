@@ -22,6 +22,37 @@ const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBR
 const publicPageUrl = (slug: string) => config.CROSS_SITE ? `${config.APP_URL}/p/${encodeURIComponent(slug)}/` : `${config.API_PUBLIC_URL}/p/${slug}`;
 
 export async function marketingRoutes(app: FastifyInstance) {
+  // « Liens & partage » : toutes les adresses publiques (pages, formulaires, réservation), ce qu'elles déclenchent et ce qu'elles rapportent.
+  app.get('/api/v1/share-links', { preHandler: requirePerm('marketing', 'read') }, async (req) => {
+    const ws = ctxOf(req).workspaceId;
+    const [pages, forms, flows, bySrc, booking] = await Promise.all([
+      q<any>(`select id, title, slug, status, views, conversions, seo->>'description' as description, blocks from landing_pages where workspace_id=$1 order by created_at`, [ws]),
+      q<any>(`select id, name, slug, status, submissions_count from forms where workspace_id=$1 order by created_at`, [ws]),
+      q<any>(`select w.id, w.name, w.status, w.trigger->'filter'->>'slug' as form_slug, (select count(*)::int from workflow_steps s where s.workflow_id=w.id and s.type='send_email') as emails,
+        (select count(*)::int from workflow_executions e where e.workflow_id=w.id) as runs from workflows w where w.workspace_id=$1 and w.trigger->>'type'='form.submitted'`, [ws]),
+      q<any>(`select f.slug, coalesce(fs.data->>'source_reseau','direct') as src, count(*)::int as n from form_submissions fs join forms f on f.id=fs.form_id where fs.workspace_id=$1 group by 1,2`, [ws]),
+      q<any>(`select bp.id, bp.slug, bp.title, bp.active, bp.duration_min, (select count(*)::int from meetings m where m.booking_page_id=bp.id) as meetings from booking_pages bp where bp.workspace_id=$1 order by bp.created_at`, [ws]),
+    ]);
+    const srcOf = (slug: string) => Object.fromEntries(bySrc.filter((x) => x.slug === slug).map((x) => [x.src, x.n]));
+    const formInfo = (slug: string) => { const f = forms.find((x) => x.slug === slug); return f && { ...f, workflows: flows.filter((w) => w.form_slug === slug), sources: srcOf(slug) }; };
+    const used = new Set<string>();
+    const outPages = pages.map((p) => {
+      const blocks = (p.blocks ?? []) as any[];
+      const formSlugs = [...new Set(blocks.filter((b) => b.type === 'form' && b.formSlug).map((b) => String(b.formSlug)))];
+      formSlugs.forEach((s) => used.add(s));
+      const hero = blocks.find((b) => b.type === 'hero');
+      const ob = blocks.filter((b) => b.type === 'offers'); const offer = ob.length === 1 && ob[0].items?.length === 1 ? ob[0].items[0] : null; // prix affiché seulement pour une page à offre unique
+      return { id: p.id, title: p.title, slug: p.slug, status: p.status, views: p.views, conversions: p.conversions, description: p.description, headline: hero?.title ?? null,
+        price: offer?.price ? `${offer.price}${offer.period ?? ''}` : null, url: publicPageUrl(p.slug), forms: formSlugs.map(formInfo).filter(Boolean) };
+    });
+    return {
+      app: config.APP_URL, networks: ['linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'whatsapp'],
+      pages: outPages,
+      forms: forms.filter((f) => !used.has(f.slug)).map((f) => formInfo(f.slug)),
+      booking: booking.map((b) => ({ ...b, url: `${config.APP_URL}/reserver/${encodeURIComponent(b.slug)}/` })),
+      whatsapp: 'https://wa.me/2250749623233',
+    };
+  });
   app.post('/api/v1/campaigns/:id/preview', { preHandler: requirePerm('marketing', 'read') }, async (req, rep) => {
     const ws = ctxOf(req).workspaceId;
     const c = await one<any>('select channel, subject, blocks, body from campaigns where id=$1 and workspace_id=$2', [(req.params as any).id, ws]); if (!c) throw notFound('Campagne');

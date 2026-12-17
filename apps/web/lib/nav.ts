@@ -29,7 +29,7 @@ export const NAV: NavSection[] = [
   ] },
   { key: 'campaigns', label: 'Campagnes', module: 'marketing', href: '/r/campaigns' },
   { key: 'forms', label: 'Formulaires et pages', module: 'marketing', items: [
-    { label: 'Formulaires', href: '/r/forms' }, { label: 'Landing pages', href: '/r/pages' },
+    { label: 'Liens & partage', href: '/liens' }, { label: 'Formulaires', href: '/r/forms' }, { label: 'Landing pages', href: '/r/pages' },
   ] },
   { key: 'ecommerce', label: 'E-commerce', module: 'ecommerce', items: [
     { label: 'Produits', href: '/r/products' }, { label: 'Commandes', href: '/r/orders' }, { label: 'Paiements', href: '/r/payments' },
