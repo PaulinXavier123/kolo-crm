@@ -8,8 +8,10 @@ const Env = z.object({
   REDIS_URL: z.string().default('redis://localhost:6379'),
   APP_URL: z.string().default('http://localhost:3000'),
   API_PUBLIC_URL: z.string().default('http://localhost:3000'),
-  // Clé maîtresse (32 octets hex) pour chiffrer secrets et configurations des connecteurs (AES-256-GCM).
-  ENCRYPTION_KEY: z.string().regex(/^[0-9a-f]{64}$/i).default('0'.repeat(64)),
+  // Clé maîtresse pour chiffrer secrets et configurations des connecteurs (AES-256-GCM) :
+  // 64 caractères hexadécimaux (openssl rand -hex 32) ou toute chaîne aléatoire d'au moins 32 caractères
+  // (par exemple la valeur du bouton « Generate » de Render), convertie en clé de 32 octets par SHA-256.
+  ENCRYPTION_KEY: z.string().regex(/^\S{32,}$/).default('0'.repeat(64)),
   SESSION_TTL_HOURS: z.coerce.number().default(12),
   STORAGE_DIR: z.string().default('./storage'),
   EXTERNAL_TIMEOUT_MS: z.coerce.number().default(8000),
@@ -41,7 +43,7 @@ const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, t
 const result = Env.safeParse(raw);
 if (!result.success) {
   const vars = result.error.issues.map((i) => i.path.join('.')).join(', ');
-  throw new Error(`Configuration invalide : ${vars}. ENCRYPTION_KEY doit faire 64 caractères hexadécimaux (openssl rand -hex 32), sans espace.`);
+  throw new Error(`Configuration invalide : ${vars}. ENCRYPTION_KEY doit faire au moins 32 caractères, sans espace (openssl rand -hex 32 ou bouton « Generate » de Render).`);
 }
 const parsed = result.data;
 if (parsed.NODE_ENV === 'production' && /^0+$/.test(parsed.ENCRYPTION_KEY)) {

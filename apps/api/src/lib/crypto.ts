@@ -2,7 +2,10 @@ import crypto from 'node:crypto';
 import argon2 from 'argon2';
 import { config } from './config.js';
 
-const KEY = Buffer.from(config.ENCRYPTION_KEY, 'hex');
+// 64 caractères hexadécimaux : utilisés tels quels (compatibilité). Sinon : SHA-256 de la chaîne.
+const KEY = /^[0-9a-f]{64}$/i.test(config.ENCRYPTION_KEY)
+  ? Buffer.from(config.ENCRYPTION_KEY, 'hex')
+  : crypto.createHash('sha256').update(config.ENCRYPTION_KEY, 'utf8').digest();
 
 export const sha256 = (s: string | Buffer) => crypto.createHash('sha256').update(s).digest('hex');
 export const randomToken = (bytes = 32) => crypto.randomBytes(bytes).toString('base64url');

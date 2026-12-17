@@ -25,7 +25,7 @@ services:
         value: /data/storage
       - key: BACKUP_CRON
         value: "*/15 * * * *"
-      - key: ENCRYPTION_KEY        # openssl rand -hex 32 — à conserver aussi hors de Render
+      - key: ENCRYPTION_KEY        # 32 caractères aléatoires minimum (openssl rand -hex 32 ou bouton Generate) — à conserver aussi hors de Render
         sync: false
       - key: APP_URL               # https://votre-site.netlify.app (ou votre domaine)
         sync: false
