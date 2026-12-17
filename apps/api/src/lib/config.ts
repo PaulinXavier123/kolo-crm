@@ -46,8 +46,10 @@ const Env = z.object({
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().optional(),
 });
 
+// Variables : process.env, ou l'objet fourni par l'hébergement Supabase (process.env y est en lecture seule).
+export const ENV: Record<string, string | undefined> = (globalThis as any).__KOLO_ENV ?? process.env;
 // Valeurs nettoyées : espaces et retours à la ligne collés par erreur retirés, champ vide = non défini.
-const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined]));
+const raw = Object.fromEntries(Object.entries(ENV).map(([k, v]) => [k, typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined]));
 // Intégration Neon de Vercel : selon sa version, la base arrive en DATABASE_URL ou en POSTGRES_URL.
 raw.DATABASE_URL ??= raw.POSTGRES_URL;
 raw.DATABASE_URL_UNPOOLED ??= raw.POSTGRES_URL_NON_POOLING;

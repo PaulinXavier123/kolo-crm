@@ -25,7 +25,9 @@ async function loadSettings() {
 
 async function boot() {
   const settings = await loadSettings();
-  Object.assign(process.env, settings, { KOLO_PLATFORM: 'supabase', NODE_ENV: 'production', DATABASE_URL: dbUrl, DB_POOL_MAX: settings.DB_POOL_MAX ?? '3' });
+  // process.env est en lecture seule dans Supabase Edge Runtime : la configuration passe par un objet global lu par lib/config.ts.
+  const base: Record<string, string> = env?.toObject?.() ?? {};
+  (globalThis as any).__KOLO_ENV = { ...base, ...settings, KOLO_PLATFORM: 'supabase', NODE_ENV: 'production', DATABASE_URL: dbUrl, DB_POOL_MAX: settings.DB_POOL_MAX ?? '3' };
   const { migrate } = await import('../db/migrate-core.js');
   await migrate(MIGRATIONS);
   const { one } = await import('../lib/db.js');

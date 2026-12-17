@@ -1,10 +1,10 @@
 import pg from 'pg';
-import { config } from './config.js';
+import { config, ENV } from './config.js';
 
 // Règle 25 : un pool unique et partagé, jamais une connexion par requête.
 export const pool = new pg.Pool({
   // Migrations et création du compte : connexion directe (KOLO_DB_DIRECT=1), sans le pooler de Neon.
-  connectionString: process.env.KOLO_DB_DIRECT === '1' && config.DATABASE_URL_UNPOOLED ? config.DATABASE_URL_UNPOOLED : config.DATABASE_URL,
+  connectionString: ENV.KOLO_DB_DIRECT === '1' && config.DATABASE_URL_UNPOOLED ? config.DATABASE_URL_UNPOOLED : config.DATABASE_URL,
   max: config.DB_POOL_MAX,
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 5_000,

@@ -1,3 +1,4 @@
+import { ENV } from '../lib/config.js';
 import { q, one } from '../lib/db.js';
 import { hashPassword, randomToken, passwordPolicy } from '../lib/crypto.js';
 import { SYSTEM_ROLES } from '../lib/permissions.js';
@@ -8,10 +9,10 @@ export async function seed({ demo = false }: { demo?: boolean } = {}) {
   // Initialisation : organisation Kolo Brand Studio, 12 rôles système, administrateur principal.
   // Avec --demo : jeu de données fictif pour la démonstration (aucune donnée réelle).
 
-  const adminEmail = (process.env.SEED_ADMIN_EMAIL?.trim() || 'admin@kolo.local').toLowerCase();
+  const adminEmail = (ENV.SEED_ADMIN_EMAIL?.trim() || 'admin@kolo.local').toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail)) throw new Error(`SEED_ADMIN_EMAIL invalide : « ${adminEmail} ».`);
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD?.trim() || (demo ? 'KoloDemo2026!' : randomToken(12) + 'Aa1');
-  if (process.env.SEED_ADMIN_PASSWORD?.trim()) {
+  const adminPassword = ENV.SEED_ADMIN_PASSWORD?.trim() || (demo ? 'KoloDemo2026!' : randomToken(12) + 'Aa1');
+  if (ENV.SEED_ADMIN_PASSWORD?.trim()) {
     const problem = passwordPolicy(adminPassword);
     if (problem) throw new Error(`SEED_ADMIN_PASSWORD refusé : ${problem}`);
   }
@@ -22,7 +23,7 @@ export async function seed({ demo = false }: { demo?: boolean } = {}) {
   const role = async (k: string) => (await one<any>(`select id from roles where workspace_id=$1 and key=$2`, [ws.id, k])).id;
   const existingAdmin = await one<any>(`select id from users where email=$1`, [adminEmail]);
   // Sur Vercel, le mot de passe ne doit jamais être tiré au hasard puis écrit dans le journal de build.
-  if (!existingAdmin && !demo && process.env.VERCEL && !process.env.SEED_ADMIN_PASSWORD?.trim()) {
+  if (!existingAdmin && !demo && ENV.VERCEL && !ENV.SEED_ADMIN_PASSWORD?.trim()) {
     throw new Error('Ajoutez SEED_ADMIN_EMAIL et SEED_ADMIN_PASSWORD dans Settings → Environment Variables du projet Vercel, puis relancez le déploiement.');
   }
   const adminId = existingAdmin?.id ?? (await one<any>(`insert into users (workspace_id, email, name, password_hash, role_id) values ($1,$2,'Administrateur Kolo',$3,$4) returning id`, [ws.id, adminEmail, await hashPassword(adminPassword), await role('owner')])).id;
@@ -145,5 +146,5 @@ export async function seed({ demo = false }: { demo?: boolean } = {}) {
     await q(`insert into reply_templates (workspace_id, name, body) values ($1,'Tarifs','Bonjour, merci pour votre message ! Nos prestations démarrent à 250 000 FCFA pour un audit de marque. Je vous propose un appel de 15 minutes pour cerner votre besoin.')`, [ws.id]);
     console.log('Jeu de démonstration créé : 10 entreprises, 60 contacts, 28 opportunités, campagnes, scénario, formulaire, landing page, tickets, produits, fidélité.');
   }
-  console.log(`\nOrganisation : Kolo Brand Studio\nAdministrateur : ${adminEmail}${existingAdmin ? ' (existant, mot de passe inchangé)' : `\nMot de passe initial : ${process.env.SEED_ADMIN_PASSWORD?.trim() ? 'celui de SEED_ADMIN_PASSWORD (non affiché)' : adminPassword}\n→ Changez-le dès la première connexion et activez la MFA.`}`);
+  console.log(`\nOrganisation : Kolo Brand Studio\nAdministrateur : ${adminEmail}${existingAdmin ? ' (existant, mot de passe inchangé)' : `\nMot de passe initial : ${ENV.SEED_ADMIN_PASSWORD?.trim() ? 'celui de SEED_ADMIN_PASSWORD (non affiché)' : adminPassword}\n→ Changez-le dès la première connexion et activez la MFA.`}`);
 }
