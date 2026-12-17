@@ -8,6 +8,7 @@ import { valueLabel } from '@/lib/labels';
 import { Badge, Button, Card, Input, Skeleton, Tabs, useToast } from '../ui';
 import AiBox from './AiBox';
 import TaskCheck from '../TaskCheck';
+import WhatsAppQuick from './WhatsAppQuick';
 
 export default function ContactPanel({ id, row }: { id: string; row: any }) {
   const [tab, setTab] = useState('timeline'); const toast = useToast(); const qc = useQueryClient(); const router = useRouter();
@@ -32,7 +33,8 @@ export default function ContactPanel({ id, row }: { id: string; row: any }) {
     try { const d = await api<any>(`/contacts/${id}/convert`, { body: { name: dealName || `Opportunité — ${row.first_name ?? ''} ${row.last_name ?? ''}`.trim(), value: Number(dealValue) || 0 } }); toast('Opportunité créée.'); router.push(`/r/deals/${d.id}`); }
     catch (e) { toast(e instanceof ApiError ? e.message : 'Erreur', 'error'); }
   };
-  return (
+  return (<>
+    <WhatsAppQuick id={id} row={row} />
     <Card>
       <Tabs value={tab} onChange={setTab} tabs={[{ key: 'timeline', label: 'Historique' }, { key: 'score', label: `Score ${row.score ?? 0}` }, { key: 'consent', label: 'Consentements' }, { key: 'deal', label: 'Convertir' }, { key: 'ai', label: 'Synthèse IA' }]} />
       {tab === 'timeline' && (tl.isLoading ? <div className="space-y-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12" />)}</div>
@@ -59,5 +61,5 @@ export default function ContactPanel({ id, row }: { id: string; row: any }) {
         <Button onClick={convert}>Convertir en opportunité</Button></div>}
       {tab === 'ai' && <AiBox feature="summarize_contact" contactId={id} prompt="Synthétise cette fiche et propose la prochaine action commerciale." label="Résumer la fiche" />}
     </Card>
-  );
+  </>);
 }
