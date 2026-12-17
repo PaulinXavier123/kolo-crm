@@ -100,7 +100,7 @@ Détails : [INTEGRATIONS.md](INTEGRATIONS.md). Sans clé, chaque connecteur rest
 | « ENCRYPTION_KEY doit être définie en production » | Variable absente. |
 | « Ajoutez SEED_ADMIN_EMAIL et SEED_ADMIN_PASSWORD… » | Variables absentes au premier déploiement. |
 | « SEED_ADMIN_PASSWORD refusé » | Mot de passe trop faible. |
-| « Hobby accounts are limited to daily cron jobs » | Passez le projet en offre Pro (étape 1). |
+| Message indiquant que l’offre Hobby limite les tâches planifiées (cron) à une par jour | Passez le projet en offre Pro (étape 1). |
 | Page `/api/cron/tick` → 503 « CRON_SECRET manquante » | Ajoutez `CRON_SECRET`, puis **Redeploy**. |
 
 ## Limites à connaître
