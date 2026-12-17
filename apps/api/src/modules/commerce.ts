@@ -145,6 +145,11 @@ export async function commerceRoutes(app: FastifyInstance) {
             ?? await one<any>(`insert into conversations (workspace_id, channel, contact_id, subject) values ($1,'whatsapp',$2,$3) returning id`, [ws, ct.id, text.slice(0, 80)], c);
           await q(`insert into conversation_messages (workspace_id, conversation_id, direction, body, external_id) values ($1,$2,'in',$3,$4)`, [ws, conv.id, text, msg.id], c);
           await q(`update conversations set last_message_at=now(), unread=true, status='open' where id=$1`, [conv.id], c);
+          // Réponse « STOP » : retrait du consentement WhatsApp, tracé comme preuve.
+          if (/^\s*(stop|arr[eê]t|arreter|arrêter|d[ée]sinscri(re|ption)|unsubscribe)\s*[.!]?\s*$/i.test(text)) {
+            await q(`update contacts set whatsapp_consent=false where id=$1`, [ct.id], c);
+            await q(`insert into consent_records (workspace_id, contact_id, channel, granted, source, proof) values ($1,$2,'whatsapp',false,'réponse STOP sur WhatsApp',$3)`, [ws, ct.id, msg.id], c);
+          }
         });
       }
     }
