@@ -15,12 +15,14 @@ import { enqueue, queueHealth } from '../lib/queue.js';
 import { invalidate, redisPing as pingRedis } from '../lib/redis.js';
 import { sendEmail } from '../providers/email.js';
 import { sendWhatsApp } from '../providers/whatsapp.js';
+import { sendSms } from '../providers/sms.js';
 
 // Catalogue des connecteurs : chacun est configurable, testable, remplaçable. Les coûts sont ceux des fournisseurs, pas du CRM.
 export const CATALOG = [
   { provider: 'brevo', category: 'E-mail', label: 'Brevo (API e-mail transactionnel et marketing)', fields: ['api_key', 'sender_email', 'sender_name'], labels: { api_key: 'Clé API Brevo (commence par xkeysib-)', sender_email: 'Adresse d\'expéditeur validée dans Brevo', sender_name: 'Nom d\'expéditeur (ex. : Kolo Brand Studio)' }, help: 'Brevo → menu en haut à droite → SMTP et API → onglet Clés API → Générer une nouvelle clé. Plan gratuit : 300 e-mails par jour.', cost: 'Gratuit jusqu\'à 300 e-mails/jour, puis selon volume Brevo' },
   { provider: 'smtp', category: 'E-mail', label: 'Serveur SMTP (Google Workspace, Microsoft 365, Mailjet, SES…)', fields: ['url'], cost: 'Inclus ou au volume' },
   { provider: 'orange_sms', category: 'SMS', label: 'Orange SMS API (Côte d\'Ivoire)', fields: ['client_id', 'client_secret', 'sender'], cost: 'Bundles SMS Orange' },
+  { provider: 'brevo_sms', category: 'SMS', label: 'Brevo SMS (même compte que les e-mails)', fields: ['sender', 'api_key'], labels: { sender: 'Nom d\'expéditeur affiché (11 caractères max, ex. KoloBrand)', api_key: 'Clé API Brevo (facultatif : reprend celle du connecteur Brevo e-mail)' }, help: 'Achetez des crédits SMS dans Brevo (menu de votre compte → Plans et facturation → SMS), puis indiquez ici le nom d\'expéditeur. La clé API du connecteur Brevo e-mail est réutilisée.', cost: 'Crédits SMS Brevo, prix par SMS selon le pays' },
   { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, VoIP)', fields: ['account_sid', 'auth_token', 'from'], cost: 'Au message / à la minute' },
   { provider: 'whatsapp', category: 'WhatsApp', label: 'WhatsApp Business Platform (Cloud API Meta)', fields: ['token', 'phone_number_id', 'waba_id', 'app_secret'], labels: { token: 'Jeton d\'accès permanent (utilisateur système Meta)', phone_number_id: 'Identifiant du numéro de téléphone (Phone number ID)', waba_id: 'Identifiant du compte WhatsApp Business (WABA ID)', app_secret: 'Clé secrète de l\'application Meta (App secret)' }, help: 'Ces valeurs se trouvent sur developers.facebook.com → votre application → WhatsApp → Configuration de l\'API, et Paramètres de l\'app → Général pour la clé secrète.', cost: 'Messages de service gratuits ; modèles marketing facturés par Meta à l\'unité' },
   { provider: 'meta', category: 'Réseaux sociaux', label: 'Meta (Messenger, Instagram)', fields: ['page_token', 'app_secret'], cost: 'Gratuit (API)' },
@@ -207,6 +209,11 @@ export async function adminRoutes(app: FastifyInstance) {
     let ok = true, error: string | null = null;
     try {
       const body = z.object({ to: z.string().max(200).optional() }).parse(req.body ?? {});
+      if (['brevo_sms', 'orange_sms', 'twilio'].includes(provider)) {
+        if (!body.to) throw new Error('Indiquez le numéro qui recevra le SMS de test.');
+        const r = await sendSms(ctx.workspaceId, body.to, 'Test KOLO CRM : les SMS fonctionnent.');
+        if (r.provider === 'sandbox') throw new Error('Aucun fournisseur SMS actif : l\'envoi est resté en mode test.');
+      }
       if (provider === 'whatsapp') {
         if (!body.to) throw new Error('Indiquez le numéro WhatsApp qui recevra le test.');
         // Modèle « hello_world » si le compte l'a ; sinon message texte (accepté si le destinataire a écrit au numéro dans les 24 h).
@@ -219,7 +226,7 @@ export async function adminRoutes(app: FastifyInstance) {
         }
         if (r.provider === 'sandbox') throw new Error('WhatsApp n\'est pas configuré : l\'envoi est resté en mode test.');
       }
-      const to = body.to && provider !== 'whatsapp' ? z.string().email('Adresse e-mail invalide').parse(body.to) : ctx.email!;
+      const to = body.to && ['brevo', 'smtp'].includes(provider) ? z.string().email('Adresse e-mail invalide').parse(body.to) : ctx.email!;
       if (['brevo', 'smtp'].includes(provider)) {
         const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });
         if (r.provider === 'sandbox') throw new Error('Aucun fournisseur e-mail actif : l\'envoi est resté en mode test.');

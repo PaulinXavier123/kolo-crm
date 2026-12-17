@@ -49,7 +49,8 @@ export async function sendCampaign(campaignId: string) {
             res = await sendEmail(c.workspace_id, { to: m.to_address, subject, html, fromName: c.sender_name, fromEmail: c.sender_email, headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
             await q(`update messages set subject=$2 where id=$1`, [m.id, subject]);
           } else if (c.channel === 'sms') {
-            res = await sendSms(c.workspace_id, m.to_address, personalize(c.body ?? '', vars) + '\nSTOP au 1234');
+            // Mention de désinscription obligatoire : lien personnel qui retire le consentement SMS.
+            res = await sendSms(c.workspace_id, m.to_address, `${personalize(c.body ?? '', vars)}\nStop SMS : ${config.API_PUBLIC_URL}/u/${unsubToken(m.id)}`, 'marketing');
           } else if (c.channel === 'whatsapp') {
             res = await sendWhatsApp(c.workspace_id, m.to_address, { template: c.whatsapp_template, variables: [m.first_name ?? ''] });
           } else throw new Error('Canal push : utilisez le SDK push (voir docs)');
