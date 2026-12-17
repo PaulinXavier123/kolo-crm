@@ -63,10 +63,11 @@ export async function streamAI(body: Record<string, unknown>, onToken: (t: strin
 }
 
 /** Ouvre ou télécharge une ressource protégée de l'API (fichier, aperçu HTML) avec la session courante. */
-export async function openApi(path: string, opts: { download?: boolean } = {}) {
+export async function openApi(path: string, opts: { download?: boolean; html?: boolean } = {}) {
   const res = await fetch(apiUrl(path), { credentials });
   if (!res.ok) { const j = await res.json().catch(() => ({} as any)); throw new ApiError(j.message || `Erreur ${res.status}`, res.status); }
-  const blob = await res.blob();
+  // Certains hébergeurs (Supabase) renvoient le HTML en text/plain : le type attendu est rétabli pour l'aperçu.
+  const blob = opts.html ? new Blob([await res.arrayBuffer()], { type: 'text/html;charset=utf-8' }) : await res.blob();
   const url = URL.createObjectURL(blob);
   if (opts.download) {
     const name = /filename\*?=(?:UTF-8'')?"?([^";]+)/i.exec(res.headers.get('content-disposition') ?? '')?.[1];

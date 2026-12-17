@@ -18,6 +18,9 @@ export const signLink = (mid: string, url: string) => hmac(SIGN_KEY, `${mid}|${u
 export const unsubToken = (mid: string) => `${mid}.${hmac(SIGN_KEY, `unsub|${mid}`).slice(0, 32)}`;
 const PIXEL = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 
+/** Adresse publique d'une landing page : servie par l'API, ou par l'interface quand celle-ci est sur un autre domaine. */
+const publicPageUrl = (slug: string) => config.CROSS_SITE ? `${config.APP_URL}/p/${encodeURIComponent(slug)}/` : `${config.API_PUBLIC_URL}/p/${slug}`;
+
 export async function marketingRoutes(app: FastifyInstance) {
   app.post('/api/v1/campaigns/:id/preview', { preHandler: requirePerm('marketing', 'read') }, async (req, rep) => {
     const ws = ctxOf(req).workspaceId;
@@ -99,7 +102,7 @@ export async function marketingRoutes(app: FastifyInstance) {
       const r = await one(`update landing_pages set status=$3, published_at = case when $3='published' then now() else published_at end where id=$1 and workspace_id=$2 returning slug`, [(req.params as any).id, ctx.workspaceId, status]);
       if (!r) throw notFound('Page');
       await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: `page.${verb}`, entity: 'landing_pages', entityId: (req.params as any).id, ip: req.ip });
-      return { ok: true, url: `${config.API_PUBLIC_URL}/p/${(r as any).slug}` };
+      return { ok: true, url: publicPageUrl((r as any).slug) };
     });
   }
   app.get('/api/v1/forms/:id/submissions', { preHandler: requirePerm('marketing', 'read') }, async (req) =>
@@ -123,7 +126,8 @@ export async function marketingRoutes(app: FastifyInstance) {
   });
   app.get('/u/:token', async (req, rep) => {
     const [mid, sig] = String((req.params as any).token).split('.');
-    if (!mid || !sig || !safeEqual(unsubToken(mid), `${mid}.${sig}`)) return rep.code(400).send('Lien invalide');
+    // Interface sur un autre domaine (Supabase sert le HTML en texte brut) : confirmation affichée par l'interface.
+    if (!mid || !sig || !safeEqual(unsubToken(mid), `${mid}.${sig}`)) return config.CROSS_SITE ? rep.redirect(`${config.APP_URL}/desinscription/?ok=0`, 302) : rep.code(400).send('Lien invalide');
     const m = await one<any>(`select m.workspace_id, m.contact_id, m.channel, m.to_address, m.campaign_id from messages m where m.id=$1`, [mid]);
     if (m) await tx(async (c) => {
       await q(`insert into suppression_lists (workspace_id, channel, value, reason) values ($1,$2,$3,'unsubscribed') on conflict do nothing`, [m.workspace_id, m.channel, m.to_address], c);
@@ -133,6 +137,7 @@ export async function marketingRoutes(app: FastifyInstance) {
       }
       await q(`insert into message_events (workspace_id, message_id, type) values ($1,$2,'unsubscribed')`, [m.workspace_id, mid], c);
     });
+    if (config.CROSS_SITE) return rep.redirect(`${config.APP_URL}/desinscription/?ok=1`, 302);
     rep.header('content-type', 'text/html; charset=utf-8');
     return `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font-family:Outfit,sans-serif;max-width:520px;margin:80px auto;padding:24px"><h1>Désinscription confirmée</h1><p>Vous ne recevrez plus nos communications sur ce canal.</p><p style="color:#6B7280">Kolo Brand Studio</p></body></html>`;
   });
@@ -164,6 +169,7 @@ export async function marketingRoutes(app: FastifyInstance) {
     await emit(f.workspace_id, 'form.submitted', { formId: f.id, slug, data }, { contactId, source: 'form' });
     if ((req.headers['content-type'] ?? '').includes('application/x-www-form-urlencoded')) {
       if (f.redirect_url) return rep.redirect(f.redirect_url, 303);
+      if (config.CROSS_SITE) return rep.redirect(`${config.APP_URL}/merci/?m=${encodeURIComponent(String(f.success_message ?? '').slice(0, 500))}`, 303);
       rep.header('content-type', 'text/html; charset=utf-8');
       return `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><body style="font-family:Outfit,sans-serif;max-width:520px;margin:80px auto;padding:24px"><h1>Merci !</h1><p>${String(f.success_message).replace(/</g, '&lt;')}</p></body></html>`;
     }
@@ -174,7 +180,15 @@ export async function marketingRoutes(app: FastifyInstance) {
     q(`update forms set views=views+1 where slug=$1`, [(req.params as any).slug]).catch(() => {});
     return f;
   });
+  // Landing page en données : l'interface l'affiche (hébergement où l'API ne peut pas servir de HTML, comme Supabase).
+  app.get('/public/pages/:slug', async (req) => {
+    const p = await one<any>(`select id, workspace_id, title, slug, blocks, seo from landing_pages where slug=$1 and status='published'`, [(req.params as any).slug]);
+    if (!p) throw notFound('Page');
+    q(`update landing_pages set views = views + 1 where id=$1`, [p.id]).catch(() => {});
+    return { title: p.seo?.title ?? p.title, html: landingHtml(p, config.API_PUBLIC_URL) };
+  });
   app.get('/p/:slug', async (req, rep) => {
+    if (config.CROSS_SITE) return rep.redirect(publicPageUrl((req.params as any).slug), 302);
     const p = await one<any>(`select id, workspace_id, title, slug, blocks, seo from landing_pages where slug=$1 and status='published'`, [(req.params as any).slug]);
     if (!p) return rep.code(404).type('text/html').send('<h1>Page introuvable</h1>');
     q(`update landing_pages set views = views + 1 where id=$1`, [p.id]).catch(() => {});

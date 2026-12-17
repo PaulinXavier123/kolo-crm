@@ -18,7 +18,7 @@ export default function QuotePanel({ id, row }: { id: string; row: any }) {
     catch (e) { toast(e instanceof ApiError ? e.message : 'Erreur', 'error'); }
   };
   const dup = async () => { const r = await api<any>(`/quotes/${id}/duplicate`, { method: 'POST' }); router.push(`/r/quotes/${r.id}`); };
-  return <Card title={`Lignes du devis ${row.number}`} action={<div className="flex gap-2"><Button size="sm" variant="ghost" onClick={() => openApi(`/api/v1/quotes/${id}/html`).catch((e) => toast(e.message, 'error'))}>Aperçu / PDF</Button><Button size="sm" variant="ghost" onClick={dup}>Dupliquer</Button></div>}>
+  return <Card title={`Lignes du devis ${row.number}`} action={<div className="flex gap-2"><Button size="sm" variant="ghost" onClick={() => openApi(`/api/v1/quotes/${id}/html`, { html: true }).catch((e) => toast(e.message, 'error'))}>Aperçu / PDF</Button><Button size="sm" variant="ghost" onClick={dup}>Dupliquer</Button></div>}>
     <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-sm"><thead className="text-left text-xs text-muted"><tr><th className="pb-2">Prestation</th><th>Qté</th><th>Prix unitaire</th><th>Remise %</th><th>Taxe %</th><th /></tr></thead>
       <tbody>{items.map((it, i) => <tr key={i}><td className="pr-2 pb-2"><Input value={it.label} onChange={(e) => set(i, 'label', e.target.value)} /></td>
         <td className="pr-2"><Input type="number" className="w-16" value={it.quantity} onChange={(e) => set(i, 'quantity', e.target.value)} /></td>
