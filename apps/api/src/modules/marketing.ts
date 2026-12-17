@@ -33,6 +33,19 @@ export async function marketingRoutes(app: FastifyInstance) {
       q<any>(`select f.slug, coalesce(fs.data->>'source_reseau','direct') as src, count(*)::int as n from form_submissions fs join forms f on f.id=fs.form_id where fs.workspace_id=$1 group by 1,2`, [ws]),
       q<any>(`select bp.id, bp.slug, bp.title, bp.active, bp.duration_min, (select count(*)::int from meetings m where m.booking_page_id=bp.id) as meetings from booking_pages bp where bp.workspace_id=$1 order by bp.created_at`, [ws]),
     ]);
+    // Suivi KPI du calendrier éditorial : demandes d'audit (formulaire ou mot-clé AUDIT sur WhatsApp), rendez-vous, devis, clients signés, par semaine.
+    const AUDIT = `(e.type='form.submitted' and e.payload->>'slug'='demande-audit') or (e.type='whatsapp.received' and e.payload->>'keyword'='AUDIT')`;
+    const [kpiWeeks, auditMonth] = await Promise.all([
+      q<any>(`with w as (select generate_series(date_trunc('week', now()) - interval '5 weeks', date_trunc('week', now()), interval '1 week') as d)
+        select to_char(w.d, 'YYYY-MM-DD') as week,
+          (select count(distinct e.contact_id)::int from events e where e.workspace_id=$1 and (${AUDIT}) and e.created_at >= w.d and e.created_at < w.d + interval '1 week') as audit_requests,
+          (select count(distinct e.contact_id)::int from events e where e.workspace_id=$1 and e.type='whatsapp.received' and e.payload->>'keyword'='AUDIT' and e.created_at >= w.d and e.created_at < w.d + interval '1 week') as audit_whatsapp,
+          (select count(*)::int from meetings m where m.workspace_id=$1 and m.status <> 'cancelled' and m.starts_at >= w.d and m.starts_at < w.d + interval '1 week') as meetings,
+          (select count(*)::int from quotes qu where qu.workspace_id=$1 and qu.status in ('sent','accepted','refused') and qu.updated_at >= w.d and qu.updated_at < w.d + interval '1 week') as quotes_sent,
+          (select count(*)::int from deals d where d.workspace_id=$1 and d.status='won' and d.closed_at >= w.d and d.closed_at < w.d + interval '1 week') as won
+        from w order by w.d desc`, [ws]),
+      one<any>(`select count(distinct e.contact_id)::int as n from events e where e.workspace_id=$1 and (${AUDIT}) and e.created_at >= date_trunc('month', now())`, [ws]),
+    ]);
     const srcOf = (slug: string) => Object.fromEntries(bySrc.filter((x) => x.slug === slug).map((x) => [x.src, x.n]));
     const formInfo = (slug: string) => { const f = forms.find((x) => x.slug === slug); return f && { ...f, workflows: flows.filter((w) => w.form_slug === slug), sources: srcOf(slug) }; };
     const used = new Set<string>();
@@ -51,6 +64,7 @@ export async function marketingRoutes(app: FastifyInstance) {
       forms: forms.filter((f) => !used.has(f.slug)).map((f) => formInfo(f.slug)),
       booking: booking.map((b) => ({ ...b, url: `${config.APP_URL}/reserver/${encodeURIComponent(b.slug)}/` })),
       whatsapp: 'https://wa.me/2250749623233',
+      kpi: { auditPlaces: 10, auditThisMonth: auditMonth?.n ?? 0, weeks: kpiWeeks },
     };
   });
   app.post('/api/v1/campaigns/:id/preview', { preHandler: requirePerm('marketing', 'read') }, async (req, rep) => {

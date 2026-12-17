@@ -138,7 +138,7 @@ export async function commerceRoutes(app: FastifyInstance) {
       for (const msg of ch.value?.messages ?? []) {
         if (!(await firstTime('whatsapp', msg.id))) continue;
         const phone = '+' + msg.from; const local = msg.from.startsWith('225') ? '0' + msg.from.slice(3) : null; const text = msg.text?.body ?? `[${msg.type}]`;
-        await tx(async (c) => {
+        const contactId = await tx(async (c) => {
           const ct = await one<any>(`select id from contacts where workspace_id=$1 and regexp_replace(phone,'[^0-9+]','','g') in ($2, $3, $4) limit 1`, [ws, phone, msg.from, local ?? phone], c)
             ?? await one<any>(`insert into contacts (workspace_id, phone, first_name, source, whatsapp_consent) values ($1,$2,$3,'whatsapp',true) returning id`, [ws, phone, ch.value?.contacts?.[0]?.profile?.name ?? null], c);
           const conv = await one<any>(`select id from conversations where workspace_id=$1 and channel='whatsapp' and contact_id=$2 and status<>'closed' order by last_message_at desc limit 1`, [ws, ct.id], c)
@@ -149,8 +149,15 @@ export async function commerceRoutes(app: FastifyInstance) {
           if (/^\s*(stop|arr[eê]t|arreter|arrêter|d[ée]sinscri(re|ption)|unsubscribe)\s*[.!]?\s*$/i.test(text)) {
             await q(`update contacts set whatsapp_consent=false where id=$1`, [ct.id], c);
             await q(`insert into consent_records (workspace_id, contact_id, channel, granted, source, proof) values ($1,$2,'whatsapp',false,'réponse STOP sur WhatsApp',$3)`, [ws, ct.id, msg.id], c);
+            return null;
           }
+          return ct.id as string;
         });
+        // Mot-clé (premier mot du message, sans accents, en majuscules) : déclenche les automatisations « Message WhatsApp reçu ».
+        if (contactId && msg.text?.body) {
+          const keyword = text.trim().split(/\s+/)[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 30);
+          await emit(ws, 'whatsapp.received', { text: text.slice(0, 500), keyword }, { contactId, source: 'whatsapp', idempotencyKey: `wa-in-${msg.id}` });
+        }
       }
     }
     return { ok: true };

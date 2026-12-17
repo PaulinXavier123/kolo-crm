@@ -151,6 +151,16 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
     }
     case 'send_whatsapp': {
       if (!c.phone || !c.whatsapp_consent) return { message: 'Ignoré : pas de consentement WhatsApp' };
+      if (!cfg.template && cfg.text) {
+        // Message libre : autorisé par Meta seulement dans les 24 h qui suivent un message du contact.
+        const last = await one<any>(`select max(m.created_at) as at from conversation_messages m join conversations v on v.id=m.conversation_id where v.contact_id=$1 and v.channel='whatsapp' and m.direction='in'`, [c.id]);
+        if (!last?.at || Date.now() - new Date(last.at).getTime() > 24 * 3600_000) return { message: 'Ignoré : aucun message reçu du contact depuis moins de 24 h (utiliser un modèle approuvé)' };
+        const body = personalize(String(cfg.text), vars);
+        await send('whatsapp', c.phone, body.slice(0, 80), true, () => sendWhatsApp(ws, c.phone, { text: body }));
+        const conv = await one<any>(`select id from conversations where workspace_id=$1 and channel='whatsapp' and contact_id=$2 order by last_message_at desc nulls last limit 1`, [ws, c.id]);
+        if (conv) await q(`insert into conversation_messages (workspace_id, conversation_id, direction, body, status) values ($1,$2,'out',$3,'sent')`, [ws, conv.id, body]);
+        return { message: 'Réponse WhatsApp envoyée' };
+      }
       await send('whatsapp', c.phone, cfg.template, false, () => sendWhatsApp(ws, c.phone, { template: cfg.template, variables: (cfg.variables ?? []).map((v: string) => personalize(v, vars)) })); return { message: 'WhatsApp envoyé' };
     }
     case 'notify': {

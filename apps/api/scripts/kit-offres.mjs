@@ -191,6 +191,17 @@ export function kitOffres(h) {
     ['w1', 'wait', { days: 2 }, 'c1'], ['c1', 'condition', { field: '', operator: 'has_tag', value: 'RDV pris' }, 'fin', 'e1'], ['e1', 'send_email', mail('Audit — choisissez votre créneau (J+2)'), 'w2'],
     ['w2', 'wait', { days: 3 }, 'c2'], ['c2', 'condition', { field: '', operator: 'has_tag', value: 'RDV pris' }, 'fin', 'e2'], ['e2', 'send_email', mail('Audit — dernières places du mois (J+5)'), 'fin'], ['fin', 'end', {}, null]] });
 
+  // ——— Mot-clé AUDIT envoyé sur WhatsApp (CTA des publications du calendrier éditorial) ———
+  WORKFLOWS.push({ name: 'WhatsApp : mot-clé AUDIT, réponse immédiate et suivi', trigger: { type: 'whatsapp.received', filter: { keyword: 'AUDIT' } }, steps: [
+    ['r', 'send_whatsapp', { text: 'Bonjour {{contact.first_name|}}, merci pour votre message. Votre demande d’audit gratuit est bien reçue.\n\nPour le préparer, envoyez-nous ici :\n1. le lien de votre page Facebook, Instagram ou de votre site ;\n2. votre secteur d’activité ;\n3. ce que vous voulez obtenir cette année.\n\nLes 10 places du mois sont attribuées dans l’ordre d’arrivée. Nous vous confirmons la vôtre et vous envoyons vos priorités.\n\nL’équipe Kolo Brand Studio' }, 'a'],
+    ['a', 'assign', { admin: true }, 't1'], ['t1', 'add_tag', { tag: 'Audit demandé' }, 't2'], ['t2', 'add_tag', { tag: 'Source : WhatsApp AUDIT' }, 'd'],
+    ['d', 'create_deal', { name: 'Audit gratuit WhatsApp : {{contact.first_name|}} {{contact.phone|}}', value: 0 }, 'k'],
+    ['k', 'create_task', { title: 'AUDIT reçu sur WhatsApp ({{contact.phone|}}) : confirmer la place du mois et répondre', taskType: 'call', dueInHours: 2, priority: 'urgent' }, 'n'],
+    ['n', 'notify', { title: 'AUDIT reçu sur WhatsApp : {{contact.first_name|nouveau contact}}', body: 'Message reçu : « {{event.text}} ». Une réponse automatique est partie, une tâche vous attend.' }, 'w1'],
+    ['w1', 'wait', { days: 2 }, 'c1'], ['c1', 'condition', { field: '', operator: 'has_tag', value: 'RDV pris' }, 'fin', 'k2'],
+    ['k2', 'create_task', { title: 'Relance audit (J+2) : {{contact.first_name|ce contact}} n’a pas encore de rendez-vous', taskType: 'follow_up', dueInHours: 24, priority: 'high' }, 'fin'],
+    ['fin', 'end', {}, null]] });
+
   // ——— Page de liens pour les réseaux sociaux (lien en bio) ———
   PAGES.push({ title: 'Kolo Brand Studio — liens', slug: 'kolo-liens', seo: { title: 'Kolo Brand Studio — Votre marque, visible et rentable', description: 'Audit gratuit, offres Essentiel et Croissance, identité de marque, site vitrine, lettre stratégique : tous les liens de Kolo Brand Studio.', image: photo(P.collegues) }, blocks: [
     { type: 'hero', title: 'Kolo Brand Studio', subtitle: 'Votre marque, visible et rentable. Studio de développement des marques et de croissance commerciale, à Abidjan.', image: photo(P.collegues, 'webp') },

@@ -11,7 +11,7 @@ Placez ce dossier dans **Téléchargements** (ou Documents). Mise à jour : 17 d
 | 04_Scenarios | Les 18 scénarios automatiques, étape par étape |
 | 05_Campagnes_promotions | Les 11 promotions programmées et leur calendrier |
 | 06_Formulaires | Les 11 formulaires : champs, consentement, message de confirmation |
-| 07_Liens_reseaux_sociaux | Les liens à publier sur chaque réseau (avec suivi de la provenance) et des publications prêtes |
+| 07_Liens_reseaux_sociaux | Votre calendrier de janvier 2027 relié au CRM (page HTML + Excel corrigé), les visuels corrigés, les liens à publier sur chaque réseau |
 | 08_Guides_mode_emploi | Guide d'utilisation, sécurité, sauvegarde, intégrations, hébergement |
 | 09_Sauvegarde_base | Structure de la base et kit d'automatisation (sans données personnelles) |
 | 10_Code_source | Où trouver le code et comment il est organisé (+ copie complète du code en zip) |

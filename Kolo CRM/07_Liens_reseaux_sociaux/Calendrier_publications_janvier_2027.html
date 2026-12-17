@@ -2,211 +2,172 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Publications Kolo — janvier 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolo Brand Studio · Calendrier éditorial janvier 2027 relié au CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--noir:#0A0A0A;--blanc:#FFFFFF;--lav:#E4E8F6;--rose:#F1E5E9;--sauge:#DCEBE4;--gris:#F5F6F8;--txt:#3a3f47}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--blanc);color:var(--noir);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:600}
-h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 12px;font-weight:600}
-h3{font-size:19px;margin:0 0 6px;font-weight:600}
-p{margin:0 0 12px;color:var(--txt)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
-.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.key{background:var(--gris);border-radius:14px;padding:10px 14px;font-size:14px}
-.key b{display:block;font-size:22px}
-.lav{background:var(--lav)}.sauge{background:var(--sauge)}.gris{background:var(--gris)}
-/* Maquettes */
-.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:24px}
-.post{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 #e6e8ee;aspect-ratio:4/5;display:flex;flex-direction:column}
-.post img{width:100%;height:52%;object-fit:cover;display:block}
-.post .pan{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
-.post .rub{font-size:12px;color:var(--txt)}
-.post .tt{font-size:18px;overflow-wrap:break-word;line-height:1.15;font-weight:600;margin:6px 0}
-.post .ft{display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.post .cta{background:var(--noir);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600}
-.post.split{flex-direction:row}.post.split img{width:50%;height:100%}.post.split .pan{background:var(--sauge);padding:14px}.post.split .tt{font-size:16px;hyphens:auto}.post.split .ft{flex-direction:column;align-items:flex-start;gap:6px}
-.post.prix .pan{background:var(--lav)}.prixv{font-size:21px;font-weight:600;line-height:1.1}
-.post.reel{position:relative}.post.reel img{height:100%}.post.reel .pan{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:16px;flex:none}
-.cap{font-size:13px;color:var(--txt);margin-top:8px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
-.rule{background:#fff;border-radius:16px;padding:16px}
-.palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sw{width:46px;height:46px;border-radius:12px;border:1px solid #e2e4ea}
-/* Calendrier */
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px;position:sticky;top:0;background:var(--blanc);padding:10px 0;z-index:2}
-.bar button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 16px;background:var(--gris);cursor:pointer;min-height:44px}
-.bar button[aria-pressed=true]{background:var(--noir);color:#fff}
-.bar button:focus-visible,.copy:focus-visible{outline:3px solid #7a86c9;outline-offset:2px}
-.week{margin-bottom:34px}
-.wk{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;border-bottom:2px solid var(--noir);padding-bottom:8px;margin-bottom:14px}
-.wk span{color:var(--txt)}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.day{background:var(--gris);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.tag{background:#fff;border-radius:999px;padding:3px 10px}
-.tag.o{background:var(--sauge)}
-.hook{font-weight:600;font-size:17px;line-height:1.3;color:var(--noir)}
-.txt{white-space:pre-line;font-size:15px;color:var(--txt)}
-.vis{font-size:14px;background:#fff;border-radius:12px;padding:8px 10px}
-.lnk{display:flex;gap:6px;align-items:center;background:#fff;border-radius:12px;padding:6px 6px 6px 10px}
-.lnk code{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.copy{font:inherit;font-size:13px;border:0;border-radius:999px;background:var(--noir);color:#fff;padding:8px 12px;cursor:pointer;min-height:36px}
-.mail{background:var(--rose)}
-.note{font-size:13px;color:var(--txt)}
-footer{font-size:14px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.post.split{flex-direction:column}.post.split img{width:100%;height:55%}}
+:root{--noir:#0A0A0A;--blanc:#FFFFFF;--gris:#F5F6F8;--froid:#F8F9FE;--anthracite:#17181C;--vert:#0D6B4E;--sauge:#DCEBE4;--rose:#F1E5E9;--lavande:#E4E8F6;--texte2:#626262;--filet:#E8E8E8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Outfit,system-ui,sans-serif;color:var(--noir);background:var(--blanc);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{background:var(--anthracite);color:#fff;padding:44px 0 36px}
+.sur{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:0 0 12px;font-weight:600}
+header.top p.lead{max-width:760px;font-size:17px;opacity:.88;margin:0}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.chiffres div{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px}
+.chiffres b{display:block;font-size:26px;font-weight:600}
+.chiffres span{font-size:13px;opacity:.8}
+section{padding:32px 0}
+h2{font-size:24px;margin:0 0 6px;font-weight:600}
+.muted{color:var(--texte2)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.etape{background:var(--gris);border-radius:18px;padding:18px}
+.etape b{margin-right:8px;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--noir);color:#fff;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px}
+.etape p{margin:4px 0 0;font-size:14.5px}
+.parcours{margin-top:14px;background:var(--sauge);border-radius:18px;padding:16px 18px;font-size:14.5px}
+.barre{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--filet);padding:12px 0}
+.barre .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.barre label{font-size:13px;color:var(--texte2);margin-right:4px}
+.pill{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;background:var(--gris);cursor:pointer;color:var(--noir)}
+.pill.on{background:var(--noir);color:#fff}
+.sep{width:1px;height:24px;background:var(--filet);margin:0 6px}
+.bio{margin-left:auto;font-size:13px;display:flex;gap:6px;align-items:center}
+.bio code{background:var(--lavande);border-radius:8px;padding:5px 8px;font-size:12px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.semaine{margin-top:30px}
+.semaine h3{font-size:18px;margin:0 0 12px;font-weight:600}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.carte{border:1px solid var(--filet);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.visuel{position:relative;aspect-ratio:1/1;background:var(--gris)}
+.visuel img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;right:12px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+.corr{position:absolute;left:12px;bottom:12px;right:12px;background:var(--sauge);border-radius:12px;padding:8px 10px;font-size:12.5px}
+.corps{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.quand{font-size:13px;color:var(--texte2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{border-radius:999px;padding:2px 10px;font-size:12px;color:var(--noir)}
+.Attirer{background:var(--lavande)}.Convaincre{background:var(--rose)}.Convertir{background:var(--sauge)}
+.hook{font-size:18px;font-weight:600;line-height:1.25;margin:0}
+.cta{font-size:14px}
+.lien{display:flex;gap:6px;align-items:center;background:var(--gris);border-radius:12px;padding:6px 6px 6px 10px}
+.lien code{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lien small{display:block;font-size:11px;color:var(--texte2)}
+.btn{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--noir);color:#fff;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--noir);border:1px solid var(--filet)}
+.btn.audit{background:var(--vert)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+details{font-size:14px}
+details summary{cursor:pointer;color:var(--texte2)}
+details p{white-space:pre-wrap;background:var(--froid);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.kpi{font-size:12.5px;color:var(--texte2)}
+.note{background:var(--rose);border-radius:18px;padding:16px 18px;font-size:14.5px}
+footer{padding:36px 0 60px;color:var(--texte2);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--noir);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:760px){.chiffres{grid-template-columns:repeat(2,1fr)}.etapes{grid-template-columns:1fr}.bio{margin-left:0;width:100%}.grille{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <p class="sur">Kolo Brand Studio · Calendrier éditorial</p>
+  <h1>Janvier 2027 : vos 31 publications, reliées au CRM.</h1>
+  <p class="lead">Votre calendrier, vos visuels et vos légendes, tels que vous les avez préparés. Chaque publication mène maintenant vers une page du CRM, et chaque demande reçue est comptée, suivie et relancée.</p>
+  <div class="chiffres" id="chiffres"></div>
+</div></header>
 
-<section class="band"><div class="wrap hero">
-  <div>
-    <h1>Janvier 2027 : 16 contenus, 4 offres, un seul cap — des demandes d’audit et de devis.</h1>
-    <p>Chaque semaine met en avant une offre du site, en écho à l’e-mail de promotion déjà programmé dans le CRM. Chaque publication mène à une page d’offre : le prospect y remplit le formulaire, et le CRM enchaîne seul la confirmation et les relances de J+1 à J+7.</p>
-    <div class="keys">
-      <div class="key lav"><b>16</b>contenus maîtres</div>
-      <div class="key sauge"><b>4</b>réseaux + statut WhatsApp</div>
-      <div class="key gris"><b>10</b>audits gratuits à remplir</div>
-    </div>
+<main>
+<section><div class="wrap">
+  <h2>Comment publier</h2>
+  <p class="muted">Trois gestes par publication. Les liens changent selon le réseau choisi dans la barre ci-dessous.</p>
+  <div class="etapes">
+    <div class="etape"><b>1</b><strong>Choisissez le réseau</strong><p>LinkedIn, Facebook, Instagram, TikTok ou statut WhatsApp. Le CRM saura d'où vient chaque demande.</p></div>
+    <div class="etape"><b>2</b><strong>Copiez la légende</strong><p>Le bouton « Copier la légende » ajoute le bon lien à la fin. Sur Instagram et TikTok, la légende renvoie au lien en bio.</p></div>
+    <div class="etape"><b>3</b><strong>Publiez le visuel</strong><p>Le nom du dossier de chaque publication est indiqué sous la carte. Les visuels corrigés sont dans « visuels_corriges ».</p></div>
   </div>
-  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&fm=jpg&q=72" alt="Équipe au travail autour d’une table">
+  <div class="parcours"><strong>Quand quelqu'un écrit AUDIT sur WhatsApp</strong>, le CRM répond tout seul en quelques secondes, crée la fiche du prospect, compte la place sur les 10 du mois, crée une tâche urgente pour vous et relance au bout de 2 jours si aucun rendez-vous n'est pris. Le lien « Écrire AUDIT » des cartes vertes ouvre WhatsApp avec le mot déjà tapé. Le suivi des chiffres est dans le CRM : Formulaires et pages, puis Liens et partage.</div>
 </div></section>
 
-<section class="band gris"><div class="wrap">
-  <h2>Le style visuel proposé</h2>
-  <p>Photos de banque d’images nettes et lumineuses, jamais de voile noir : le texte se pose sur un aplat blanc, lavande ou sauge, à côté ou sous la photo. Police Outfit, deux graisses. Un seul message par visuel, un bouton d’action.</p>
-  <div class="posts" id="posts"></div>
-  <div class="rules">
-    <div class="rule"><h3>Couleurs Kolo</h3><p>Noir et blanc en base, lavande, sauge et rose en aplats. Jamais de dégradé.</p><div class="palette"><span class="sw" style="background:#0A0A0A"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#E4E8F6"></span><span class="sw" style="background:#F1E5E9"></span><span class="sw" style="background:#DCEBE4"></span><span class="sw" style="background:#F5F6F8"></span></div></div>
-    <div class="rule"><h3>Structure de chaque texte</h3><p>Accroche qui interpelle, constat, analyse Kolo, conseil concret, question ou appel à l’action, lien vers l’offre.</p></div>
-    <div class="rule"><h3>Toujours une offre au bout</h3><p>Aucun contenu « pour les likes » : chaque publication renvoie vers une page d’offre ou vers l’audit gratuit (10 places par mois).</p></div>
-    <div class="rule"><h3>Preuves réelles uniquement</h3><p>On cite les marques accompagnées et ce qui a été réalisé pour elles, jamais de chiffres inventés.</p></div>
-  </div>
-</div></section>
+<div class="barre"><div class="wrap">
+  <label>Réseau</label><span id="nets"></span>
+  <span class="sep"></span>
+  <label>Étape</label><span id="etapes"></span>
+  <span class="bio">Lien en bio <code id="bio"></code><button class="btn ghost" id="copierBio">Copier</button></span>
+</div></div>
 
-<section class="band"><div class="wrap">
-  <h2>Le calendrier, jour par jour</h2>
-  <p>Choisissez le réseau où vous publiez : les liens s’adaptent pour que le CRM note d’où vient chaque demande (Formulaires et pages → Liens &amp; partage).</p>
-  <div class="bar" role="group" aria-label="Réseau" id="bar"></div>
-  <div id="cal"></div>
-  <p class="note">Rythme conseillé : LinkedIn et Facebook les lundis, mercredis et vendredis ; Instagram les mêmes jours plus une story par jour ; TikTok, Reels et Shorts le mercredi et le samedi ; statut WhatsApp chaque jour de publication. Horaires à tester : 8 h, 12 h 30 ou 19 h (heure d’Abidjan), puis garder ceux qui rapportent le plus de demandes.</p>
-</div></section>
+<section><div class="wrap" id="cal"></div></section>
 
-<section class="band lav"><div class="wrap">
-  <footer><p><b>La stratégie donne la direction. La marque crée la différence. Le développement transforme le potentiel en opportunités.</b></p><p>Kolo Brand Studio — Votre marque, visible et rentable. Photos : Unsplash (licence libre).</p></footer>
+<section><div class="wrap">
+  <div class="note"><strong>À corriger dans votre fichier Excel.</strong> L'onglet « Règles et points à confirmer » indique encore « Essentiel 150 000, Croissance 250 000, Premium 400 000 FCFA par mois ». Les bons prix sont : Essentiel 250 000 FCFA, Croissance 400 000 FCFA par mois, Sur mesure sur devis. Les légendes de cette page et la copie corrigée du fichier Excel tiennent déjà compte de ces prix. Les visuels du 7 et du 8 décembre (déjà publiés) affichaient aussi les anciens prix.</div>
 </div></section>
+</main>
+
+<footer><div class="wrap">Kolo Brand Studio · Votre marque, visible et rentable. · WhatsApp +225 07 49 62 32 33 · Fichier généré depuis CALENDRIER_EDITORIAL_JANVIER_2027.xlsx. Statut des lignes : proposition à valider avant publication.</div></footer>
+<div class="toast" id="toast">Copié</div>
 
 <script>
-{
+const POSTS = [{"n": 1, "date": "01/01/2027", "jour": "Vendredi", "heure": "10h00", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Dirigeants qui prennent leurs décisions de début d'année", "message": "Voeux et première porte d'entrée du mois", "hook": "Bonne année 2027 : 10 audits gratuits en janvier.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Bonne année 2027 de la part de toute l'équipe Kolo Brand Studio. Pour bien démarrer, les 10 premiers clients de janvier reçoivent un audit gratuit de leur présence en ligne et de leur marque. Écrivez AUDIT sur WhatsApp au +225 07 49 62 32 33.\n#BonneAnnee2027 #AuditGratuit #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/01.jpg", "slides": 1, "dossier": "01-01-2027_Vendredi_10h00_bonne-annee-audit-gratuit-janvier", "corrige": null}, {"n": 2, "date": "02/01/2027", "jour": "Samedi", "heure": "18h30", "format": "Carrousel 5 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Dirigeants qui fixent leurs objectifs 2027", "message": "Clarifier sa marque avant de dépenser en communication", "hook": "3 questions à vous poser sur votre marque en 2027.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Trois questions simples pour démarrer l'année sur de bonnes bases. Si vos réponses sont floues, votre marque en souffre. Les 10 premiers clients de janvier ont un audit gratuit : écrivez AUDIT au +225 07 49 62 32 33.\n#Branding #Strategie #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/02.jpg", "slides": 5, "dossier": "02-01-2027_Samedi_18h30_3-questions-marque-2027", "corrige": null}, {"n": 3, "date": "03/01/2027", "jour": "Dimanche", "heure": "18h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Entrepreneurs qui hésitent à nous contacter", "message": "Lever le doute sur le déroulé de l'audit gratuit", "hook": "Audit gratuit : comment ça se passe ?", "cta": "Écrire sur WhatsApp pour réserver une des 10 places", "legende": "En janvier, nous offrons un audit gratuit de la présence en ligne et de la marque aux 10 premiers clients qui nous écrivent. Vous envoyez le lien de votre page, nous l'analysons, vous recevez les priorités. Sans engagement. WhatsApp : +225 07 49 62 32 33.\n#AuditGratuit #Abidjan #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": false, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/03.jpg", "slides": 1, "dossier": "03-01-2027_Dimanche_18h30_audit-gratuit-comment-ca-se-passe", "corrige": null}, {"n": 4, "date": "04/01/2027", "jour": "Lundi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Entrepreneurs qui veulent des demandes dès janvier", "message": "Cinq actions concrètes pour la première semaine", "hook": "5 actions pour attirer des clients dès janvier.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Cinq actions simples, faisables cette semaine. Besoin d'un regard extérieur sur votre page ? Les 10 premiers clients de janvier ont un audit gratuit : écrivez AUDIT au +225 07 49 62 32 33.\n#Marketing #Abidjan #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/04.jpg", "slides": 6, "dossier": "04-01-2027_Lundi_12h30_5-actions-janvier-attirer-clients", "corrige": null}, {"n": 5, "date": "05/01/2027", "jour": "Mardi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Attirer", "cible": "Dirigeants dont la marque manque de cohérence", "message": "Présenter le pôle Branding", "hook": "Pôle Branding : ce que Kolo construit pour vous.", "cta": "Écrire sur WhatsApp", "legende": "Une marque solide se construit dans l'ordre : stratégie, nom, logo, charte, brand book. Dites-nous où vous en êtes sur WhatsApp au +225 07 49 62 32 33.\n#Branding #IdentiteDeMarque #KoloBrandStudio", "kpi": "Conversations sur le Branding", "audit": false, "page": "identite-de-marque", "pageNom": "Identité de marque", "img": "visuels_janvier_2027/05.jpg", "slides": 1, "dossier": "05-01-2027_Mardi_12h30_pole-branding-ce-que-couvre", "corrige": null}, {"n": 6, "date": "06/01/2027", "jour": "Mercredi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Entreprises qui publient sans cohérence", "message": "Présenter le pôle Communication", "hook": "Pôle Communication : 4 services pour être vu et compris.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Community management, production graphique, photo et vidéo, stratégie éditoriale : le pôle Communication de Kolo. Faites analyser votre page gratuitement : les 10 premiers clients de janvier, écrivez AUDIT au +225 07 49 62 32 33.\n#Communication #CommunityManagement #Abidjan", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "offre-essentiel", "pageNom": "Offre Essentiel", "img": "visuels_janvier_2027/06.jpg", "slides": 6, "dossier": "06-01-2027_Mercredi_12h30_pole-communication-4-services", "corrige": null}, {"n": 7, "date": "07/01/2027", "jour": "Jeudi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Attirer", "cible": "Entreprises qui veulent plus de demandes", "message": "Présenter le pôle Marketing", "hook": "Pôle Marketing : être trouvé, puis choisi.", "cta": "Écrire sur WhatsApp", "legende": "Être vu ne suffit pas, il faut être choisi. Le pôle Marketing de Kolo travaille la visibilité et la demande. Votre objectif ? WhatsApp +225 07 49 62 32 33.\n#Marketing #SEO #MetaAds", "kpi": "Conversations sur le Marketing", "audit": false, "page": "offre-croissance", "pageNom": "Offre Croissance", "img": "visuels_janvier_2027/07.jpg", "slides": 1, "dossier": "07-01-2027_Jeudi_12h30_pole-marketing-ce-que-couvre", "corrige": null}, {"n": 8, "date": "08/01/2027", "jour": "Vendredi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Entreprises qui veulent convertir leurs visiteurs", "message": "Présenter le pôle Growth", "hook": "Pôle Growth : 4 leviers pour vendre davantage.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Landing pages, prospection B2B, tunnel de vente, CRM : le pôle Growth de Kolo. Où perdez-vous des clients ? Audit gratuit pour les 10 premiers de janvier : écrivez AUDIT au +225 07 49 62 32 33.\n#Growth #Conversion #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "offre-croissance", "pageNom": "Offre Croissance", "img": "visuels_janvier_2027/08.jpg", "slides": 6, "dossier": "08-01-2027_Vendredi_12h30_pole-growth-4-leviers", "corrige": null}, {"n": 9, "date": "09/01/2027", "jour": "Samedi", "heure": "18h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Décideurs qui comparent avant de contacter", "message": "Prix affichés, conditions claires", "hook": "Chez Kolo, les prix sont affichés.", "cta": "Consulter le site ou écrire sur WhatsApp", "legende": "Essentiel 250 000 FCFA, Croissance 400 000 FCFA par mois, Sur mesure sur devis : le détail de chaque formule est sur kolobrandstudio.netlify.app. Questions : WhatsApp +225 07 49 62 32 33.\n#Offres #Abidjan #KoloBrandStudio", "kpi": "Visites du site, demandes de devis", "audit": false, "page": "nos-offres", "pageNom": "Nos formules et prix", "img": "visuels_janvier_2027/09.jpg", "slides": 1, "dossier": "09-01-2027_Samedi_18h30_prix-formules-mensuelles", "corrige": "Prix corrigés : Essentiel 250 000, Croissance 400 000, Sur mesure sur devis."}, {"n": 10, "date": "10/01/2027", "jour": "Dimanche", "heure": "18h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Dirigeants qui relancent leur communication en janvier", "message": "Éviter les erreurs qui coûtent des mois", "hook": "5 erreurs de début d'année qui coûtent des clients.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Cinq erreurs courantes en début d'année. Si vous en reconnaissez une, il est temps de corriger. Les 10 premiers clients de janvier ont un audit gratuit : écrivez AUDIT au +225 07 49 62 32 33.\n#Marketing #Erreurs #Abidjan", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/10.jpg", "slides": 6, "dossier": "10-01-2027_Dimanche_18h30_5-erreurs-debut-annee", "corrige": null}, {"n": 11, "date": "11/01/2027", "jour": "Lundi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Entrepreneurs prêts à passer de l'audit gratuit à un diagnostic complet", "message": "Offre d'entrée à prix affiché", "hook": "Audit digital complet dès 50 000 FCFA.", "cta": "Demander l'audit complet sur WhatsApp", "legende": "Les 10 premiers clients de janvier ont un audit gratuit. Pour aller plus loin, l'audit digital complet démarre à 50 000 FCFA. WhatsApp +225 07 49 62 32 33.\n#AuditDigital #Abidjan #KoloBrandStudio", "kpi": "Demandes d'audit complet", "audit": false, "page": "audit-digital-complet", "pageNom": "Audit digital complet", "img": "visuels_janvier_2027/11.jpg", "slides": 1, "dossier": "11-01-2027_Lundi_12h30_audit-digital-complet-des-50000", "corrige": null}, {"n": 12, "date": "12/01/2027", "jour": "Mardi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Prospects qui se demandent ce qu'ils vont recevoir", "message": "Rendre l'audit concret", "hook": "Que contient un audit de votre présence en ligne ?", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Identité, message, pages, priorités : l'audit regarde ce qui fait choisir ou fuir un client. Les 10 premiers clients de janvier le reçoivent gratuitement : écrivez AUDIT au +225 07 49 62 32 33.\n#Audit #Branding #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/12.jpg", "slides": 6, "dossier": "12-01-2027_Mardi_12h30_que-contient-un-audit-presence-en-ligne", "corrige": null}, {"n": 13, "date": "13/01/2027", "jour": "Mercredi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Entreprises sans identité visuelle claire", "message": "Une identité complète à prix affiché", "hook": "Identité de marque dès 200 000 FCFA.", "cta": "Demander un devis sur WhatsApp", "legende": "Logo, couleurs, charte graphique : l'identité de marque démarre à 200 000 FCFA. Devis sur mesure selon votre besoin. WhatsApp : +225 07 49 62 32 33.\n#IdentiteDeMarque #Branding #Abidjan", "kpi": "Demandes de devis identité", "audit": false, "page": "identite-de-marque", "pageNom": "Identité de marque", "img": "visuels_janvier_2027/13.jpg", "slides": 1, "dossier": "13-01-2027_Mercredi_12h30_identite-de-marque-des-200000", "corrige": null}, {"n": 14, "date": "14/01/2027", "jour": "Jeudi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Entrepreneurs qui publient sans plan", "message": "Un calendrier se construit en quatre étapes", "hook": "Construire son calendrier éditorial en 4 étapes.", "cta": "Écrire sur WhatsApp", "legende": "Un calendrier évite l'improvisation. Quatre étapes, une heure de travail. Besoin d'un calendrier sur mesure ? WhatsApp +225 07 49 62 32 33.\n#CalendrierEditorial #CommunityManagement #KoloBrandStudio", "kpi": "Demandes de calendrier", "audit": false, "page": "offre-essentiel", "pageNom": "Offre Essentiel", "img": "visuels_janvier_2027/14.jpg", "slides": 6, "dossier": "14-01-2027_Jeudi_12h30_calendrier-editorial-4-etapes", "corrige": null}, {"n": 15, "date": "15/01/2027", "jour": "Vendredi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Entreprises sans site ou avec un site peu efficace", "message": "Un site qui fait contacter", "hook": "Site vitrine professionnel dès 400 000 FCFA.", "cta": "Demander un devis sur WhatsApp", "legende": "Un site vitrine pensé pour être trouvé et pour faire contacter. À partir de 400 000 FCFA, devis sur mesure. WhatsApp : +225 07 49 62 32 33.\n#SiteVitrine #Abidjan #KoloBrandStudio", "kpi": "Demandes de devis site", "audit": false, "page": "site-vitrine", "pageNom": "Site vitrine", "img": "visuels_janvier_2027/15.jpg", "slides": 1, "dossier": "15-01-2027_Vendredi_12h30_site-vitrine-des-400000", "corrige": null}, {"n": 16, "date": "16/01/2027", "jour": "Samedi", "heure": "18h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Entreprises avec un profil Instagram peu actif", "message": "Corriger la bio en 10 minutes", "hook": "Bio Instagram : la checklist en 6 points.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Six points, dix minutes. Enregistrez la checklist et cochez au fur et à mesure. Les 10 premiers clients de janvier ont un audit gratuit : écrivez AUDIT au +225 07 49 62 32 33.\n#Instagram #Checklist #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/16.jpg", "slides": 6, "dossier": "16-01-2027_Samedi_18h30_bio-instagram-qui-convertit-6-points", "corrige": null}, {"n": 17, "date": "17/01/2027", "jour": "Dimanche", "heure": "18h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Dirigeants qui veulent un cap clair", "message": "Une stratégie complète à prix affiché", "hook": "Stratégie de marque sur 3 mois dès 300 000 FCFA.", "cta": "Demander un devis sur WhatsApp", "legende": "Une stratégie de marque sur 3 mois pour savoir où vous allez et comment y arriver. À partir de 300 000 FCFA. WhatsApp : +225 07 49 62 32 33.\n#StrategieDeMarque #Branding #Abidjan", "kpi": "Demandes de devis stratégie", "audit": false, "page": "strategie-de-marque", "pageNom": "Stratégie de marque", "img": "visuels_janvier_2027/17.jpg", "slides": 1, "dossier": "17-01-2027_Dimanche_18h30_strategie-de-marque-3-mois-des-300000", "corrige": null}, {"n": 18, "date": "18/01/2027", "jour": "Lundi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Entreprises qui utilisent des visuels génériques", "message": "Les visuels réels inspirent confiance", "hook": "Pourquoi vos visuels font vendre.", "cta": "Écrire sur WhatsApp", "legende": "Avant de lire votre offre, le client regarde vos images. Elles doivent être nettes, réelles et cohérentes. Parlons de vos visuels : WhatsApp +225 07 49 62 32 33.\n#PhotoVideo #Communication #KoloBrandStudio", "kpi": "Conversations sur la production visuelle", "audit": false, "page": "offre-essentiel", "pageNom": "Offre Essentiel", "img": "visuels_janvier_2027/18.jpg", "slides": 6, "dossier": "18-01-2027_Lundi_12h30_photo-video-pourquoi-vos-visuels-decident", "corrige": null}, {"n": 19, "date": "19/01/2027", "jour": "Mardi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convaincre", "cible": "Entreprises qui envisagent la publicité en ligne", "message": "Cadrer avant de dépenser", "hook": "3 questions avant de lancer une publicité.", "cta": "Écrire sur WhatsApp", "legende": "Une publicité envoie du monde vers votre page. Si la page est floue, l'argent est perdu. Trois questions pour cadrer. Le budget publicitaire reste payé directement par vous. WhatsApp +225 07 49 62 32 33.\n#MetaAds #Marketing #Abidjan", "kpi": "Conversations sur les publicités", "audit": false, "page": "offre-croissance", "pageNom": "Offre Croissance", "img": "visuels_janvier_2027/19.jpg", "slides": 1, "dossier": "19-01-2027_Mardi_12h30_3-questions-avant-de-lancer-une-pub", "corrige": null}, {"n": 20, "date": "20/01/2027", "jour": "Mercredi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Prospects qui veulent savoir comment démarre une collaboration", "message": "Rassurer sur le déroulé", "hook": "Du premier message au devis : 5 étapes.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Cinq étapes entre votre premier message et votre devis, avec un prix clair. Le premier pas est gratuit pour les 10 premiers clients de janvier : écrivez AUDIT au +225 07 49 62 32 33.\n#Methode #Abidjan #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/20.jpg", "slides": 6, "dossier": "20-01-2027_Mercredi_12h30_du-message-whatsapp-au-devis-5-etapes", "corrige": null}, {"n": 21, "date": "21/01/2027", "jour": "Jeudi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convaincre", "cible": "Entreprises qui craignent de perdre le contrôle de leur budget pub", "message": "Transparence sur le budget publicitaire", "hook": "Meta Ads gérées : votre budget reste le vôtre.", "cta": "Écrire sur WhatsApp", "legende": "Vous gardez la main sur votre budget publicitaire. Kolo gère les campagnes, vous payez la publicité directement sur votre compte. Formule Croissance : 400 000 FCFA par mois. WhatsApp +225 07 49 62 32 33.\n#MetaAds #Croissance #KoloBrandStudio", "kpi": "Demandes Premium", "audit": false, "page": "offre-croissance", "pageNom": "Offre Croissance", "img": "visuels_janvier_2027/21.jpg", "slides": 1, "dossier": "21-01-2027_Jeudi_12h30_meta-ads-gerees-budget-client", "corrige": "« Premium » remplacé par « Croissance » (Meta Ads gérées)."}, {"n": 22, "date": "22/01/2027", "jour": "Vendredi", "heure": "12h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Dirigeants qui ne savent pas se présenter", "message": "Un récit court et clair", "hook": "Raconter son entreprise en 4 phrases.", "cta": "Envoyer ses 4 phrases sur WhatsApp", "legende": "Quatre phrases suffisent pour présenter votre entreprise. Écrivez-les, puis envoyez-les nous sur WhatsApp au +225 07 49 62 32 33 : nous vous disons ce que nous renforcerions.\n#Storytelling #Branding #KoloBrandStudio", "kpi": "Messages reçus", "audit": false, "page": "strategie-de-marque", "pageNom": "Stratégie de marque", "img": "visuels_janvier_2027/22.jpg", "slides": 6, "dossier": "22-01-2027_Vendredi_12h30_storytelling-raconter-son-entreprise-4-phrases", "corrige": null}, {"n": 23, "date": "23/01/2027", "jour": "Samedi", "heure": "18h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Attirer", "cible": "Entrepreneurs qui vendent par message", "message": "Contenu utile, enregistrable", "hook": "3 phrases pour présenter votre offre par message.", "cta": "Enregistrer, puis écrire pour un accompagnement", "legende": "Trois phrases pour présenter votre offre sans noyer le client. Enregistrez et adaptez. Besoin d'aide pour structurer vos échanges ? WhatsApp +225 07 49 62 32 33.\n#Vente #Entrepreneur #Abidjan", "kpi": "Enregistrements, messages reçus", "audit": false, "page": "offre-essentiel", "pageNom": "Offre Essentiel", "img": "visuels_janvier_2027/23.jpg", "slides": 1, "dossier": "23-01-2027_Samedi_18h30_3-phrases-pour-presenter-votre-offre", "corrige": null}, {"n": 24, "date": "24/01/2027", "jour": "Dimanche", "heure": "18h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Entreprises qui se demandent si une charte est utile", "message": "Montrer la valeur d'un brand book", "hook": "Le brand book : à quoi sert-il vraiment ?", "cta": "Demander un devis sur WhatsApp", "legende": "Un brand book rassemble les règles de votre marque. Il fait gagner du temps et protège votre image. Devis sur mesure. WhatsApp : +225 07 49 62 32 33.\n#BrandBook #Branding #Abidjan", "kpi": "Demandes de devis brand book", "audit": false, "page": "identite-de-marque", "pageNom": "Identité de marque", "img": "visuels_janvier_2027/24.jpg", "slides": 6, "dossier": "24-01-2027_Dimanche_18h30_brand-book-a-quoi-ca-sert", "corrige": null}, {"n": 25, "date": "25/01/2027", "jour": "Lundi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Prospects qui ont repoussé leur décision", "message": "Rappeler l'offre de janvier avant la fin du mois", "hook": "Audit gratuit de janvier : dernière ligne droite.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "L'offre d'audit gratuit de janvier touche à sa fin. Les 10 premiers clients du mois reçoivent l'analyse de leur présence en ligne et de leur marque. Écrivez AUDIT sur WhatsApp au +225 07 49 62 32 33.\n#AuditGratuit #Janvier2027 #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/25.jpg", "slides": 1, "dossier": "25-01-2027_Lundi_12h30_derniere-ligne-droite-audit-janvier", "corrige": null}, {"n": 26, "date": "26/01/2027", "jour": "Mardi", "heure": "12h30", "format": "Carrousel 5 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Entrepreneurs qui ne mesurent pas leurs résultats", "message": "Mesurer pour décider", "hook": "Les 3 chiffres à suivre chaque mois.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Portée, messages, demandes qualifiées : trois chiffres suffisent pour décider. Besoin d'un suivi mensuel ? Audit gratuit pour les 10 premiers clients de janvier : écrivez AUDIT au +225 07 49 62 32 33.\n#Reporting #Marketing #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "offre-croissance", "pageNom": "Offre Croissance", "img": "visuels_janvier_2027/26.jpg", "slides": 5, "dossier": "26-01-2027_Mardi_12h30_3-chiffres-a-suivre-chaque-mois", "corrige": null}, {"n": 27, "date": "27/01/2027", "jour": "Mercredi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Prospects qui hésitent entre les formules", "message": "Orienter par la situation", "hook": "Quelle formule pour votre situation ?", "cta": "Décrire sa situation sur WhatsApp", "legende": "Trois formules, trois situations. Les prix sont affichés sur kolobrandstudio.netlify.app. Décrivez votre situation sur WhatsApp au +225 07 49 62 32 33 et nous vous orientons.\n#Offres #Abidjan #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": false, "page": "nos-offres", "pageNom": "Nos formules et prix", "img": "visuels_janvier_2027/27.jpg", "slides": 1, "dossier": "27-01-2027_Mercredi_12h30_quelle-formule-pour-votre-situation", "corrige": "Lignes refaites : Essentiel, Croissance (Meta Ads gérées), Sur mesure."}, {"n": 28, "date": "28/01/2027", "jour": "Jeudi", "heure": "12h30", "format": "Carrousel 5 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Attirer", "cible": "Dirigeants de secteurs ciblés", "message": "Un premier pas adapté à chaque secteur", "hook": "Votre secteur : quel premier pas ?", "cta": "Indiquer son secteur sur WhatsApp", "legende": "Chaque secteur a ses codes. Restaurants, commerce, immobilier, PME : le premier pas n'est pas le même. Quel est le vôtre ? WhatsApp +225 07 49 62 32 33.\n#Secteurs #Branding #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": false, "page": "votre-secteur", "pageNom": "Diagnostic par secteur", "img": "visuels_janvier_2027/28.jpg", "slides": 5, "dossier": "28-01-2027_Jeudi_12h30_premier-pas-selon-votre-secteur", "corrige": null}, {"n": 29, "date": "29/01/2027", "jour": "Vendredi", "heure": "12h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convaincre", "cible": "Dirigeants qui se demandent s'il faut changer de marque", "message": "Savoir trancher entre rebranding et ajustement", "hook": "Rebranding ou simple ajustement ?", "cta": "Envoyer sa situation sur WhatsApp", "legende": "Changer de marque n'est pas toujours la solution. Trois cas, trois réponses. Envoyez-nous votre situation sur WhatsApp au +225 07 49 62 32 33.\n#Rebranding #Branding #Abidjan", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": false, "page": "identite-de-marque", "pageNom": "Identité de marque", "img": "visuels_janvier_2027/29.jpg", "slides": 1, "dossier": "29-01-2027_Vendredi_12h30_rebranding-ou-ajustement", "corrige": null}, {"n": 30, "date": "30/01/2027", "jour": "Samedi", "heure": "18h30", "format": "Carrousel 6 slides", "plateformes": "Instagram, Facebook, LinkedIn, TikTok (mode photo)", "etape": "Convaincre", "cible": "Dirigeants qui font le point en fin de mois", "message": "Préparer février avec des faits", "hook": "Bilan de janvier : 5 questions avant février.", "cta": "Écrire AUDIT sur WhatsApp", "legende": "Un bilan simple pour préparer février. Besoin d'un regard extérieur ? Les 10 premiers clients de janvier ont un audit gratuit : écrivez AUDIT au +225 07 49 62 32 33.\n#Bilan #Strategie #KoloBrandStudio", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": true, "page": "audit-offert", "pageNom": "Audit gratuit (10 places)", "img": "visuels_janvier_2027/30.jpg", "slides": 6, "dossier": "30-01-2027_Samedi_18h30_bilan-janvier-5-questions-avant-fevrier", "corrige": null}, {"n": 31, "date": "31/01/2027", "jour": "Dimanche", "heure": "18h30", "format": "Visuel carré 1:1", "plateformes": "Instagram, Facebook, LinkedIn", "etape": "Convertir", "cible": "Communauté et prospects", "message": "Clore le mois et ouvrir la porte à février", "hook": "Merci pour ce mois de janvier.", "cta": "Écrire sur WhatsApp", "legende": "Merci à ceux qui nous ont écrit en janvier. Un audit gratuit est offert aux premiers clients de chaque mois. WhatsApp +225 07 49 62 32 33.\n#KoloBrandStudio #Abidjan", "kpi": "Demandes d'audit gratuit reçues (10 places du mois)", "audit": false, "page": "kolo-liens", "pageNom": "Page de liens Kolo", "img": "visuels_janvier_2027/31.jpg", "slides": 1, "dossier": "31-01-2027_Dimanche_18h30_merci-janvier-fevrier-commence", "corrige": null}];
 const APP = 'https://paulinxavier123.github.io/kolo-crm';
-const PH = { atelier:'1552664730-d307ca884978', equipe:'1522202176988-66273c2fd55f', reunion:'1542744173-8e7e53415bb0', dirigeante:'1573497019940-1c28c88b4f3e', echange:'1556761175-5973dc0f32e7', collegues:'1600880292203-757bb62b4baf' };
-const img = (k, w = 700) => `https://images.unsplash.com/photo-${PH[k]}?w=${w}&fm=jpg&q=70`;
-const NETS = [['linkedin','LinkedIn'],['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok'],['whatsapp','Statut WhatsApp']];
-let net = 'facebook';
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-
-const POSTS = [
-  { cls:'', k:'atelier', rub:'Le regard stratégique', tt:'Votre page Facebook travaille-t-elle pour vous ?', cta:'Audit gratuit', cap:'Visuel simple : photo en haut, aplat blanc et titre en bas.' },
-  { cls:'split', k:'reunion', rub:'Carrousel · 1/7', tt:'5 signes que votre communication vous coûte des clients', cta:'Faites glisser →', cap:'Couverture de carrousel : moitié photo, moitié aplat sauge.' },
-  { cls:'prix', k:'collegues', rub:'Offre Essentiel', tt:'20 publications par mois, pilotées pour vous', prix:'250 000 FCFA / mois', cta:'Je demande', cap:'Visuel d’offre : prix lisible sur aplat lavande.' },
-  { cls:'reel', k:'dirigeante', rub:'Vidéo courte', tt:'Un logo n’est pas une marque.', cta:'Voir la vidéo', cap:'Couverture de Reel ou TikTok : texte dans un cartouche blanc, photo entière.' },
-];
-document.getElementById('posts').innerHTML = POSTS.map((p) => `<div><div class="post ${p.cls}"><img src="${img(p.k)}" alt="Photo d’illustration Kolo" loading="lazy"><div class="pan"><div><div class="rub">${esc(p.rub)}</div><div class="tt">${esc(p.tt)}</div>${p.prix ? `<div class="prixv">${esc(p.prix)}</div>` : ''}</div><div class="ft"><span>Kolo Brand Studio</span><span class="cta">${esc(p.cta)}</span></div></div></div><p class="cap">${esc(p.cap)}</p></div>`).join('');
-
-const O = { audit:['Audit gratuit','audit-offert'], essentiel:['Offre Essentiel','offre-essentiel'], croissance:['Offre Croissance','offre-croissance'], site:['Site vitrine','site-vitrine'], identite:['Identité de marque','identite-de-marque'], strategie:['Stratégie de marque','strategie-de-marque'], secteur:['Diagnostic par secteur','votre-secteur'], lettre:['Lettre Le Regard Stratégique','le-regard-strategique'] };
-const WEEKS = [
-  { t:'Semaine 1 · 4–9 janvier', f:'Nouvelle année : l’audit gratuit', mail:'Mercredi 6 : e-mail « Nouvelle année : 10 audits de marque offerts en janvier »', d:[
-    { j:'Lundi 4', r:'Le regard stratégique', fmt:'Visuel + texte', o:'audit', k:'atelier',
-      h:'2027 commence. Votre marque est-elle prête à vous suivre ?',
-      x:'Nouveaux objectifs, nouveaux clients à convaincre… mais une page qui publie au hasard, des visuels qui changent à chaque post et un WhatsApp qui répond trop tard.\nAvant d’investir en publicité cette année, regardez ce qui freine déjà votre marque.\nEn janvier, nous offrons l’audit gratuit de votre page aux 10 premières entreprises inscrites : visuels, régularité, moyens de contact et priorités d’amélioration.\nQuelle est votre priorité de communication pour 2027 ?',
-      v:'Photo d’atelier, aplat blanc : « 2027 commence. Votre marque est-elle prête ? »' },
-    { j:'Mercredi 6', r:'Les dessous du marketing', fmt:'Carrousel 7 diapositives + Reel', o:'audit', k:'reunion',
-      h:'5 signes que votre communication vous coûte des clients',
-      x:'1. Vous publiez quand vous avez le temps.\n2. Chaque visuel a un style différent.\n3. Vos publications n’ont pas d’objectif.\n4. Les messages WhatsApp attendent des heures.\n5. Vous ne savez pas ce qui rapporte.\nUn seul signe ? L’audit gratuit vous dit quoi corriger en premier.',
-      v:'Couverture moitié photo, moitié sauge ; une diapositive par signe ; dernière diapositive = bouton audit.' },
-    { j:'Vendredi 8', r:'Terrain & stratégie', fmt:'Carrousel réalisations', o:'secteur', k:'equipe',
-      h:'Hôtel, fédération, mairie, industrie : chaque secteur a ses codes',
-      x:'Hôtel Yatchenin, FIHB, Mairie de Korhogo, AMS, DigiTourisme Forum : chaque marque avait un objectif différent, et une communication construite pour elle.\nVisibilité d’un hôtel, grands rendez-vous sportifs, actualité municipale, savoir-faire industriel.\nQuel est le défi de votre secteur ? Recevez un diagnostic adapté.',
-      v:'Une diapositive par réalisation, avec les vrais visuels produits pour chaque client.' },
-    { j:'Samedi 9', r:'Vidéo courte', fmt:'Reel / TikTok / Short, 45 s', o:'audit', k:'dirigeante',
-      h:'« Ce que je regarde en premier quand j’audite une page »',
-      x:'Face caméra. 0–3 s : « En 30 secondes, je sais si une page va vendre. »\n3–35 s : les 3 points regardés (photo de profil et bannière, régularité, bouton de contact).\n35–45 s : « 10 audits gratuits en janvier, lien en bio. »',
-      v:'Couverture photo entière, cartouche blanc avec la phrase d’accroche. Sous-titres.' } ] },
-  { t:'Semaine 2 · 11–16 janvier', f:'Offre Essentiel : la régularité', mail:'Mercredi 13 : e-mail « Vos réseaux sociaux enfin réguliers en 2027 »', d:[
-    { j:'Lundi 11', r:'Parole de stratège', fmt:'Texte long + visuel', o:'essentiel', k:'collegues',
-      h:'Publier « quand on a le temps », c’est disparaître le reste du temps.',
-      x:'Vos clients ne vous oublient pas parce que vous êtes moins bon. Ils vous oublient parce qu’ils ne vous voient plus.\nLa régularité fait la mémorisation ; la cohérence fait la confiance.\nL’offre Essentiel : 20 publications par mois sur 2 à 3 réseaux, un calendrier validé avec vous, un reporting et un appel stratégique. 250 000 FCFA par mois.',
-      v:'Photo d’équipe, aplat lavande avec le prix.' },
-    { j:'Mercredi 13', r:'Les dessous du marketing', fmt:'Carrousel 8 diapositives', o:'essentiel', k:'atelier',
-      h:'Comment construire un calendrier éditorial d’un mois',
-      x:'1. Un objectif par mois.\n2. 4 piliers : expertise, preuve, coulisses, offre.\n3. 5 publications par semaine maximum, mais tenues.\n4. Un format par réseau.\n5. Un appel à l’action par publication.\n6. Un bilan chiffré en fin de mois.\nPas le temps de le faire ? C’est exactement l’offre Essentiel.',
-      v:'Couverture : un calendrier dessiné sur aplat blanc à côté de la photo.' },
-    { j:'Vendredi 15', r:'Terrain & stratégie', fmt:'Visuel avant/après', o:'essentiel', k:'echange',
-      h:'Akiba, Sengol Voyage, 2AIE : visibles toute l’année',
-      x:'Une boulangerie-pâtisserie, une agence de voyage, une société d’import-export : trois métiers, un même besoin, être visible régulièrement.\nProduits, destinations et tarifs, conseils aux importateurs : des contenus utiles, publiés avec méthode.\nVotre marque peut être la prochaine.',
-      v:'Grille des vrais visuels réalisés, cadre blanc, logo Kolo discret.' },
-    { j:'Samedi 16', r:'Vidéo courte', fmt:'Reel / TikTok, 30 s', o:'essentiel', k:'reunion',
-      h:'« Une journée de publications chez Kolo »',
-      x:'Coulisses : réunion calendrier, création d’un visuel, validation client, mise en ligne.\nTexte final : « 20 publications par mois, sans y passer vos soirées. »',
-      v:'Plans courts en coulisses, sous-titres, couverture avec cartouche blanc.' } ] },
-  { t:'Semaine 3 · 18–23 janvier', f:'Site vitrine : rassurer pour convertir', mail:'Mercredi 20 : e-mail « Votre site vitrine prêt pour vos prospects de 2027 »', d:[
-    { j:'Lundi 18', r:'Le déclic business', fmt:'Visuel + texte', o:'site', k:'echange',
-      h:'Vos prospects vérifient votre sérieux avant de vous appeler.',
-      x:'Les réseaux sociaux attirent, le site rassure. Un prospect qui hésite, un partenaire ou une institution tape votre nom : que trouve-t-il ?\nUn site vitrine professionnel présente vos offres, vos preuves, et un contact WhatsApp en un clic.\nÀ partir de 400 000 FCFA.',
-      v:'Photo d’échange client, aplat blanc, maquette de site simplifiée dessinée.' },
-    { j:'Mercredi 20', r:'Les dessous du marketing', fmt:'Carrousel 6 diapositives', o:'site', k:'atelier',
-      h:'Les 5 pages qu’un site vitrine doit avoir',
-      x:'1. Accueil : votre promesse en une phrase.\n2. Offres : ce que vous vendez, clairement.\n3. Réalisations : la preuve.\n4. À propos : pourquoi vous croire.\n5. Contact : WhatsApp en un clic.\nIl vous en manque une ? Parlons-en.',
-      v:'Une diapositive par page, sur aplat sauge.' },
-    { j:'Vendredi 22', r:'La marque en question', fmt:'Sondage + visuel', o:'site', k:'collegues',
-      h:'Avez-vous un site qui vous rapporte des demandes ?',
-      x:'Oui, régulièrement / Il existe, mais rien ne se passe / Pas encore de site.\nSi vous avez répondu 2 ou 3, la page ci-dessous est pour vous.',
-      v:'Sondage natif (LinkedIn, Facebook, story Instagram) + visuel lien.' },
-    { j:'Samedi 23', r:'Vidéo courte', fmt:'Reel / TikTok, 40 s', o:'site', k:'dirigeante',
-      h:'« L’erreur n°1 des sites d’entreprise en Côte d’Ivoire »',
-      x:'Face caméra : « Pas de bouton WhatsApp. Le client veut écrire, il ne trouve pas, il part. »\nFin : « On construit des sites qui transforment les visites en demandes. Lien en bio. »',
-      v:'Couverture photo entière, cartouche blanc.' } ] },
-  { t:'Semaine 4 · 25–30 janvier', f:'Identité de marque, puis cap sur février', mail:'Mercredi 27 : e-mail « Votre logo reflète-t-il encore votre niveau de service ? »', d:[
-    { j:'Lundi 25', r:'La marque en question', fmt:'Visuel + texte', o:'identite', k:'dirigeante',
-      h:'Un logo n’est pas une marque.',
-      x:'Un logo seul ne suffit pas : sans couleurs, typographies et règles d’usage, chaque support part dans une direction différente.\nLa charte garantit une image cohérente, donc mémorisable.\nIdentité de marque (logo, couleurs, charte) : à partir de 200 000 FCFA.',
-      v:'Photo, aplat blanc, palette de couleurs en pastilles.' },
-    { j:'Mercredi 27', r:'Les dessous du marketing', fmt:'Carrousel 7 diapositives', o:'identite', k:'atelier',
-      h:'Votre identité est-elle prête ? 6 questions à vous poser',
-      x:'1. Votre logo est-il lisible en petit ?\n2. Avez-vous 2 à 3 couleurs fixes ?\n3. Une ou deux polices maximum ?\n4. Vos visuels se ressemblent-ils ?\n5. Votre carte de visite et votre page racontent-elles la même chose ?\n6. Un client vous reconnaît-il sans lire votre nom ?\nMoins de 4 « oui » ? Parlons de votre identité.',
-      v:'Couverture moitié photo, moitié lavande.' },
-    { j:'Vendredi 29', r:'Parole de stratège', fmt:'Texte long', o:'strategie', k:'reunion',
-      h:'Une offre solide mal comprise vend moins qu’une offre moyenne bien expliquée.',
-      x:'Le positionnement n’est pas un luxe : c’est ce qui fait choisir votre entreprise en 5 secondes.\nPour qui ? Quel problème résolvez-vous mieux que les autres ? Pourquoi vous croire ?\nEn février, nous ouvrons l’accompagnement stratégie de marque sur 3 mois, à partir de 300 000 FCFA.',
-      v:'Photo de réunion, aplat blanc, les 3 questions en liste.' },
-    { j:'Samedi 30', r:'Vidéo courte', fmt:'Reel / TikTok, 45 s', o:'croissance', k:'equipe',
-      h:'« Publier ne suffit plus : voici ce qui fait venir les demandes »',
-      x:'Teaser de février : contenus réguliers + Meta Ads suivies chaque semaine = demandes WhatsApp.\nFin : « L’offre Croissance, 400 000 FCFA par mois. Lien en bio. »',
-      v:'Couverture photo d’équipe, cartouche blanc.' } ] },
-];
-
-const link = (o) => `${APP}/p/${O[o][1]}/?utm_source=${net}`;
-function render() {
-  document.getElementById('bar').innerHTML = NETS.map(([k, l]) => `<button type="button" data-n="${k}" aria-pressed="${k === net}">${l}</button>`).join('');
-  document.getElementById('cal').innerHTML = WEEKS.map((w) => `<div class="week"><div class="wk"><h3>${esc(w.t)}</h3><span>${esc(w.f)}</span></div>
-    <div class="days">${w.d.map((d) => `<article class="day"><div class="meta"><span class="tag"><b>${esc(d.j)}</b></span><span class="tag">${esc(d.r)}</span><span class="tag">${esc(d.fmt)}</span><span class="tag o">${esc(O[d.o][0])}</span></div>
-      <div class="hook">${esc(d.h)}</div><div class="txt">${esc(d.x)}</div><div class="vis"><b>Visuel :</b> ${esc(d.v)}</div>
-      <div class="lnk"><code>${esc(link(d.o))}</code><button type="button" class="copy" data-c="${esc(d.h + '\n\n' + d.x + '\n\n👉 ' + link(d.o))}">Copier le texte</button></div></article>`).join('')}
-      <article class="day mail"><div class="hook">E-mail programmé dans le CRM</div><div class="txt">${esc(w.mail)}</div><p class="note">Il part seul à 9 h aux abonnés et prospects ayant donné leur accord (Campagnes).</p></article></div></div>`).join('');
+const WA = '2250749623233';
+const NETS = [['facebook','Facebook'],['linkedin','LinkedIn'],['instagram','Instagram'],['tiktok','TikTok'],['whatsapp','Statut WhatsApp']];
+const ETAPES = ['Toutes','Attirer','Convaincre','Convertir'];
+const SEMAINES = [['Semaine du 28 décembre',1,3],['Semaine du 4 janvier',4,10],['Semaine du 11 janvier',11,17],['Semaine du 18 janvier',18,24],['Semaine du 25 janvier',25,31]];
+let net = 'facebook', etape = 'Toutes';
+const nomNet = () => NETS.find(n => n[0] === net)[1];
+const pageUrl = (slug) => `${APP}/p/${slug}/?utm_source=${net}`;
+const waUrl = () => `https://wa.me/${WA}?text=${encodeURIComponent('AUDIT (vu sur ' + nomNet() + ')')}`;
+const lienClic = () => !['instagram','tiktok'].includes(net);
+function legende(p){
+  let t = p.legende.trim();
+  if (!lienClic()) return t + '\n\nLien en bio.';
+  if (p.audit) return t + '\n\nÉcrire AUDIT directement : ' + waUrl() + '\nEn savoir plus : ' + pageUrl(p.page);
+  return t + '\n\nEn savoir plus : ' + pageUrl(p.page);
 }
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1400); }
+function copy(txt, m){ (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(m || 'Copié'), () => { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); toast(m || 'Copié'); }); }
+function dateFr(p){ const [d,mo] = p.date.split('/'); const mois = mo === '01' ? 'janvier' : 'décembre'; return `${p.jour} ${d === '01' ? '1er' : String(+d)} ${mois} · ${p.heure}`; }
+function carte(p){
+  const slides = p.slides > 1 ? `<span class="badge">Carrousel · ${p.slides} slides</span>` : '';
+  const corr = p.corrige ? `<div class="corr">Visuel corrigé : ${esc(p.corrige)}</div>` : '';
+  const wa = p.audit ? `<div class="lien"><div style="flex:1;min-width:0"><small>WhatsApp avec AUDIT déjà tapé</small><code>${esc(waUrl())}</code></div><button class="btn audit" data-copy="${esc(waUrl())}">Copier</button></div>` : '';
+  return `<article class="carte">
+    <div class="visuel"><img loading="lazy" src="${p.img}" alt="Visuel du ${esc(dateFr(p))} : ${esc(p.hook)}">${slides}${corr}</div>
+    <div class="corps">
+      <div class="quand"><strong style="color:var(--noir)">${esc(dateFr(p))}</strong><span class="tag ${p.etape}">${p.etape}</span><span>${esc(p.format)}</span></div>
+      <p class="hook">${esc(p.hook)}</p>
+      <div class="cta">Appel à l'action : <strong>${esc(p.cta)}</strong></div>
+      <div class="lien"><div style="flex:1;min-width:0"><small>Page du CRM : ${esc(p.pageNom)}</small><code>${esc(pageUrl(p.page))}</code></div><button class="btn ghost" data-copy="${esc(pageUrl(p.page))}">Copier</button></div>
+      ${wa}
+      <details><summary>Voir la légende (${esc(p.plateformes)})</summary><p>${esc(legende(p))}</p></details>
+      <div class="kpi">À suivre : ${esc(p.kpi)}<br>Dossier : ${esc(p.dossier)}</div>
+      <div class="actions"><button class="btn ${p.audit ? 'audit' : ''}" data-leg="${p.n}">Copier la légende</button><a class="btn ghost" href="${esc(p.audit ? waUrl() : pageUrl(p.page))}" target="_blank" rel="noreferrer">Tester le lien</a></div>
+    </div></article>`;
+}
+function rendu(){
+  document.getElementById('nets').innerHTML = NETS.map(([k,l]) => `<button class="pill ${k===net?'on':''}" data-net="${k}">${l}</button>`).join(' ');
+  document.getElementById('etapes').innerHTML = ETAPES.map(e => `<button class="pill ${e===etape?'on':''}" data-etape="${e}">${e}</button>`).join(' ');
+  document.getElementById('bio').textContent = pageUrl('kolo-liens');
+  const vis = POSTS.filter(p => etape === 'Toutes' || p.etape === etape);
+  document.getElementById('cal').innerHTML = SEMAINES.map(([t,a,b]) => {
+    const l = vis.filter(p => p.n >= a && p.n <= b); if (!l.length) return '';
+    return `<div class="semaine"><h3>${t} <span class="muted" style="font-weight:400;font-size:14px">· ${l.length} publication${l.length>1?'s':''}</span></h3><div class="grille">${l.map(carte).join('')}</div></div>`;
+  }).join('');
+}
+document.getElementById('chiffres').innerHTML = [
+  [POSTS.length, 'publications, une par jour'],
+  [POSTS.filter(p => p.slides > 1).length, 'carrousels'],
+  [POSTS.filter(p => p.audit).length, 'appels « Écrire AUDIT »'],
+  [POSTS.filter(p => p.corrige).length, 'visuels corrigés (prix)'],
+].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.n) { net = b.dataset.n; render(); }
-  else if (b.dataset.c) { navigator.clipboard.writeText(b.dataset.c).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => (b.textContent = 'Copier le texte'), 1500); }).catch(() => { b.textContent = 'Copie impossible'; }); }
+  if (b.dataset.net) { net = b.dataset.net; rendu(); }
+  else if (b.dataset.etape) { etape = b.dataset.etape; rendu(); }
+  else if (b.dataset.copy) copy(b.dataset.copy, 'Lien copié');
+  else if (b.dataset.leg) copy(legende(POSTS.find(p => p.n === +b.dataset.leg)), 'Légende copiée avec le lien');
+  else if (b.id === 'copierBio') copy(pageUrl('kolo-liens'), 'Lien en bio copié');
 });
-render();
-}
+rendu();
 </script>
 </body>
 </html>

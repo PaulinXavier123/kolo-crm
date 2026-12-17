@@ -8,7 +8,8 @@ import { Badge, Button, Card, CardsSkeleton, Input, PageHeader, Stat, useToast }
 type Wf = { id: string; name: string; status: string; emails: number; runs: number };
 type Form = { id: string; name: string; slug: string; status: string; submissions_count: number; workflows: Wf[]; sources: Record<string, number> };
 type Page = { id: string; title: string; slug: string; status: string; views: number; conversions: number; description: string | null; headline: string | null; price: string | null; url: string; forms: Form[] };
-type Data = { app: string; networks: string[]; pages: Page[]; forms: Form[]; booking: { id: string; slug: string; title: string; active: boolean; duration_min: number; meetings: number; url: string }[]; whatsapp: string };
+type Data = { app: string; networks: string[]; pages: Page[]; forms: Form[]; booking: { id: string; slug: string; title: string; active: boolean; duration_min: number; meetings: number; url: string }[]; whatsapp: string;
+  kpi?: { auditPlaces: number; auditThisMonth: number; weeks: { week: string; audit_requests: number; audit_whatsapp: number; meetings: number; quotes_sent: number; won: number }[] } };
 
 const NET: Record<string, string> = { '': 'Sans suivi', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', whatsapp: 'WhatsApp' };
 const withSrc = (url: string, net: string) => (net ? `${url}${url.includes('?') ? '&' : '?'}utm_source=${net}` : url);
@@ -38,6 +39,20 @@ export default function SharePage() {
       <Stat label="Demandes reçues" value={totals.c} hint={`Taux de conversion ${pct(totals.c, totals.v)}`} />
       <Stat label="Rendez-vous réservés" value={data.booking.reduce((a, b) => a + b.meetings, 0)} />
     </div>
+
+    {data.kpi && <Card className="mb-6" title="Suivi KPI du calendrier éditorial">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className={`rounded-full px-4 py-1.5 text-sm font-semibold ${data.kpi.auditThisMonth >= data.kpi.auditPlaces ? 'bg-rose' : 'bg-sauge'}`}>
+          Audits gratuits ce mois : {Math.min(data.kpi.auditThisMonth, data.kpi.auditPlaces)} / {data.kpi.auditPlaces} places{data.kpi.auditThisMonth > data.kpi.auditPlaces ? ` (+${data.kpi.auditThisMonth - data.kpi.auditPlaces} en attente)` : ''}</span>
+        <span className="text-sm text-muted">Comptés automatiquement : formulaire « Audit offert » et message AUDIT reçu sur WhatsApp.</span>
+      </div>
+      <div className="mt-4 overflow-x-auto"><table className="w-full text-sm">
+        <thead><tr className="text-left text-muted"><th className="py-2 pr-3 font-normal">Semaine du</th><th className="pr-3 font-normal">Demandes d'audit</th><th className="pr-3 font-normal">dont WhatsApp AUDIT</th><th className="pr-3 font-normal">Rendez-vous</th><th className="pr-3 font-normal">Devis envoyés</th><th className="pr-3 font-normal">Clients signés</th><th className="font-normal">Demande → client</th></tr></thead>
+        <tbody>{data.kpi.weeks.map((w) => <tr key={w.week} className="border-t border-line">
+          <td className="py-2 pr-3">{new Date(w.week + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })}</td>
+          <td className="pr-3 font-semibold">{w.audit_requests}</td><td className="pr-3">{w.audit_whatsapp}</td><td className="pr-3">{w.meetings}</td><td className="pr-3">{w.quotes_sent}</td><td className="pr-3">{w.won}</td><td>{pct(w.won, w.audit_requests)}</td></tr>)}</tbody>
+      </table></div>
+    </Card>}
 
     <Card className="mb-6" title="1. Où allez-vous publier ?">
       <div className="flex flex-wrap gap-2">{Object.entries(NET).map(([k, l]) => <button key={k} onClick={() => setNet(k)} className={`rounded-full px-4 py-1.5 text-sm ${net === k ? 'bg-ink text-white' : 'bg-mist hover:bg-lavande'}`}>{l}</button>)}</div>
