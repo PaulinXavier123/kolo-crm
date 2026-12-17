@@ -10,11 +10,11 @@ import { notify } from '../modules/notify.js';
 // Tâches périodiques : rappels, SLA, anniversaires, paniers abandonnés, nettoyage, sauvegardes.
 export async function tick() {
   const reminders = await q<any>(`update tasks set reminder_at=null where reminder_at <= now() and status in ('todo','in_progress') returning workspace_id, assignee_id, title, id`);
-  for (const t of reminders) if (t.assignee_id) await notify(t.workspace_id, t.assignee_id, 'Rappel de tâche', t.title, '/ventes/taches');
-  const breached = await q<any>(`select t.workspace_id, t.assignee_id, t.number, t.subject from tickets t where t.due_at < now() and t.due_at > now() - interval '5 minutes' and t.status in ('open','pending') and t.assignee_id is not null`);
-  for (const t of breached) await notify(t.workspace_id, t.assignee_id, `SLA dépassé : ticket #${t.number}`, t.subject, '/service-client');
-  const soon = await q<any>(`update meetings set reminder_sent_at=now() where status='confirmed' and reminder_sent_at is null and starts_at between now() and now() + interval '1 hour' returning workspace_id, owner_id, title`);
-  for (const m of soon) if (m.owner_id) await notify(m.workspace_id, m.owner_id, 'Rendez-vous dans moins d\'une heure', m.title, '/ventes/rendez-vous');
+  for (const t of reminders) if (t.assignee_id) await notify(t.workspace_id, t.assignee_id, 'Rappel de tâche', t.title, `/r/tasks/${t.id}/`);
+  const breached = await q<any>(`select t.id, t.workspace_id, t.assignee_id, t.number, t.subject from tickets t where t.due_at < now() and t.due_at > now() - interval '5 minutes' and t.status in ('open','pending') and t.assignee_id is not null`);
+  for (const t of breached) await notify(t.workspace_id, t.assignee_id, `SLA dépassé : ticket #${t.number}`, t.subject, `/r/tickets/${t.id}/`);
+  const soon = await q<any>(`update meetings set reminder_sent_at=now() where status='confirmed' and reminder_sent_at is null and starts_at between now() and now() + interval '1 hour' returning id, workspace_id, owner_id, title`);
+  for (const m of soon) if (m.owner_id) await notify(m.workspace_id, m.owner_id, 'Rendez-vous dans moins d\'une heure', m.title, `/r/meetings/${m.id}/`);
   // Paniers abandonnés : commandes « cart » sans mise à jour depuis 1 h.
   const carts = await q<any>(`update orders set status='abandoned' where status='cart' and updated_at < now() - interval '1 hour' returning workspace_id, id, contact_id, total`);
   for (const o of carts) await emit(o.workspace_id, 'cart.abandoned', { orderId: o.id, total: o.total }, { contactId: o.contact_id, idempotencyKey: `cart-${o.id}` });

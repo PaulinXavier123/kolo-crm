@@ -69,6 +69,17 @@ function GlobalSearch() {
   );
 }
 
+// Adresse d'une notification dans le CRM. Corrige aussi les anciennes adresses déjà enregistrées (avant le 2026-12-17).
+export function notifHref(link?: string | null): { href: string; external?: boolean } {
+  if (!link) return { href: '/' };
+  if (link.startsWith('/api/')) return { href: apiUrl(link), external: true };
+  const [path, query] = link.split('?');
+  const legacy: [RegExp, string][] = [[/^\/crm\/contacts\/([^/]+)\/?$/, '/r/contacts/$1/'], [/^\/crm\/contacts\/?$/, '/r/contacts'], [/^\/ventes\/taches\/?$/, '/r/tasks'],
+    [/^\/ventes\/rendez-vous\/?$/, '/r/meetings'], [/^\/service-client\/?$/, '/r/tickets']];
+  let p = path; for (const [re, to] of legacy) if (re.test(p)) { p = p.replace(re, to); break; }
+  return { href: query ? `${p}?${query}` : p };
+}
+
 function Notifications() {
   const [open, setOpen] = useState(false); const qc = useQueryClient();
   const { data } = useQuery({ queryKey: ['notifications'], queryFn: () => api<any[]>('/notifications'), refetchInterval: 60_000 });
@@ -95,7 +106,9 @@ function Notifications() {
       {open && <div className="absolute right-0 top-12 z-40 w-80 overflow-hidden rounded-xl border border-line bg-white shadow-lg">
         <p className="border-b border-line px-4 py-3 text-sm font-semibold">Notifications</p>
         <div className="max-h-96 overflow-y-auto scroll-thin">{!data?.length ? <p className="p-4 text-sm text-muted">Rien de nouveau.</p> : data.map((n) => (
-          <a key={n.id} href={n.link ?? '#'} className="block border-b border-line px-4 py-3 text-sm last:border-0 hover:bg-mist"><span className="block font-semibold">{n.title}</span><span className="block text-muted">{n.body}</span><span className="text-[11px] text-muted">{dateTime(n.created_at)}</span></a>
+          (() => { const t = notifHref(n.link); const inner = <><span className="block font-semibold">{n.title}</span><span className="block text-muted">{n.body}</span><span className="text-[11px] text-muted">{dateTime(n.created_at)}{n.link ? ' · Voir le détail →' : ''}</span></>;
+            const cls = 'block border-b border-line px-4 py-3 text-sm last:border-0 hover:bg-mist';
+            return t.external ? <a key={n.id} href={t.href} target="_blank" rel="noopener" className={cls}>{inner}</a> : <Link key={n.id} href={t.href} onClick={() => setOpen(false)} className={cls}>{inner}</Link>; })()
         ))}</div>
       </div>}
     </div>

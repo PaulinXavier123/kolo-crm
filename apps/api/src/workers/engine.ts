@@ -154,7 +154,7 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
       await send('whatsapp', c.phone, cfg.template, false, () => sendWhatsApp(ws, c.phone, { template: cfg.template, variables: (cfg.variables ?? []).map((v: string) => personalize(v, vars)) })); return { message: 'WhatsApp envoyé' };
     }
     case 'notify': {
-      const uid = cfg.userId ?? c.owner_id; if (uid) await notify(ws, uid, personalize(cfg.title ?? 'Notification d\'automatisation', vars), personalize(cfg.body ?? '', vars), `/crm/contacts/${c.id}`);
+      const uid = cfg.userId ?? c.owner_id; if (uid) await notify(ws, uid, personalize(cfg.title ?? 'Notification d\'automatisation', vars), personalize(cfg.body ?? '', vars), `/r/contacts/${c.id}/`);
       return { message: 'Notification créée' };
     }
     case 'add_tag': await q(`update contacts set tags = array(select distinct unnest(tags || $2::text)) where id=$1`, [c.id, cfg.tag]); return { message: `Tag ajouté : ${cfg.tag}` };

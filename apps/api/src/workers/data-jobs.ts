@@ -78,6 +78,6 @@ export async function commitImport(d: { ws: string; userId: string; token: strin
   }
   await kv.del(`import:${d.token}`);
   await audit({ workspaceId: ws, actorId: d.userId, action: 'import.done', entity: 'contacts', metadata: { created, updated, skipped } });
-  await notify(ws, d.userId, 'Import terminé', `${created} créés, ${updated} mis à jour, ${skipped} ignorés`, '/crm/contacts');
+  await notify(ws, d.userId, 'Import terminé', `${created} créés, ${updated} mis à jour, ${skipped} ignorés`, '/r/contacts');
   return { created, updated, skipped };
 }
