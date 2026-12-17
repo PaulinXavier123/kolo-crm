@@ -36,7 +36,14 @@ const Env = z.object({
   OTEL_EXPORTER_OTLP_ENDPOINT: z.string().optional(),
 });
 
-const parsed = Env.parse(process.env);
+// Valeurs nettoyées : espaces et retours à la ligne collés par erreur retirés, champ vide = non défini.
+const raw = Object.fromEntries(Object.entries(process.env).map(([k, v]) => [k, typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined]));
+const result = Env.safeParse(raw);
+if (!result.success) {
+  const vars = result.error.issues.map((i) => i.path.join('.')).join(', ');
+  throw new Error(`Configuration invalide : ${vars}. ENCRYPTION_KEY doit faire 64 caractères hexadécimaux (openssl rand -hex 32), sans espace.`);
+}
+const parsed = result.data;
 if (parsed.NODE_ENV === 'production' && /^0+$/.test(parsed.ENCRYPTION_KEY)) {
   throw new Error('ENCRYPTION_KEY doit être définie en production (openssl rand -hex 32).');
 }
