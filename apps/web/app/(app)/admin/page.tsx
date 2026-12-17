@@ -81,8 +81,10 @@ export default function Admin() {
       <label className="block"><Label>Nom</Label><Input value={invite.name} onChange={(e) => setInvite({ ...invite, name: e.target.value })} /></label>
       <label className="block"><Label>E-mail professionnel</Label><Input type="email" value={invite.email} onChange={(e) => setInvite({ ...invite, email: e.target.value })} /></label>
       <label className="block"><Label>Rôle</Label><Select value={invite.roleId} onChange={(e) => setInvite({ ...invite, roleId: e.target.value })}>{roles.data?.roles.map((r: any) => <option key={r.id} value={r.id}>{r.name}</option>)}</Select></label>
-      <Button onClick={() => run(async () => { const r = await api<any>('/users/invite', { body: invite }); setLink(r.inviteLink ?? null); qc.invalidateQueries({ queryKey: ['users'] }); toast('Invitation envoyée par e-mail (valable 72 h).'); })}>Envoyer l’invitation</Button>
-      {link && <p className="break-all rounded-xl bg-lavande p-3 text-xs">Lien (affiché hors production uniquement) : {link}</p>}</div>}</Drawer>
+      <Button onClick={() => run(async () => { const r = await api<any>('/users/invite', { body: invite }); setLink(r.inviteLink ?? null); qc.invalidateQueries({ queryKey: ['users'] }); toast(r.emailSent ? 'Invitation envoyée par e-mail (lien valable 7 jours).' : `E-mail non envoyé (${r.emailError}). Copiez le lien ci-dessous et envoyez-le vous-même.`, r.emailSent ? 'ok' : 'error'); })}>Envoyer l’invitation</Button>
+      {link && <div className="rounded-xl bg-lavande p-3 text-xs"><p className="font-semibold">Lien d’activation personnel (valable 7 jours, à ne transmettre qu’à cette personne)</p><code className="mt-1 block break-all">{link}</code>
+        <div className="mt-2 flex flex-wrap gap-2"><Button size="sm" variant="ghost" onClick={() => navigator.clipboard.writeText(link).then(() => toast('Copié.'))}>Copier</Button>
+          <a className="inline-flex h-8 items-center rounded-full border border-line bg-white px-3 text-sm" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(`Bonjour, voici votre lien pour activer votre compte KOLO CRM (valable 7 jours) : ${link}`)}`}>Envoyer par WhatsApp</a></div></div>}</div>}</Drawer>
 
     <Drawer wide open={!!role} onClose={() => setRole(null)} title={role?.id ? 'Modifier le rôle' : 'Nouveau rôle'}>{role && roles.data && <div className="space-y-4">
       <label className="block"><Label>Nom</Label><Input value={role.name} onChange={(e) => setRole({ ...role, name: e.target.value })} /></label>

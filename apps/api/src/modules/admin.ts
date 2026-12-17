@@ -16,27 +16,31 @@ import { invalidate, redisPing as pingRedis } from '../lib/redis.js';
 import { sendEmail } from '../providers/email.js';
 import { sendWhatsApp } from '../providers/whatsapp.js';
 import { sendSms } from '../providers/sms.js';
+import { streamAssistant } from '../providers/ai.js';
+import { paypalCheck } from '../providers/payments.js';
+import { providerConfig } from '../providers/settings.js';
+import { fetchWithTimeout } from '../lib/http.js';
+import { ensureBrevoWebhook, workspaceToken } from './connectors.js';
 
 // Catalogue des connecteurs : chacun est configurable, testable, remplaçable. Les coûts sont ceux des fournisseurs, pas du CRM.
-export const CATALOG = [
+export const CATALOG: { provider: string; category: string; label: string; fields: string[]; labels?: Record<string, string>; help?: string; cost: string; blocked?: string }[] = [
   { provider: 'brevo', category: 'E-mail', label: 'Brevo (API e-mail transactionnel et marketing)', fields: ['api_key', 'sender_email', 'sender_name'], labels: { api_key: 'Clé API Brevo (commence par xkeysib-)', sender_email: 'Adresse d\'expéditeur validée dans Brevo', sender_name: 'Nom d\'expéditeur (ex. : Kolo Brand Studio)' }, help: 'Brevo → menu en haut à droite → SMTP et API → onglet Clés API → Générer une nouvelle clé. Plan gratuit : 300 e-mails par jour.', cost: 'Gratuit jusqu\'à 300 e-mails/jour, puis selon volume Brevo' },
   { provider: 'smtp', category: 'E-mail', label: 'Serveur SMTP (Google Workspace, Microsoft 365, Mailjet, SES…)', fields: ['url'], cost: 'Inclus ou au volume' },
-  { provider: 'orange_sms', category: 'SMS', label: 'Orange SMS API (Côte d\'Ivoire)', fields: ['client_id', 'client_secret', 'sender'], cost: 'Bundles SMS Orange' },
   { provider: 'brevo_sms', category: 'SMS', label: 'Brevo SMS (même compte que les e-mails)', fields: ['sender', 'api_key'], labels: { sender: 'Nom d\'expéditeur affiché (11 caractères max, ex. KoloBrand)', api_key: 'Clé API Brevo (facultatif : reprend celle du connecteur Brevo e-mail)' }, help: 'Achetez des crédits SMS dans Brevo (menu de votre compte → Plans et facturation → SMS), puis indiquez ici le nom d\'expéditeur. La clé API du connecteur Brevo e-mail est réutilisée.', cost: 'Crédits SMS Brevo, prix par SMS selon le pays' },
-  { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, VoIP)', fields: ['account_sid', 'auth_token', 'from'], cost: 'Au message / à la minute' },
+  { provider: 'orange_sms', category: 'SMS', label: 'Orange SMS API (Côte d\'Ivoire)', fields: ['client_id', 'client_secret', 'sender'], labels: { client_id: 'Client ID (developer.orange.com)', client_secret: 'Client secret', sender: 'Numéro d\'expéditeur fourni par Orange (ex. +2250000)' }, help: 'Alternative à Brevo SMS : compte sur developer.orange.com, API « SMS Côte d\'Ivoire », achat d\'un forfait SMS.', cost: 'Forfaits SMS Orange' },
+  { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, téléphonie VoIP)', fields: ['account_sid', 'auth_token', 'from'], labels: { account_sid: 'Account SID', auth_token: 'Auth token', from: 'Numéro ou nom d\'expéditeur' }, help: 'Console Twilio → Account Info : Account SID et Auth Token.', cost: 'Au message / à la minute' },
   { provider: 'whatsapp', category: 'WhatsApp', label: 'WhatsApp Business Platform (Cloud API Meta)', fields: ['token', 'phone_number_id', 'waba_id', 'app_secret'], labels: { token: 'Jeton d\'accès permanent (utilisateur système Meta)', phone_number_id: 'Identifiant du numéro de téléphone (Phone number ID)', waba_id: 'Identifiant du compte WhatsApp Business (WABA ID)', app_secret: 'Clé secrète de l\'application Meta (App secret)' }, help: 'Ces valeurs se trouvent sur developers.facebook.com → votre application → WhatsApp → Configuration de l\'API, et Paramètres de l\'app → Général pour la clé secrète.', cost: 'Messages de service gratuits ; modèles marketing facturés par Meta à l\'unité' },
-  { provider: 'meta', category: 'Réseaux sociaux', label: 'Meta (Messenger, Instagram)', fields: ['page_token', 'app_secret'], cost: 'Gratuit (API)' },
-  { provider: 'stripe', category: 'Paiement', label: 'Stripe', fields: ['secret_key', 'webhook_secret'], cost: 'Commission par transaction' },
-  { provider: 'cinetpay', category: 'Paiement', label: 'CinetPay (Mobile Money CI : Orange, MTN, Moov, Wave)', fields: ['api_key', 'site_id'], cost: 'Commission par transaction' },
-  { provider: 'paypal', category: 'Paiement', label: 'PayPal', fields: ['client_id', 'client_secret'], cost: 'Commission par transaction' },
-  { provider: 'google', category: 'Agenda & e-mail', label: 'Google Workspace (Calendar, Gmail)', fields: ['client_id', 'client_secret'], cost: 'Inclus dans Workspace' },
-  { provider: 'microsoft', category: 'Agenda & e-mail', label: 'Microsoft 365 (Outlook, Calendar)', fields: ['tenant_id', 'client_id', 'client_secret'], cost: 'Inclus dans Microsoft 365' },
-  { provider: 'woocommerce', category: 'E-commerce', label: 'WooCommerce', fields: ['store_url', 'consumer_key', 'consumer_secret'], cost: 'Gratuit (API)' },
-  { provider: 'shopify', category: 'E-commerce', label: 'Shopify', fields: ['shop', 'access_token'], cost: 'Inclus dans l\'abonnement Shopify' },
-  { provider: 'anthropic', category: 'Intelligence artificielle', label: 'Anthropic Claude', fields: ['api_key'], cost: 'Au volume de tokens' },
-  { provider: 'yousign', category: 'Signature électronique', label: 'Yousign / DocuSign', fields: ['api_key'], cost: 'Par signature' },
-  { provider: 'make', category: 'Automatisation', label: 'Make / n8n / Zapier (via webhooks et API KOLO)', fields: [], cost: 'Selon l\'outil' },
-] as const;
+  { provider: 'meta', category: 'Réseaux sociaux', label: 'Meta (Messenger, Instagram)', fields: ['page_token', 'app_secret'], labels: { page_token: 'Jeton de la Page Facebook', app_secret: 'Clé secrète de l\'application Meta' }, help: 'Même application Meta que WhatsApp.', cost: 'Gratuit (API)', blocked: 'Disponible après la vérification de l\'entreprise par Meta (même démarche que WhatsApp).' },
+  { provider: 'stripe', category: 'Paiement', label: 'Stripe (cartes bancaires internationales)', fields: ['secret_key', 'webhook_secret'], labels: { secret_key: 'Clé secrète (sk_live_… ou sk_test_…)', webhook_secret: 'Secret de signature du webhook (whsec_…)' }, help: 'Stripe → Développeurs → Clés API, puis Webhooks → Ajouter un endpoint avec l\'URL ci-dessous et l\'événement checkout.session.completed.', cost: 'Commission par transaction' },
+  { provider: 'cinetpay', category: 'Paiement', label: 'CinetPay (Mobile Money CI : Orange, MTN, Moov, Wave, cartes)', fields: ['api_key', 'site_id'], labels: { api_key: 'API Key', site_id: 'Site ID' }, help: 'Compte marchand sur cinetpay.com → Intégration : API Key et Site ID. La confirmation de paiement est vérifiée automatiquement auprès de CinetPay.', cost: 'Commission par transaction' },
+  { provider: 'paypal', category: 'Paiement', label: 'PayPal (clients à l\'international, EUR / USD)', fields: ['client_id', 'client_secret', 'mode'], labels: { client_id: 'Client ID', client_secret: 'Secret', mode: 'Mode : sandbox (essai) ou live (réel)' }, help: 'developer.paypal.com → Apps & Credentials → Create App. Tapez « sandbox » pour essayer, « live » pour encaisser réellement. PayPal n\'accepte pas le franc CFA.', cost: 'Commission par transaction' },
+  { provider: 'calendar', category: 'Agenda & e-mail', label: 'Agenda Google, Outlook, Apple (abonnement iCal)', fields: [], help: 'Copiez le lien ci-dessous puis : Google Agenda → Autres agendas → « + » → À partir de l\'URL ; Outlook → Ajouter un calendrier → S\'abonner à partir du web. Les rendez-vous du CRM s\'affichent dans votre agenda (mise à jour automatique toutes les quelques heures). Ne partagez pas ce lien.', cost: 'Gratuit' },
+  { provider: 'woocommerce', category: 'E-commerce', label: 'WooCommerce (boutique WordPress)', fields: ['webhook_secret'], labels: { webhook_secret: 'Secret du webhook (choisi dans WooCommerce)' }, help: 'WordPress → WooCommerce → Réglages → Avancé → Webhooks → Ajouter : sujet « Commande créée » (puis un second « Commande mise à jour »), URL de livraison ci-dessous, secret au choix (le même ici). Les commandes et clients arrivent dans le CRM.', cost: 'Gratuit (API)' },
+  { provider: 'shopify', category: 'E-commerce', label: 'Shopify', fields: ['webhook_secret'], labels: { webhook_secret: 'Clé de signature des webhooks Shopify' }, help: 'Shopify → Paramètres → Notifications → Webhooks → Créer : événement « Création de commande » (et « Mise à jour de commande »), format JSON, URL ci-dessous. Copiez ensuite la clé de signature affichée par Shopify.', cost: 'Inclus dans l\'abonnement Shopify' },
+  { provider: 'anthropic', category: 'Intelligence artificielle', label: 'Claude (Anthropic) — assistant IA du CRM', fields: ['api_key'], labels: { api_key: 'Clé API Anthropic (sk-ant-…)' }, help: 'console.anthropic.com → créer un compte → Billing : ajouter un crédit → API Keys → Create Key. Sans clé, l\'assistant fonctionne en mode démonstration.', cost: 'Au volume (quelques francs CFA par réponse)' },
+  { provider: 'yousign', category: 'Signature électronique', label: 'Yousign (signature des devis)', fields: ['api_key'], labels: { api_key: 'Clé API Yousign' }, cost: 'Par signature', blocked: 'Prochaine étape : nécessite l\'export PDF des devis, en cours de développement.' },
+  { provider: 'make', category: 'Automatisation', label: 'Make / n8n / Zapier (via webhooks et API KOLO)', fields: [], help: 'Onglets « Clés API » et « Webhooks » de cette page : créez une clé API pour que l\'outil lise ou écrive dans le CRM, et un webhook pour qu\'il soit prévenu des événements (contact créé, opportunité gagnée…).', cost: 'Selon l\'outil' },
+];
 
 export async function adminRoutes(app: FastifyInstance) {
   // ——— Utilisateurs ———
@@ -54,10 +58,13 @@ export async function adminRoutes(app: FastifyInstance) {
     if (!u) throw badRequest('Cet e-mail est déjà utilisé');
     const token = randomToken(32);
     await q(`insert into login_codes (user_id, purpose, code_hash, expires_at) values ($1,'invite',$2, now() + interval '7 days')`, [u.id, sha256(token)]);
-    const link = `${config.APP_URL}/invitation?token=${token}`;
-    await sendEmail(ctx.workspaceId, { to: b.email, subject: 'Invitation à rejoindre KOLO CRM', html: `<p>Bonjour ${b.name},</p><p>Vous êtes invité(e) à rejoindre KOLO CRM. Ce lien est valable 7 jours :</p><p><a href="${link}">Activer mon compte</a></p>` });
+    const link = `${config.APP_URL}/invitation/?token=${token}`;
+    // L'invitation reste valable même si l'e-mail échoue : l'administrateur reçoit le lien pour l'envoyer lui-même (WhatsApp, etc.).
+    let emailError: string | null = null;
+    try { await sendEmail(ctx.workspaceId, { to: b.email, subject: 'Invitation à rejoindre KOLO CRM', html: `<p>Bonjour ${b.name},</p><p>Vous êtes invité(e) à rejoindre KOLO CRM. Ce lien est valable 7 jours :</p><p><a href="${link}">Activer mon compte</a></p>` }); }
+    catch (e) { emailError = (e as Error).message; req.log.warn({ err: e }, 'invitation : e-mail non envoyé'); }
     await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'user.invite', entity: 'users', entityId: u.id, ip: req.ip, metadata: { email: b.email, role: role.key } });
-    return { id: u.id, inviteLink: config.NODE_ENV === 'production' ? undefined : link };
+    return { id: u.id, inviteLink: link, emailSent: !emailError, emailError };
   });
   app.patch('/api/v1/users/:id', { preHandler: requirePerm('admin', 'update') }, async (req) => {
     const ctx = ctxOf(req), id = (req.params as any).id;
@@ -187,9 +194,13 @@ export async function adminRoutes(app: FastifyInstance) {
     if (!waToken) { waToken = randomToken(16); await q(`update workspaces set settings = coalesce(settings,'{}'::jsonb) || jsonb_build_object('wa_verify_token', $2::text) where id=$1`, [ctxOf(req).workspaceId, waToken]); }
     const info: Record<string, { label: string; value: string }[]> = {
       whatsapp: [{ label: 'URL de rappel (Callback URL) à coller dans Meta', value: `${config.API_PUBLIC_URL}/api/v1/hooks/whatsapp` }, { label: 'Jeton de vérification (Verify token) à coller dans Meta', value: waToken }],
-      ...(ws?.settings?.brevo_hook_token ? { brevo: [{ label: 'Webhook Brevo (statistiques de délivrance), facultatif', value: `${config.API_PUBLIC_URL}/api/v1/hooks/brevo/${ws.settings.brevo_hook_token}` }] } : {}),
+      ...(ws?.settings?.brevo_hook_token ? { brevo: [{ label: 'Webhook Brevo (statistiques de délivrance) — enregistré automatiquement chez Brevo', value: `${config.API_PUBLIC_URL}/api/v1/hooks/brevo/${ws.settings.brevo_hook_token}` }] } : {}),
+      stripe: [{ label: 'URL du webhook à ajouter dans Stripe', value: `${config.API_PUBLIC_URL}/api/v1/hooks/stripe` }],
+      woocommerce: [{ label: 'URL de livraison à coller dans WooCommerce', value: `${config.API_PUBLIC_URL}/api/v1/hooks/woocommerce` }],
+      shopify: [{ label: 'URL à coller dans Shopify', value: `${config.API_PUBLIC_URL}/api/v1/hooks/shopify` }],
+      calendar: [{ label: 'Lien d\'abonnement iCal (secret)', value: `${config.API_PUBLIC_URL}/public/calendar/${await workspaceToken(ctxOf(req).workspaceId, 'ical_token')}.ics` }],
     };
-    return CATALOG.map((c) => { const r = rows.find((x) => x.provider === c.provider); return { ...c, info: info[c.provider], status: r?.status ?? (envConfigured[c.provider] ? 'connected' : 'disconnected'), configured: !!r?.configured || !!envConfigured[c.provider], lastCheckAt: r?.last_check_at, lastError: r?.last_error, costEstimate: r?.monthly_cost_estimate }; });
+    return CATALOG.map((c) => { const r = rows.find((x) => x.provider === c.provider); return { ...c, info: info[c.provider], status: c.blocked ? 'en attente' : c.provider === 'calendar' || c.provider === 'make' ? 'connected' : r?.status ?? (envConfigured[c.provider] ? 'connected' : 'disconnected'), configured: !!r?.configured || !!envConfigured[c.provider], lastCheckAt: r?.last_check_at, lastError: r?.last_error, costEstimate: r?.monthly_cost_estimate }; });
   });
   app.put('/api/v1/integrations/:provider', { preHandler: requirePerm('integrations', 'update') }, async (req) => {
     const ctx = ctxOf(req); const provider = (req.params as any).provider;
@@ -202,6 +213,8 @@ export async function adminRoutes(app: FastifyInstance) {
       [ctx.workspaceId, provider, cat.category, b.status, encrypt(JSON.stringify(merged)), b.monthly_cost_estimate ?? null]);
     await invalidate(`intg:${ctx.workspaceId}:${provider}`);
     await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'integration.connect', entity: 'integrations', entityId: provider, ip: req.ip, metadata: { keys: Object.keys(b.config) } }); // jamais les valeurs
+    // Brevo : le webhook de statistiques est déclaré automatiquement avec la clé fournie.
+    if (provider === 'brevo' && b.status === 'connected') await ensureBrevoWebhook(ctx.workspaceId).catch((e) => q(`update integrations set last_error=$3 where workspace_id=$1 and provider=$2`, [ctx.workspaceId, provider, String(e.message).slice(0, 300)]));
     return { ok: true };
   });
   app.post('/api/v1/integrations/:provider/test', { preHandler: requirePerm('integrations', 'update') }, async (req) => {
@@ -227,6 +240,18 @@ export async function adminRoutes(app: FastifyInstance) {
         if (r.provider === 'sandbox') throw new Error('WhatsApp n\'est pas configuré : l\'envoi est resté en mode test.');
       }
       const to = body.to && ['brevo', 'smtp'].includes(provider) ? z.string().email('Adresse e-mail invalide').parse(body.to) : ctx.email!;
+      if (provider === 'anthropic') {
+        let out = ''; for await (const t of streamAssistant(ctx.workspaceId, ctx.userId as string, 'test', 'Réponds seulement : « Connexion IA opérationnelle. »')) out += t;
+        if (out.startsWith('Mode démonstration')) throw new Error('Aucune clé IA enregistrée.');
+        if (out.includes('[Erreur IA')) throw new Error(out.replace(/[\s\S]*\[Erreur IA : /, '').replace(/\]$/, '').slice(0, 200));
+      }
+      if (provider === 'stripe') {
+        const key = (await providerConfig(ctx.workspaceId, 'stripe'))?.secret_key; if (!key) throw new Error('Clé Stripe absente.');
+        const r = await fetchWithTimeout('https://api.stripe.com/v1/balance', { headers: { authorization: `Bearer ${key}` } });
+        if (!r.ok) throw new Error(r.status === 401 ? 'Clé Stripe refusée.' : `Stripe ${r.status}`);
+      }
+      if (provider === 'paypal') await paypalCheck(ctx.workspaceId);
+      if (provider === 'brevo') await ensureBrevoWebhook(ctx.workspaceId);
       if (['brevo', 'smtp'].includes(provider)) {
         const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });
         if (r.provider === 'sandbox') throw new Error('Aucun fournisseur e-mail actif : l\'envoi est resté en mode test.');

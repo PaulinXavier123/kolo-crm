@@ -33,7 +33,7 @@ export const VALUE: Record<string, string> = {
   open: 'Ouvert', paid: 'Payé', partner: 'Partenaire', paused: 'En pause', pending: 'En attente', prospect: 'Prospect', published: 'Publiée', qualified: 'Qualifié',
   refunded: 'Remboursé', refused: 'Refusé', resolved: 'Résolu', sent: 'Envoyé', shipped: 'Expédié', tentative: 'Provisoire', todo: 'À faire', won: 'Gagné',
   scheduled: 'Programmée', sending: 'En cours d’envoi', failed: 'Échec', succeeded: 'Réussi', delivered: 'Délivré', queued: 'En file', waiting: 'En attente',
-  running: 'En cours', subscribed: 'Abonné', unsubscribed: 'Désabonné', disabled: 'Désactivé', connected: 'Connecté', disconnected: 'Non connecté',
+  running: 'En cours', subscribed: 'Abonné', unsubscribed: 'Désabonné', disabled: 'Désactivé', connected: 'Connecté', disconnected: 'Non connecté', error: 'Erreur',
   low: 'Basse', normal: 'Normale', high: 'Haute', urgent: 'Urgente', inbound: 'Entrant', outbound: 'Sortant',
   call: 'Appel', email: 'E-mail', meeting: 'Réunion', follow_up: 'Relance', quote: 'Devis', tracking: 'Suivi', custom: 'Personnalisée',
   sms: 'SMS', whatsapp: 'WhatsApp', push: 'Push', chat: 'Chat web', messenger: 'Messenger', instagram: 'Instagram',

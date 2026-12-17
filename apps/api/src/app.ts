@@ -29,6 +29,7 @@ import { analyticsRoutes } from './modules/analytics.js';
 import { adminRoutes } from './modules/admin.js';
 import { fileRoutes } from './modules/files.js';
 import { aiRoutes } from './modules/ai-routes.js';
+import { connectorRoutes } from './modules/connectors.js';
 
 export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = {}) {
   const app = Fastify({
@@ -44,7 +45,7 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
     (req as any).rawBody = body;
     try { done(null, body ? JSON.parse(body as string) : {}); } catch { done(Object.assign(new Error('JSON invalide'), { statusCode: 400 }), undefined); }
   });
-  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (_req, body, done) => done(null, Object.fromEntries(new URLSearchParams(body as string))));
+  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (req, body, done) => { (req as any).rawBody = body; done(null, Object.fromEntries(new URLSearchParams(body as string))); });
 
   await app.register(helmet, { contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: config.CROSS_SITE ? 'cross-origin' : 'same-site' }, hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false });
   await app.register(cookie);
@@ -132,7 +133,7 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
     for (const def of ALL) registerResource(priv, def, def.name === 'events' ? { skip: ['create', 'update', 'delete'] } : def.name === 'payments' ? { skip: ['create', 'delete'] } : {});
     await priv.register(crmRoutes); await priv.register(salesRoutes); await priv.register(marketingRoutes); await priv.register(automationRoutes);
     await priv.register(serviceRoutes); await priv.register(commerceRoutes); await priv.register(analyticsRoutes); await priv.register(adminRoutes);
-    await priv.register(fileRoutes); await priv.register(aiRoutes); await priv.register(vitalsRoutes);
+    await priv.register(fileRoutes); await priv.register(aiRoutes); await priv.register(vitalsRoutes); await priv.register(connectorRoutes);
   });
   return app;
 }

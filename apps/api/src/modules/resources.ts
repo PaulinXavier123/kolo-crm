@@ -272,7 +272,8 @@ export const orders: ResourceDef = {
   name: 'orders', table: 'orders', module: 'ecommerce', label: 'Commande',
   fields: [{ name: 'contact_id', type: 'uuid', ref: 'contacts' }, { name: 'status', type: 'enum', values: ['cart', 'pending', 'paid', 'shipped', 'completed', 'cancelled', 'refunded', 'abandoned'] },
     { name: 'currency', type: 'text' }, { name: 'source', type: 'text' }],
-  list: ['id', 'number', 'contact_id', 'status', 'currency', 'total', 'source', 'created_at'], joins: [contactJ], search: ['number'], filters: ['status', 'contact_id', 'source'], sorts: ['total', 'created_at'],
+  list: ['id', 'number', 'contact_id', 'status', 'currency', 'total', 'source', 'created_at'],
+  detail: ['id', 'number', 'contact_id', 'status', 'currency', 'total', 'source', 'external_id', 'created_at', 'updated_at'], joins: [contactJ], search: ['number'], filters: ['status', 'contact_id', 'source'], sorts: ['total', 'created_at'],
 };
 export const payments: ResourceDef = {
   name: 'payments', table: 'payments', module: 'payments', label: 'Paiement',

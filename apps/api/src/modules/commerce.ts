@@ -59,7 +59,7 @@ export async function commerceRoutes(app: FastifyInstance) {
   // Paiements : liens de paiement chez un prestataire agréé (aucune donnée de carte stockée).
   app.post('/api/v1/payments/link', { preHandler: requirePerm('payments', 'create') }, async (req) => {
     const ctx = ctxOf(req);
-    const b = z.object({ provider: z.enum(['stripe', 'cinetpay', 'sandbox']), amount: z.number().positive(), currency: z.string().length(3).default('XOF'), description: z.string().min(1).max(200),
+    const b = z.object({ provider: z.enum(['stripe', 'cinetpay', 'paypal', 'sandbox']), amount: z.number().positive(), currency: z.string().length(3).default('XOF'), description: z.string().min(1).max(200),
       contactId: z.string().uuid().optional(), orderId: z.string().uuid().optional(), quoteId: z.string().uuid().optional() }).parse(req.body);
     const ct = b.contactId ? await one<any>('select email from contacts where id=$1 and workspace_id=$2', [b.contactId, ctx.workspaceId]) : null;
     if (b.contactId && !ct) throw badRequest('Contact inconnu');
@@ -92,7 +92,7 @@ export async function commerceRoutes(app: FastifyInstance) {
 
   // ——— Webhooks entrants des fournisseurs (signés, anti-doublon) ———
   app.post('/api/v1/hooks/stripe', { config: { rawBody: true } }, async (req, rep) => {
-    const secret = config.STRIPE_WEBHOOK_SECRET; if (!secret) return rep.code(503).send({ error: 'non configuré' });
+    const secret = config.STRIPE_WEBHOOK_SECRET ?? (await providerConfig((await one<any>('select id from workspaces order by created_at limit 1'))!.id, 'stripe'))?.webhook_secret; if (!secret) return rep.code(503).send({ error: 'non configuré' });
     const sig = String(req.headers['stripe-signature'] ?? ''); const raw = (req as any).rawBody as string;
     const parts = Object.fromEntries(sig.split(',').map((kv) => kv.split('=') as [string, string]));
     const expected = hmac(secret, `${parts.t}.${raw}`);
