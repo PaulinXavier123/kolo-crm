@@ -8,3 +8,4 @@ storage/
 *.tsbuildinfo
 .vercel
 apps/web/out/
+Kolo CRM/10_Code_source/*.zip
