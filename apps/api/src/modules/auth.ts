@@ -5,7 +5,7 @@ import { config, isProd } from '../lib/config.js';
 import { hashPassword, verifyPassword, randomToken, sha256, randomCode, newTotpSecret, verifyTotp, encrypt, decrypt, passwordPolicy, safeEqual } from '../lib/crypto.js';
 import { audit } from '../lib/audit.js';
 import { badRequest, HttpError, unauthorized } from '../lib/errors.js';
-import { SESSION_COOKIE, requireAuth, ctxOf } from '../lib/context.js';
+import { SESSION_COOKIE, sessionCookieOptions, requireAuth, ctxOf } from '../lib/context.js';
 import { sendEmail } from '../providers/email.js';
 
 const MAX_FAILS = 5, LOCK_MIN = 15;
@@ -15,7 +15,7 @@ async function createSession(rep: FastifyReply, req: FastifyRequest, userId: str
   const token = randomToken(32), csrf = randomToken(24);
   await q(`insert into sessions (user_id, token_hash, csrf_token, ip, user_agent, mfa_passed, expires_at) values ($1,$2,$3,$4,$5,$6, now() + ($7 || ' hours')::interval)`,
     [userId, sha256(token), csrf, req.ip, String(req.headers['user-agent'] ?? '').slice(0, 300), mfaPassed, config.SESSION_TTL_HOURS]);
-  rep.setCookie(SESSION_COOKIE, token, { httpOnly: true, secure: isProd, sameSite: 'strict', path: '/', maxAge: config.SESSION_TTL_HOURS * 3600 });
+  rep.setCookie(SESSION_COOKIE, token, { ...sessionCookieOptions(), maxAge: config.SESSION_TTL_HOURS * 3600 });
   return csrf;
 }
 
@@ -136,7 +136,7 @@ export async function authRoutes(app: FastifyInstance) {
       const ctx = ctxOf(req);
       if (ctx.sessionId) await q('update sessions set revoked_at=now() where id=$1', [ctx.sessionId]);
       await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'logout', ip: req.ip });
-      rep.clearCookie(SESSION_COOKIE, { path: '/' });
+      rep.clearCookie(SESSION_COOKIE, sessionCookieOptions());
       return { ok: true };
     });
     r.get('/api/v1/auth/sessions', async (req) => q(`select id, ip, user_agent, created_at, last_seen_at, expires_at, (id = $2) as current from sessions where user_id=$1 and revoked_at is null and expires_at > now() order by last_seen_at desc`, [ctxOf(req).userId, ctxOf(req).sessionId ?? null]));

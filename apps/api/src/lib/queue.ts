@@ -41,7 +41,9 @@ export async function enqueue(name: QueueName, job: string, data: unknown, opts:
 // Vercel garde la fonction en vie jusqu'à la fin des promesses confiées à waitUntil (contexte de requête Vercel).
 function waitUntil(p: Promise<unknown>) {
   const ctx = (globalThis as any)[Symbol.for('@vercel/request-context')]?.get?.();
-  if (ctx?.waitUntil) ctx.waitUntil(p); else p.catch(() => {});
+  // Supabase Edge Runtime : EdgeRuntime.waitUntil garde la fonction active jusqu'à la fin de la tâche.
+  const edge = (globalThis as any).EdgeRuntime;
+  if (ctx?.waitUntil) ctx.waitUntil(p); else if (edge?.waitUntil) edge.waitUntil(p.catch(() => {})); else p.catch(() => {});
 }
 let kicking: Promise<unknown> | null = null;
 function kick() {

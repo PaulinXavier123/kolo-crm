@@ -3,11 +3,16 @@ import { one, q } from './db.js';
 import { sha256, safeEqual } from './crypto.js';
 import { can } from './permissions.js';
 import { forbidden, unauthorized } from './errors.js';
+import { config, isProd } from './config.js';
 
 export type Ctx = { workspaceId: string; userId: string | null; perms: string[]; via: 'session' | 'apikey'; sessionId?: string; name?: string; email?: string; roleKey?: string };
 declare module 'fastify' { interface FastifyRequest { ctx?: Ctx } }
 
 export const SESSION_COOKIE = 'kolo_session';
+/** Attributs du cookie de session. Interface et API sur deux domaines : SameSite=None + Partitioned (CHIPS), sinon SameSite=Strict. */
+export const sessionCookieOptions = () => (config.CROSS_SITE
+  ? { httpOnly: true, secure: true, sameSite: 'none' as const, partitioned: true, path: '/' }
+  : { httpOnly: true, secure: isProd, sameSite: 'strict' as const, path: '/' });
 const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
 export async function resolveContext(req: FastifyRequest): Promise<Ctx | null> {

@@ -10,8 +10,8 @@ const Env = z.object({
   REDIS_URL: z.string().optional(),
   APP_URL: z.string().optional(),
   API_PUBLIC_URL: z.string().optional(),
-  // Hébergement : « vercel » (fonctions sans serveur) ou « server » (Docker, VPS). Détecté automatiquement sur Vercel.
-  KOLO_PLATFORM: z.enum(['vercel', 'server']).optional(),
+  // Hébergement : « vercel » ou « supabase » (fonctions sans serveur) ou « server » (Docker, VPS). Détecté automatiquement sur Vercel.
+  KOLO_PLATFORM: z.enum(['vercel', 'supabase', 'server']).optional(),
   VERCEL: z.string().optional(),
   VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
   VERCEL_URL: z.string().optional(),
@@ -61,16 +61,19 @@ if (!result.success) {
 }
 const data = result.data;
 const platform = data.KOLO_PLATFORM ?? (data.VERCEL ? 'vercel' : 'server');
-const serverless = platform === 'vercel';
+const serverless = platform !== 'server';
 // Sur Vercel, l'adresse publique est connue : pas besoin de la saisir.
 const vercelUrl = data.VERCEL_PROJECT_PRODUCTION_URL ?? data.VERCEL_URL;
 const appUrl = data.APP_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000');
+const apiPublicUrl = data.API_PUBLIC_URL ?? appUrl;
 const parsed = {
   ...data,
   PLATFORM: platform,
   SERVERLESS: serverless,
   APP_URL: appUrl,
-  API_PUBLIC_URL: data.API_PUBLIC_URL ?? appUrl,
+  API_PUBLIC_URL: apiPublicUrl,
+  // Interface et API sur deux domaines (interface statique + API Supabase) : cookies « SameSite=None; Partitioned » et CORS restreint à l'interface.
+  CROSS_SITE: new URL(appUrl).origin !== new URL(apiPublicUrl).origin,
   // Sans serveur : pas de Redis obligatoire (files et fichiers en base) ; un REDIS_URL fourni reste utilisé pour le cache.
   REDIS_URL: data.REDIS_URL ?? (serverless ? undefined : 'redis://localhost:6379'),
   // Chaque fonction Vercel garde peu de connexions : le pooler de Neon fait le reste.

@@ -2,6 +2,7 @@ import nodeCrypto from 'node:crypto';
 import vitalsRoutes from './modules/vitals.js';
 import Fastify, { FastifyError } from 'fastify';
 import cookie from '@fastify/cookie';
+import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import compress from '@fastify/compress';
@@ -29,8 +30,9 @@ import { adminRoutes } from './modules/admin.js';
 import { fileRoutes } from './modules/files.js';
 import { aiRoutes } from './modules/ai-routes.js';
 
-export async function buildApp() {
+export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = {}) {
   const app = Fastify({
+    ...(opts.rewriteUrl ? { rewriteUrl: (req: { url?: string }) => opts.rewriteUrl!(req.url ?? '/') } as any : {}),
     logger: config.NODE_ENV === 'test' ? false : { level: isProd ? 'info' : 'debug', redact: ['req.headers.authorization', 'req.headers.cookie', 'req.headers["x-csrf-token"]'] },
     trustProxy: true, bodyLimit: 2 * 1024 * 1024, requestTimeout: 30_000,
     // Corrélation : chaque requête porte un identifiant, renvoyé dans X-Request-Id (traçabilité des lenteurs et erreurs).
@@ -44,10 +46,13 @@ export async function buildApp() {
   });
   app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (_req, body, done) => done(null, Object.fromEntries(new URLSearchParams(body as string))));
 
-  await app.register(helmet, { contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'same-site' }, hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false });
+  await app.register(helmet, { contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: config.CROSS_SITE ? 'cross-origin' : 'same-site' }, hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false });
   await app.register(cookie);
-  // Règle 9 : compression Brotli/gzip des réponses JSON et HTML (> 1 Ko).
-  await app.register(compress, { encodings: ['br', 'gzip'], threshold: 1024 });
+  // Interface sur un autre domaine que l'API (GitHub Pages + Supabase) : seule l'adresse de l'interface est autorisée, avec cookies.
+  if (config.CROSS_SITE) await app.register(cors, { origin: new URL(config.APP_URL).origin, credentials: true, maxAge: 86400,
+    allowedHeaders: ['content-type', 'x-csrf-token', 'idempotency-key', 'x-request-id'], exposedHeaders: ['x-request-id', 'server-timing', 'content-disposition'] });
+  // Règle 9 : compression Brotli/gzip des réponses JSON et HTML (> 1 Ko). Sur Supabase, la passerelle compresse déjà.
+  if (config.PLATFORM !== 'supabase') await app.register(compress, { encodings: ['br', 'gzip'], threshold: 1024 });
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute', ...(redis ? { redis } : {}), keyGenerator: (req) => req.ip, nameSpace: 'kolo-rl:' });
   await app.register(multipart, { limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
   await app.register(swagger, { openapi: { info: { title: 'KOLO CRM API', version: '1.0.0', description: 'API REST versionnée de KOLO CRM. Authentification : cookie de session (interface) ou `Authorization: Bearer kolo_…` (clé API à portée limitée). Les écritures acceptent `Idempotency-Key`.' },
