@@ -57,7 +57,9 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
   await app.register(multipart, { limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
   await app.register(swagger, { openapi: { info: { title: 'KOLO CRM API', version: '1.0.0', description: 'API REST versionnée de KOLO CRM. Authentification : cookie de session (interface) ou `Authorization: Bearer kolo_…` (clé API à portée limitée). Les écritures acceptent `Idempotency-Key`.' },
     components: { securitySchemes: { apiKey: { type: 'http', scheme: 'bearer' } } }, security: [{ apiKey: [] }] } });
-  await app.register(swaggerUi, { routePrefix: '/api/docs' });
+  // L'interface Swagger sert des fichiers statiques depuis le disque, interdit sur Supabase : seule la spécification JSON y est exposée.
+  if (config.PLATFORM === 'supabase') app.get('/api/docs/json', { schema: { hide: true } }, async () => app.swagger());
+  else await app.register(swaggerUi, { routePrefix: '/api/docs' });
 
   app.setErrorHandler((err: FastifyError | HttpError | ZodError, req, rep) => {
     if (err instanceof ZodError) return rep.code(400).send({ error: 'validation', message: 'Données invalides', details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })) });
