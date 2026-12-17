@@ -10,6 +10,7 @@ const URL = {
 };
 const WA_TXT = 'Vous préférez WhatsApp ? Écrivez-nous au +225 07 49 62 32 33.';
 // Photos (banque Unsplash, licence libre) : à remplacer par les photos de Kolo dès qu'elles sont disponibles.
+const ANNIV_COUPON = { prefix: 'KOLOANNIV', kind: 'percent', value: 10, days: 30 };
 const photo = (id, fmt = 'jpg') => `https://images.unsplash.com/photo-${id}?w=1120&fm=${fmt}&q=70`;
 const P = { atelier: '1552664730-d307ca884978', equipe: '1522202176988-66273c2fd55f', reunion: '1542744173-8e7e53415bb0', dirigeante: '1573497019940-1c28c88b4f3e', echange: '1556761175-5973dc0f32e7', collegues: '1600880292203-757bb62b4baf' };
 
@@ -92,7 +93,8 @@ const TEMPLATES = [
     img('echange', 'Conseiller disponible pour vous aider'), btn('Finaliser avec un conseiller', URL.wa), ...sign] },
   { name: 'Anniversaire — code -10 %', category: 'Fidélisation', subject: 'Joyeux anniversaire {{contact.first_name|}}', blocks: [hello,
     txt('Toute l’équipe Kolo Brand Studio vous souhaite un joyeux anniversaire.'),
-    txt('Pour l’occasion : 10 % de réduction sur votre prochain accompagnement avec le code KOLOANNIV, valable 30 jours.'),
+    txt('Pour l’occasion, voici votre code personnel : {{event.coupon.code|KOLOANNIV}}. Il vous donne 10 % de réduction sur votre prochain accompagnement Kolo, jusqu’au {{event.coupon.expires|30 jours à compter d’aujourd’hui}}.'),
+    txt('Pour l’utiliser, indiquez ce code au moment de votre demande de devis ou sur WhatsApp. Il est valable une fois, sur une prestation signée avant sa date de fin.'),
     img('collegues', 'L’équipe Kolo vous souhaite un joyeux anniversaire'), btn('Utiliser mon code', URL.wa), ...sign] },
   { name: 'Ticket — accusé de réception', category: 'Transactionnel', transactional: true, subject: 'Votre demande n° {{event.tickets.number|}} est bien reçue', blocks: [hello,
     txt('Votre demande « {{event.tickets.subject|}} » est enregistrée sous le numéro {{event.tickets.number|}}. Nous vous répondons sous 24 heures ouvrées.'),
@@ -175,7 +177,8 @@ const WORKFLOWS = [
   { name: 'Panier abandonné — rappel et aide', trigger: { type: 'cart.abandoned' }, allow_reentry: true, steps: [
     ['s1', 'send_email', mail('Panier abandonné — rappel'), 's2'], ['s2', 'create_task', { title: 'Panier abandonné : proposer de l’aide à {{contact.first_name}} sur WhatsApp', taskType: 'follow_up', dueInHours: 24, priority: 'normal' }, 's3'], ['s3', 'end', {}, null]] },
   { name: 'Anniversaire — vœux et code -10 %', trigger: { type: 'date.birthday' }, allow_reentry: true, steps: [
-    ['s1', 'send_email', mail('Anniversaire — code -10 %'), 's2'], ['s2', 'end', {}, null]] },
+    ['c1', 'create_coupon', ANNIV_COUPON, 's1'], ['s1', 'send_email', mail('Anniversaire — code -10 %'), 'n1'],
+    ['n1', 'notify', { title: 'Anniversaire de {{contact.first_name}} : code {{event.coupon.code}} envoyé', body: '10 % de réduction, valable jusqu’au {{event.coupon.expires}}. À appliquer dans le devis (champ « Code de réduction »).' }, 's2'], ['s2', 'end', {}, null]] },
   { name: 'Ticket ouvert — accusé de réception', trigger: { type: 'ticket.created' }, allow_reentry: true, steps: [
     ['s1', 'send_email', mail('Ticket — accusé de réception', true), 's2'], ['s2', 'end', {}, null]] },
 ];
@@ -238,7 +241,7 @@ for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, titl
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 // Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
 // seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
-const VERSIONS = ['./kit-version-1.json', './kit-version-2.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
+const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 for (const V of VERSIONS) {
   for (const t of TEMPLATES) {
@@ -256,7 +259,15 @@ for (const V of VERSIONS) {
   }
 }
 out.push(`  insert into booking_pages (workspace_id, slug, title, owner_id, duration_min) select ws, 'audit-kolo', 'Audit de marque offert (30 min)', adm, 30 where not exists (select 1 from booking_pages where slug='audit-kolo');`);
-out.push(`  insert into coupons (workspace_id, code, kind, value) select ws, 'KOLOANNIV', 'percent', 10 where not exists (select 1 from coupons where workspace_id=ws and code='KOLOANNIV');`);
+// KOLOANNIV : un code personnel par client (KOLOANNIV-XXXXX, 10 %, 30 jours, usage unique) remplace l'ancien code commun.
+out.push(`  update coupons set expires_at=now() where workspace_id=ws and code='KOLOANNIV' and contact_id is null and used_at is null and (expires_at is null or expires_at > now());`);
+// Scénario anniversaire de la version 1 (e-mail seul) : remplacé par création du code, e-mail, notification, s'il n'a pas été modifié.
+{ const w = WORKFLOWS.find((x) => x.name === 'Anniversaire — vœux et code -10 %');
+  out.push(`  select id into wid from workflows where workspace_id=ws and name=${lit(w.name)} and (select count(*) from workflow_steps where workflow_id=workflows.id)=2 and not exists (select 1 from workflow_steps where workflow_id=workflows.id and type='create_coupon');`);
+  out.push(`  IF wid IS NOT NULL AND NOT EXISTS (select 1 from workflow_executions where workflow_id=wid and status in ('running','waiting')) THEN`);
+  out.push(`    delete from workflow_steps where workflow_id=wid;`);
+  w.steps.forEach(([key, type, cfg, next, els], i) => out.push(`    insert into workflow_steps (workspace_id, workflow_id, key, type, config, next_key, else_key, position) values (ws, wid, '${key}', '${type}', ${stepCfg(type, cfg)}, ${next ? `'${next}'` : 'null'}, ${els ? `'${els}'` : 'null'}, ${i});`));
+  out.push(`  END IF;`); }
 out.push(`  insert into segments (workspace_id, name, definition) select ws, 'Prospects chauds (score ≥ 40)', ${json({ op: 'and', rules: [{ field: 'score', operator: 'gt', value: 39 }, { field: 'status', operator: 'neq', value: 'customer' }] })} where not exists (select 1 from segments where workspace_id=ws and name='Prospects chauds (score ≥ 40)');`);
 out.push(`  insert into segments (workspace_id, name, definition) select ws, 'Demandes d’audit sans rendez-vous', ${json({ op: 'and', rules: [{ field: 'tags', operator: 'has_tag', value: 'Audit demandé' }, { field: 'tags', operator: 'not_has_tag', value: 'RDV pris' }] })} where not exists (select 1 from segments where workspace_id=ws and name='Demandes d’audit sans rendez-vous');`);
 for (const w of WORKFLOWS) {

@@ -12,6 +12,7 @@ import { config } from '../lib/config.js';
 import { unsubToken } from '../modules/marketing.js';
 import { trackLinks } from './campaigns.js';
 import { awardPoints } from '../lib/loyalty.js';
+import crypto from 'node:crypto';
 
 const MAX_STEPS_PER_RUN = 50; // garde-fou anti-boucle
 
@@ -208,6 +209,26 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
       const reason = personalize(String(cfg.reason || 'Points de fidélité'), vars).replace(/&#39;/g, '’').slice(0, 200);
       await awardPoints(ws, prog, c.id, points, reason, `wf-${ex.id}-${step.key}`);
       return { message: `${points} points ajoutés (${prog.name})` };
+    }
+    case 'create_coupon': {
+      // Code personnel à usage unique, rattaché au contact, réutilisable par les étapes suivantes : {{event.coupon.code}}, {{event.coupon.expires}}.
+      const prev = ex.context?.payload?.coupon;
+      if (prev?.step === step.key) return { message: `Code déjà créé : ${prev.code}` };
+      const kind = cfg.kind === 'amount' ? 'amount' : 'percent'; const value = Number(cfg.value ?? 10); const days = Math.max(1, Number(cfg.days ?? 30));
+      if (!(value > 0) || (kind === 'percent' && value > 100)) throw new Error('Valeur du code invalide');
+      const prefix = String(cfg.prefix || 'KOLO').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) || 'KOLO';
+      const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let row: any = null;
+      for (let t = 0; t < 5 && !row; t++) {
+        const code = `${prefix}-${Array.from({ length: 5 }, () => ALPHA[crypto.randomInt(ALPHA.length)]).join('')}`;
+        row = await one<any>(`insert into coupons (workspace_id, code, contact_id, program_id, kind, value, wallet_pass, expires_at) values ($1,$2,$3,$4,$5,$6,true, now() + ($7 || ' days')::interval)
+          on conflict (workspace_id, code) do nothing returning code, expires_at`, [ws, code, c.id, cfg.programId || null, kind, value, String(days)]);
+      }
+      if (!row) throw new Error('Impossible de générer un code unique');
+      const coupon = { step: step.key, code: row.code, value: kind === 'percent' ? `${value} %` : `${value.toLocaleString('fr-FR')} FCFA`,
+        expires: new Date(row.expires_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Abidjan' }) };
+      await q(`update workflow_executions set context = jsonb_set(coalesce(context, '{}'::jsonb), '{payload}', coalesce(context->'payload', '{}'::jsonb) || jsonb_build_object('coupon', $2::jsonb)) where id=$1`, [ex.id, JSON.stringify(coupon)]);
+      ex.context = { ...(ex.context ?? {}), payload: { ...(ex.context?.payload ?? {}), coupon } };
+      return { message: `Code créé : ${row.code} (${coupon.value}, jusqu’au ${coupon.expires})` };
     }
     case 'end': return { message: 'Fin du scénario' };
   }

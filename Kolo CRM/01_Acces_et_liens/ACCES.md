@@ -21,4 +21,4 @@ Aucun mot de passe ni aucune clé n'est enregistré dans ce dossier. Les clés (
 ## À faire de votre côté
 1. Changer le mot de passe provisoire de l'administrateur et activer la double authentification (Administration → Sécurité).
 2. Remplacer les photos de banque d'images par les photos de Kolo (Formulaires et pages → page → Paramètres avancés).
-3. Valider le code anniversaire -10 % (KOLOANNIV) et la priorité d'audit pour les recommandations.
+3. Code anniversaire : configuré (code personnel KOLOANNIV-XXXXX, -10 %, 30 jours, usage unique, à saisir dans le devis, champ « Code de réduction »). Reste à valider la priorité d'audit pour les recommandations.

@@ -10,6 +10,7 @@ import { emit } from '../lib/events.js';
 import { createPaymentLink } from '../providers/payments.js';
 import { providerConfig } from '../providers/settings.js';
 import { safeEqual, hmac } from '../lib/crypto.js';
+import { computeQuote } from './quote-math.js';
 import { fetchWithTimeout } from '../lib/http.js';
 
 const firstTime = async (provider: string, eventId: string) => !!(await one(`insert into inbound_webhook_events (provider, event_id) values ($1,$2) on conflict do nothing returning 1`, [provider, eventId]));
@@ -220,6 +221,29 @@ export async function commerceRoutes(app: FastifyInstance) {
     if (!c) throw notFound('Coupon');
     const payload = `${c.code}|${c.expires_at ? new Date(c.expires_at).toISOString().slice(0, 10) : ''}`;
     return { ...c, qr: `${payload}|${hmac(config.ENCRYPTION_KEY + ':wallet', payload).slice(0, 16)}`, note: 'Les passes Apple Wallet / Google Wallet nécessitent les certificats émetteur respectifs (voir docs/INTEGRATIONS.md).' };
+  });
+  // Appliquer un code de réduction à un devis : vérification, remise et usage unique dans la même transaction.
+  app.post('/api/v1/quotes/:id/apply-coupon', { preHandler: requirePerm('sales', 'update') }, async (req) => {
+    const ctx = ctxOf(req), id = (req.params as any).id; const { code } = z.object({ code: z.string().trim().min(3).max(40) }).parse(req.body);
+    return tx(async (cx) => {
+      const qu = await one<any>(`select id, number, contact_id, status, items, global_discount, terms from quotes where id=$1 and workspace_id=$2 for update`, [id, ctx.workspaceId], cx);
+      if (!qu) throw notFound('Devis');
+      if (['accepted', 'refused', 'expired'].includes(qu.status)) throw badRequest('Ce devis est clos : dupliquez-le pour appliquer un code.');
+      const cp = await one<any>(`select id, code, kind, value, contact_id from coupons where workspace_id=$1 and code=$2 and used_at is null and (expires_at is null or expires_at > now()) for update`, [ctx.workspaceId, code.toUpperCase()], cx);
+      if (!cp) throw badRequest('Code invalide, expiré ou déjà utilisé');
+      if (cp.contact_id && qu.contact_id && cp.contact_id !== qu.contact_id) throw badRequest('Ce code est personnel : il appartient à un autre contact que celui du devis.');
+      const base = computeQuote(qu.items ?? [], 0); const net = base.items.reduce((s2, l) => s2 + l.net, 0) - Number(qu.global_discount ?? 0);
+      if (net <= 0) throw badRequest('Ajoutez d’abord les lignes du devis.');
+      const amount = Math.round(cp.kind === 'percent' ? net * Number(cp.value) / 100 : Math.min(Number(cp.value), net));
+      const g = Number(qu.global_discount ?? 0) + amount; const t = computeQuote(qu.items ?? [], g);
+      const label = cp.kind === 'percent' ? `${Number(cp.value)} %` : `${Number(cp.value).toLocaleString('fr-FR')} FCFA`;
+      const terms = `${qu.terms ? `${qu.terms}\n` : ''}Code de réduction ${cp.code} appliqué : ${label}.`;
+      await q(`update quotes set global_discount=$3, items=$4, subtotal=$5, discount_total=$6, tax_total=$7, total=$8, terms=$9, contact_id=coalesce(contact_id, $10), updated_at=now() where id=$1 and workspace_id=$2`,
+        [id, ctx.workspaceId, g, JSON.stringify(t.items), t.subtotal, t.discountTotal, t.taxTotal, t.total, terms, cp.contact_id], cx);
+      await q(`update coupons set used_at=now() where id=$1`, [cp.id], cx);
+      await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'coupon.redeem', entity: 'quotes', entityId: id, ip: req.ip }, cx);
+      return { code: cp.code, label, amount, total: t.total, global_discount: g };
+    });
   });
   app.post('/api/v1/coupons/redeem', { preHandler: requirePerm('loyalty', 'update') }, async (req) => {
     const ctx = ctxOf(req); const { code } = z.object({ code: z.string().min(3).max(40) }).parse(req.body);
