@@ -209,7 +209,14 @@ export async function adminRoutes(app: FastifyInstance) {
       const body = z.object({ to: z.string().max(200).optional() }).parse(req.body ?? {});
       if (provider === 'whatsapp') {
         if (!body.to) throw new Error('Indiquez le numéro WhatsApp qui recevra le test.');
-        const r = await sendWhatsApp(ctx.workspaceId, body.to, { template: 'hello_world', lang: 'en_US' });
+        // Modèle « hello_world » si le compte l'a ; sinon message texte (accepté si le destinataire a écrit au numéro dans les 24 h).
+        let r;
+        try { r = await sendWhatsApp(ctx.workspaceId, body.to, { template: 'hello_world', lang: 'en_US' }); }
+        catch (e: any) {
+          if (!/introuvable/.test(String(e.message))) throw e;
+          try { r = await sendWhatsApp(ctx.workspaceId, body.to, { text: 'Test KOLO CRM : la connexion WhatsApp fonctionne.' }); }
+          catch (e2: any) { throw new Error(/24 h/.test(String(e2.message)) ? 'Envoyez d\'abord « Bonjour » depuis votre WhatsApp au numéro de test Meta, puis cliquez de nouveau sur Tester.' : e2.message); }
+        }
         if (r.provider === 'sandbox') throw new Error('WhatsApp n\'est pas configuré : l\'envoi est resté en mode test.');
       }
       const to = body.to && provider !== 'whatsapp' ? z.string().email('Adresse e-mail invalide').parse(body.to) : ctx.email!;
