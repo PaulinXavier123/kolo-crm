@@ -16,6 +16,7 @@ const newKey = (steps: Step[]) => { let i = steps.length + 1; while (steps.some(
 
 function StepCard({ s, steps, onChange, onRemove }: { s: Step; steps: Step[]; onChange: (s: Step) => void; onRemove: () => void }) {
   const users = useUsers(); const lists = useQuery({ queryKey: ['lists', 'list', {}], queryFn: () => api<any>('/lists?pageSize=100') });
+  const programs = useQuery({ queryKey: ['loyalty-programs', 'list', {}], queryFn: () => api<any>('/loyalty-programs?pageSize=100'), enabled: s.type === 'add_points' });
   const templates = useQuery({ queryKey: ['templates', 'list', {}], queryFn: () => api<any>('/templates?pageSize=100'), enabled: s.type === 'send_email' });
   const set = (k: string, v: any) => onChange({ ...s, config: { ...s.config, [k]: v } });
   const others = steps.filter((x) => x.key !== s.key);
@@ -29,6 +30,8 @@ function StepCard({ s, steps, onChange, onRemove }: { s: Step; steps: Step[]; on
         : kind === 'user' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value || undefined)}><option value="">— Responsable du contact —</option>{users.data?.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</Select>
         : kind === 'list' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)}><option value="">—</option>{lists.data?.data.map((l: any) => <option key={l.id} value={l.id}>{l.name}</option>)}</Select>
         : kind === 'template' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value || undefined)}><option value="">— Aucun : objet et message ci-dessous —</option>{templates.data?.data.filter((t: any) => (t.channel ?? 'email') === 'email').map((t: any) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select>
+        : kind === 'program' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value || undefined)}><option value="">—</option>{programs.data?.data.map((p: any) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>
+        : kind === 'bool' ? <label className="flex h-10 items-center gap-2 text-sm"><input type="checkbox" className="accent-ink" checked={!!s.config[k]} onChange={(e) => set(k, e.target.checked || undefined)} /> Oui</label>
         : kind === 'select' ? <Select value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)}><option value="">—</option>{opts!.map((o) => <option key={o} value={o}>{valueLabel(o)}</option>)}</Select>
         : <Input value={s.config[k] ?? ''} onChange={(e) => set(k, e.target.value)} />}</label>)}
       {s.type === 'assign' && <label className="sm:col-span-2"><Label>Répartition entre (tour de rôle)</Label><div className="flex flex-wrap gap-3">{users.data?.map((u) => <label key={u.id} className="flex items-center gap-1 text-sm"><input type="checkbox" className="accent-ink" checked={(s.config.userIds ?? []).includes(u.id)} onChange={(e) => set('userIds', e.target.checked ? [...(s.config.userIds ?? []), u.id] : (s.config.userIds ?? []).filter((x: string) => x !== u.id))} />{u.name}</label>)}</div></label>}

@@ -11,6 +11,7 @@ import { emit } from '../lib/events.js';
 import { config } from '../lib/config.js';
 import { unsubToken } from '../modules/marketing.js';
 import { trackLinks } from './campaigns.js';
+import { awardPoints } from '../lib/loyalty.js';
 
 const MAX_STEPS_PER_RUN = 50; // garde-fou anti-boucle
 
@@ -196,6 +197,17 @@ async function runStep(ex: any, step: any, c: any): Promise<{ wait?: Date; branc
       await assertPublicUrl(cfg.url);
       const res = await fetchWithTimeout(cfg.url, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contact: { id: c.id, first_name: c.first_name, last_name: c.last_name, email: c.email }, event: ex.context?.event }) }, 10_000);
       if (!res.ok) throw new Error(`Webhook ${res.status}`); return { message: `Webhook ${res.status}` };
+    }
+    case 'add_points': {
+      // Points de fidélité : nombre fixe, ou calculé sur le montant de l'événement (paiement) avec le barème du programme.
+      const prog = await one<any>('select id, name, points_per_unit, expiry_days, tiers from loyalty_programs where id=$1 and workspace_id=$2 and active', [cfg.programId, ws]);
+      if (!prog) return { message: 'Ignoré : programme de fidélité introuvable ou inactif' };
+      const amount = Number(vars.event?.amount ?? 0);
+      const points = cfg.fromAmount ? Math.floor(amount * Number(prog.points_per_unit)) : Math.trunc(Number(cfg.points) || 0);
+      if (!points) return { message: 'Ignoré : 0 point à attribuer' };
+      const reason = personalize(String(cfg.reason || 'Points de fidélité'), vars).replace(/&#39;/g, '’').slice(0, 200);
+      await awardPoints(ws, prog, c.id, points, reason, `wf-${ex.id}-${step.key}`);
+      return { message: `${points} points ajoutés (${prog.name})` };
     }
     case 'end': return { message: 'Fin du scénario' };
   }

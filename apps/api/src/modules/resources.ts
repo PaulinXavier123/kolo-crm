@@ -2,6 +2,7 @@ import { ResourceDef } from '../lib/resource.js';
 import { one, q } from '../lib/db.js';
 import { badRequest } from '../lib/errors.js';
 import { computeQuote } from './quote-math.js';
+import { announce } from '../lib/loyalty.js';
 
 const owner = { sql: 'left join users ow on ow.id = t.owner_id', select: ['ow.name as owner_name'] };
 const company = { sql: 'left join companies co on co.id = t.company_id', select: ['co.name as company_name'] };
@@ -294,6 +295,12 @@ export const loyaltyTx: ResourceDef = {
     if (id) return d;
     const p = await one<any>('select expiry_days from loyalty_programs where id=$1 and workspace_id=$2', [d.program_id, ctx.workspaceId]);
     return p?.expiry_days ? { ...d, expires_at: new Date(Date.now() + p.expiry_days * 86400_000).toISOString() } : d;
+  },
+  // Un ajout de points à la main déclenche les mêmes scénarios qu'un ajout automatique (e-mail, palier atteint).
+  afterWrite: async (row, ctx, kind) => {
+    if (kind !== 'create' || row.points <= 0) return;
+    const p = await one<any>('select id, name, tiers from loyalty_programs where id=$1 and workspace_id=$2', [row.program_id, ctx.workspaceId]);
+    if (p) await announce(ctx.workspaceId, p, row.contact_id, row.points, row.reason, row.id);
   },
 };
 export const coupons: ResourceDef = {

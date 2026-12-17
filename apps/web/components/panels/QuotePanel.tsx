@@ -6,6 +6,7 @@ import { api, ApiError, openApi } from '@/lib/api';
 import { money } from '@/lib/format';
 import { Button, Card, Input, useToast } from '../ui';
 import PaymentLinkBox from './PaymentLinkBox';
+import ManualPaymentBox from './ManualPaymentBox';
 
 type Item = { label: string; quantity: number; unit_price: number; discount_pct?: number; tax_pct?: number };
 
@@ -33,5 +34,6 @@ export default function QuotePanel({ id, row }: { id: string; row: any }) {
     </div>
     <div className="mt-4 flex items-center justify-between border-t border-line pt-4"><p className="text-sm">Net HT estimé : <strong>{money(net - discount, row.currency)}</strong> · Total TTC enregistré : <strong>{money(row.total, row.currency)}</strong></p><Button onClick={save}>Enregistrer et recalculer</Button></div>
   </Card>
-  {row.status !== 'accepted' && Number(row.total) > 0 && <PaymentLinkBox amount={Number(row.total)} currency={row.currency ?? 'XOF'} description={`le devis ${row.number}`} contactId={row.contact_id} quoteId={id} />}</>;
+  {row.status !== 'accepted' && Number(row.total) > 0 && <PaymentLinkBox amount={Number(row.total)} currency={row.currency ?? 'XOF'} description={`le devis ${row.number}`} contactId={row.contact_id} quoteId={id} />}
+  {row.status !== 'accepted' && Number(row.total) > 0 && <ManualPaymentBox amount={Number(row.total)} description={`le devis ${row.number}`} contactId={row.contact_id} quoteId={id} />}</>;
 }

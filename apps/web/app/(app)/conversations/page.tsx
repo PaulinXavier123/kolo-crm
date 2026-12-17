@@ -16,7 +16,7 @@ function Inbox() {
   const list = useQuery({ queryKey: ['conversations', 'list', { channel, status }], refetchInterval: 30_000,
     queryFn: () => api<any>(`/conversations${qs({ pageSize: 50, 'filter[channel]': channel, 'filter[status]': status, sort: 'last_message_at:desc' })}`) });
   const conv = useQuery({ queryKey: ['conversations', id, 'messages'], enabled: !!id, refetchInterval: 15_000, queryFn: () => api<any>(`/conversations/${id}/messages`) });
-  const replies = useQuery({ queryKey: ['reply-templates', 'list', {}], queryFn: () => api<any>('/reply-templates?pageSize=50') });
+  const replies = useQuery({ queryKey: ['reply-templates', 'list', {}], queryFn: () => api<any>('/reply-templates?pageSize=100') });
   const [body, setBody] = useState(''); const [internal, setInternal] = useState(false); const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [conv.data?.messages?.length]);
   const run = (fn: () => Promise<void>) => fn().catch((e) => toast(e instanceof ApiError ? e.message : 'Erreur', 'error'));
@@ -51,7 +51,8 @@ function Inbox() {
             <div key={m.id} className={cx('max-w-[80%] rounded-2xl px-4 py-2.5 text-sm', m.direction === 'in' ? 'bg-white' : m.direction === 'note' ? 'ml-auto border border-dashed border-line bg-rose/50' : 'ml-auto bg-ink text-white')}>
               <p className="whitespace-pre-wrap">{m.body}</p><p className={cx('mt-1 text-[11px]', m.direction === 'out' ? 'text-white/60' : 'text-muted')}>{m.author_name ?? ''} {dateTime(m.created_at)}{m.direction === 'note' && ' · note interne'}{m.status && m.direction === 'out' ? ` · ${valueLabel(m.status)}` : ''}</p></div>))}<div ref={end} /></div>
           <footer className="space-y-2 border-t border-line p-3">
-            <div className="flex flex-wrap gap-2">{replies.data?.data.slice(0, 6).map((r: any) => <button key={r.id} className="rounded-full bg-lavande px-3 py-1 text-xs" onClick={() => setBody(r.body)}>{r.name}</button>)}</div>
+            <Select aria-label="Modèle de réponse" value="" onChange={(e) => { const r = replies.data?.data.find((x: any) => x.id === e.target.value); if (r) setBody(String(r.body).replace(/\{prénom\}/g, c?.first_name || '').replace(/Bonjour ,/g, 'Bonjour,')); }}>
+              <option value="">Insérer un modèle de réponse…</option>{[...(replies.data?.data ?? [])].sort((x: any, y: any) => x.name.localeCompare(y.name, 'fr')).map((r: any) => <option key={r.id} value={r.id}>{r.name}</option>)}</Select>
             <Textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder={internal ? 'Note interne visible de l’équipe uniquement…' : 'Votre réponse…'} className="min-h-20" />
             <div className="flex items-center justify-between gap-2"><label className="flex items-center gap-2 text-sm"><input type="checkbox" className="accent-ink" checked={internal} onChange={(e) => setInternal(e.target.checked)} />Note interne</label>
               <Button disabled={!body.trim()} onClick={send}>{internal ? 'Ajouter la note' : 'Envoyer'}</Button></div>

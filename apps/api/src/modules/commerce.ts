@@ -75,6 +75,22 @@ export async function commerceRoutes(app: FastifyInstance) {
       throw badRequest(`Prestataire indisponible : ${e.message}`);
     }
   });
+  // Paiement déjà reçu hors ligne (Wave, Orange Money, MTN Money, virement, espèces) : enregistré à la main, puis traité
+  // comme un paiement confirmé (devis accepté, commande payée, remerciement et points de fidélité par les scénarios).
+  app.post('/api/v1/payments/manual', { preHandler: requirePerm('payments', 'create') }, async (req) => {
+    const ctx = ctxOf(req);
+    const b = z.object({ method: z.enum(['wave', 'orange_money', 'mtn_money', 'moov_money', 'virement', 'especes', 'cheque']), amount: z.number().positive(), currency: z.string().length(3).default('XOF'),
+      reference: z.string().max(80).optional(), description: z.string().max(200).optional(), contactId: z.string().uuid().optional(), orderId: z.string().uuid().optional(), quoteId: z.string().uuid().optional() }).parse(req.body);
+    if (b.contactId && !(await one('select 1 from contacts where id=$1 and workspace_id=$2', [b.contactId, ctx.workspaceId]))) throw badRequest('Contact inconnu');
+    let contactId = b.contactId ?? null;
+    if (!contactId && b.quoteId) contactId = (await one<any>('select contact_id from quotes where id=$1 and workspace_id=$2', [b.quoteId, ctx.workspaceId]))?.contact_id ?? null;
+    if (!contactId && b.orderId) contactId = (await one<any>('select contact_id from orders where id=$1 and workspace_id=$2', [b.orderId, ctx.workspaceId]))?.contact_id ?? null;
+    const p = await one<any>(`insert into payments (workspace_id, provider, provider_ref, amount, currency, contact_id, order_id, quote_id, metadata) values ($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
+      [ctx.workspaceId, b.method, b.reference ?? null, b.amount, b.currency, contactId, b.orderId ?? null, b.quoteId ?? null, { description: b.description ?? '', manual: true, recorded_by: ctx.userId }]);
+    await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'payment.manual', entity: 'payments', entityId: p.id, ip: req.ip, metadata: { amount: b.amount, method: b.method } });
+    await markPaymentSucceeded(p.id);
+    return { id: p.id, ok: true };
+  });
   // Bac à sable : simuler un paiement réussi (désactivé en production).
   app.post('/api/v1/payments/:id/simulate', { preHandler: requirePerm('payments', 'update') }, async (req) => {
     if (config.NODE_ENV === 'production') throw forbidden('Indisponible en production');
@@ -178,8 +194,8 @@ export async function commerceRoutes(app: FastifyInstance) {
   // ——— Fidélité ———
   app.get('/api/v1/loyalty/balance/:contactId', { preHandler: requirePerm('loyalty', 'read') }, async (req) => {
     const ws = ctxOf(req).workspaceId;
-    return q(`select p.id as program_id, p.name, coalesce(sum(t.points) filter (where t.expires_at is null or t.expires_at > now()),0)::int as points, p.tiers
-      from loyalty_programs p left join loyalty_transactions t on t.program_id=p.id and t.contact_id=$2 where p.workspace_id=$1 group by p.id`, [ws, (req.params as any).contactId]);
+    return q(`select p.id as program_id, p.name, coalesce(sum(t.points) filter (where t.expires_at is null or t.expires_at > now()),0)::int as points, p.tiers, p.rewards, p.terms
+      from loyalty_programs p left join loyalty_transactions t on t.program_id=p.id and t.contact_id=$2 where p.workspace_id=$1 and p.active group by p.id order by p.created_at`, [ws, (req.params as any).contactId]);
   });
   app.post('/api/v1/loyalty/redeem', { preHandler: requirePerm('loyalty', 'update') }, async (req) => {
     const ctx = ctxOf(req);
@@ -192,6 +208,8 @@ export async function commerceRoutes(app: FastifyInstance) {
       const code = 'KOLO-' + crypto.randomBytes(4).toString('hex').toUpperCase();
       await q(`insert into coupons (workspace_id, code, program_id, contact_id, kind, value, wallet_pass, expires_at) values ($1,$2,$3,$4,'amount',0,true, now() + interval '90 days')`, [ctx.workspaceId, code, b.programId, b.contactId], c);
       await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'loyalty.redeem', entity: 'contacts', entityId: b.contactId, ip: req.ip, metadata: b }, c);
+      const prog = await one<any>('select name from loyalty_programs where id=$1', [b.programId], c);
+      await emit(ctx.workspaceId, 'loyalty.reward_redeemed', { program: prog?.name ?? '', programId: b.programId, reward: b.reward, points: b.points, coupon: code, balance: bal.n - b.points }, { contactId: b.contactId, source: 'loyalty', idempotencyKey: `redeem-${code}` }, c);
       return { ok: true, coupon: code, balance: bal.n - b.points };
     });
   });

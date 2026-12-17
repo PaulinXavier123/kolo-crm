@@ -9,6 +9,8 @@ import { Badge, Button, Card, Input, Skeleton, Tabs, useToast } from '../ui';
 import AiBox from './AiBox';
 import TaskCheck from '../TaskCheck';
 import WhatsAppQuick from './WhatsAppQuick';
+import LoyaltyBox from './LoyaltyBox';
+import ManualPaymentBox from './ManualPaymentBox';
 
 export default function ContactPanel({ id, row }: { id: string; row: any }) {
   const [tab, setTab] = useState('timeline'); const toast = useToast(); const qc = useQueryClient(); const router = useRouter();
@@ -36,7 +38,7 @@ export default function ContactPanel({ id, row }: { id: string; row: any }) {
   return (<>
     <WhatsAppQuick id={id} row={row} />
     <Card>
-      <Tabs value={tab} onChange={setTab} tabs={[{ key: 'timeline', label: 'Historique' }, { key: 'score', label: `Score ${row.score ?? 0}` }, { key: 'consent', label: 'Consentements' }, { key: 'deal', label: 'Convertir' }, { key: 'ai', label: 'Synthèse IA' }]} />
+      <Tabs value={tab} onChange={setTab} tabs={[{ key: 'timeline', label: 'Historique' }, { key: 'score', label: `Score ${row.score ?? 0}` }, { key: 'consent', label: 'Consentements' }, { key: 'loyalty', label: 'Fidélité' }, { key: 'pay', label: 'Paiement reçu' }, { key: 'deal', label: 'Convertir' }, { key: 'ai', label: 'Synthèse IA' }]} />
       {tab === 'timeline' && (tl.isLoading ? <div className="space-y-3">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12" />)}</div>
         : !items.length ? <p className="text-sm text-muted">Aucune interaction enregistrée.</p>
         : <ol className="relative space-y-4 border-l border-line pl-5">{items.slice(0, 60).map((it, i) => (
@@ -59,6 +61,8 @@ export default function ContactPanel({ id, row }: { id: string; row: any }) {
         <Input placeholder="Nom de l’opportunité" value={dealName} onChange={(e) => setDealName(e.target.value)} />
         <Input type="number" placeholder="Valeur estimée (XOF)" value={dealValue} onChange={(e) => setDealValue(e.target.value)} />
         <Button onClick={convert}>Convertir en opportunité</Button></div>}
+      {tab === 'loyalty' && <LoyaltyBox contactId={id} />}
+      {tab === 'pay' && <ManualPaymentBox description={`Paiement de ${row.first_name ?? ''} ${row.last_name ?? ''}`.trim()} contactId={id} />}
       {tab === 'ai' && <AiBox feature="summarize_contact" contactId={id} prompt="Synthétise cette fiche et propose la prochaine action commerciale." label="Résumer la fiche" />}
     </Card>
   </>);

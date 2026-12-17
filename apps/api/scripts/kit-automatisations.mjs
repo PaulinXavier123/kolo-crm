@@ -67,14 +67,16 @@ const TEMPLATES = [
   { name: 'Client — bienvenue chez Kolo', category: 'Fidélisation', transactional: true, subject: 'Bienvenue chez Kolo Brand Studio : les prochaines étapes', blocks: [hello,
     txt('Merci pour votre confiance. Voici comment nous allons avancer ensemble :'),
     txt('1. Réunion de lancement : objectifs, calendrier, interlocuteurs et indicateurs suivis.\n2. Collecte de vos éléments : logo, textes, photos, accès utiles.\n3. Propositions, puis validation par vous à chaque étape clé.\n4. Production, puis un point de suivi pour présenter les résultats, avec leur source et la période mesurée.'),
+    txt('Vous faites aussi partie du Club Partenaires Kolo : 1 point pour 1 000 FCFA payés et des points d’ancienneté, à échanger contre des services pour votre marque. Le détail : ' + `${APP}/p/club-kolo/`),
     img('dirigeante', 'Accompagnement client chez Kolo Brand Studio'), txt('Une question à tout moment ? Écrivez-nous sur WhatsApp au +225 07 49 62 32 33.'), btn('Nous écrire sur WhatsApp', URL.wa), ...sign] },
   { name: 'Client — votre avis (J+30)', category: 'Fidélisation', subject: 'Votre avis en 2 minutes', blocks: [hello,
     txt('Cela fait un mois que nous travaillons ensemble. Votre avis nous aide à mieux vous accompagner.'),
-    txt('Répondez à cet e-mail avec :\n• une note de 1 à 10 ;\n• une phrase sur ce que Kolo vous a apporté, et ce que nous pouvons améliorer.\nNous ne publions rien sans votre accord écrit.'),
-    img('collegues', 'Équipe Kolo à l’écoute de ses clients'), btn('Répondre sur WhatsApp', URL.wa), ...sign] },
+    txt('En 2 minutes : une note sur 10, ce que Kolo vous a apporté et ce que nous pouvons améliorer. Vous gagnez 100 points Contributeurs.\nNous ne publions rien sans votre accord écrit.'),
+    img('collegues', 'Équipe Kolo à l’écoute de ses clients'), btn('Donner mon avis', `${APP}/p/votre-avis/`), txt('Vous préférez répondre directement ? Répondez à cet e-mail.'), ...sign] },
   { name: 'Client — recommandation (J+60)', category: 'Fidélisation', subject: 'Une entreprise de votre entourage veut être plus visible ?', blocks: [hello,
     txt('Si une entreprise de votre entourage veut une marque plus claire et plus visible, présentez-nous : elle passera en priorité pour l’audit gratuit du mois.'),
-    img('echange', 'Mise en relation entre entrepreneurs'), btn('Recommander une entreprise', URL.wa), txt('Merci pour votre confiance.'), ...sign] },
+    txt('Programme Ambassadeurs : 50 points par entreprise recommandée, puis 300 points si elle signe un accompagnement. Les points s’échangent contre l’audit digital complet ou des remises sur vos factures.'),
+    img('echange', 'Mise en relation entre entrepreneurs'), btn('Recommander une entreprise', `${APP}/p/recommander/`), txt('Merci pour votre confiance.'), ...sign] },
   { name: 'Client — et maintenant ? (J+120)', category: 'Fidélisation', subject: 'Quelle est la prochaine étape pour votre marque ?', blocks: [hello,
     txt('Votre marque a franchi une étape. Voici ce qui peut venir ensuite, selon vos objectifs :\n• une campagne pour lancer un produit ou un service ;\n• un accompagnement mensuel de vos réseaux sociaux ;\n• un site vitrine qui transforme les visites en demandes de devis.'),
     img('equipe', 'Équipe au travail sur une campagne'), btn('Voir nos accompagnements', URL.offres), txt('Vous préférez en parler ? Répondez à cet e-mail pour planifier un point de 20 minutes.'), ...sign] },
@@ -200,6 +202,11 @@ import { kitOffres } from './kit-offres.mjs';
 const K = kitOffres({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail });
 TEMPLATES.push(...K.TEMPLATES); FORMS.push(...K.FORMS); PAGES.push(...K.PAGES); WORKFLOWS.push(...K.WORKFLOWS); LISTS.push(...K.LISTS); CAMPAIGNS.push(...K.CAMPAIGNS);
 
+// ——— Fidélisation (3 programmes de points) et modèles de réponse des conversations (voir kit-fidelite.mjs) ———
+import { kitFidelite } from './kit-fidelite.mjs';
+const F = kitFidelite({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail });
+TEMPLATES.push(...F.TEMPLATES); FORMS.push(...F.FORMS); PAGES.push(...F.PAGES); WORKFLOWS.push(...F.WORKFLOWS);
+
 // ——— Génération SQL ———
 let n = 0;
 const lit = (s) => { const tag = `$k${++n}$`; if (String(s).includes(tag)) throw new Error('tag'); return `${tag}${s}${tag}`; };
@@ -209,6 +216,7 @@ function stepCfg(type, cfg) {
   for (const [k, v] of Object.entries(cfg)) {
     if (k === 'tpl') parts.push(`'templateId', (select id from email_templates where workspace_id=ws and name=${lit(v)} limit 1)`);
     else if (k === 'admin') parts.push(`'userIds', jsonb_build_array(adm)`);
+    else if (k === 'program') parts.push(`'programId', (select id from loyalty_programs where workspace_id=ws and name=${lit(v)} limit 1)`);
     else if (k === 'list') parts.push(`'listId', (select id from lists where workspace_id=ws and name=${lit(v)} limit 1)`);
     else parts.push(`${lit(k)}, ${typeof v === 'object' ? json(v) : typeof v === 'string' ? `${lit(v)}::text` : `${JSON.stringify(v)}`}`);
   }
@@ -220,6 +228,8 @@ out.push(`-- Kit d'automatisation Kolo Brand Studio — généré par apps/api/s
 out.push(`DO $kit$\nDECLARE ws uuid; adm uuid; wid uuid; cid uuid; ts timestamptz;\nBEGIN`);
 out.push(`  select id into ws from workspaces order by created_at limit 1;\n  select id into adm from users where workspace_id=ws and status='active' order by created_at limit 1;`);
 for (const [name, desc] of LISTS) out.push(`  insert into lists (workspace_id, name, description) select ws, ${lit(name)}, ${lit(desc)} where not exists (select 1 from lists where workspace_id=ws and name=${lit(name)});`);
+for (const p of F.PROGRAMS) out.push(`  insert into loyalty_programs (workspace_id, name, points_per_unit, tiers, rewards, expiry_days, terms) select ws, ${lit(p.name)}, ${p.points_per_unit}, ${json(p.tiers)}, ${json(p.rewards)}, ${p.expiry_days}, ${lit(p.terms)} where not exists (select 1 from loyalty_programs where workspace_id=ws and name=${lit(p.name)});`);
+for (const r of F.REPLIES) out.push(`  insert into reply_templates (workspace_id, name, body) select ws, ${lit(r.name)}, ${lit(r.body)} where not exists (select 1 from reply_templates where workspace_id=ws and name=${lit(r.name)});`);
 for (const t of TEMPLATES) out.push(`  insert into email_templates (workspace_id, name, channel, category, subject, blocks, transactional) select ws, ${lit(t.name)}, 'email', ${lit(t.category)}, ${lit(t.subject)}, ${json(t.blocks)}, ${!!t.transactional} where not exists (select 1 from email_templates where workspace_id=ws and name=${lit(t.name)});`);
 for (const f of FORMS) out.push(`  insert into forms (workspace_id, name, slug, fields, list_id, consent_text, success_message) select ws, ${lit(f.name)}, ${lit(f.slug)}, ${json(f.fields)}, ${f.list ? `(select id from lists where workspace_id=ws and name=${lit(f.list)} limit 1)` : 'null'}, ${lit(f.consent)}, ${lit(f.success)} where not exists (select 1 from forms where slug=${lit(f.slug)});`);
 for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, title, slug, status, published_at, blocks, seo) select ws, ${lit(p.title)}, ${lit(p.slug)}, 'published', now(), ${json(p.blocks)}, ${json(p.seo)} where not exists (select 1 from landing_pages where slug=${lit(p.slug)});`);
@@ -227,20 +237,22 @@ for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, titl
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 // Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
 // seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
-const V1 = JSON.parse(readFileSync(new URL_('./kit-version-1.json', import.meta.url), 'utf8'));
+const VERSIONS = ['./kit-version-1.json', './kit-version-2.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-for (const t of TEMPLATES) {
-  const o = V1.templates[t.name];
-  if (o && !(o.subject === t.subject && same(o.blocks, t.blocks))) out.push(`  update email_templates set subject=${lit(t.subject)}, blocks=${json(t.blocks)} where workspace_id=ws and name=${lit(t.name)} and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
-}
-for (const c of CAMPAIGNS) {
-  const o = V1.campaigns[c.name];
-  if (o && !(o.subject === c.subject && same(o.blocks, c.blocks))) out.push(`  update campaigns set subject=${lit(c.subject)}, blocks=${json(c.blocks)} where workspace_id=ws and name=${lit(c.name)} and status='scheduled' and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
-}
-for (const p of PAGES) {
-  const o = p.slug === 'nos-offres' ? V1.nosOffres : V1.pages[p.slug]?.blocks;
-  const nb = p.slug === 'nos-offres' ? K.NOS_OFFRES : p.blocks;
-  if (o && !same(o, nb)) out.push(`  update landing_pages set blocks=${json(nb)}, updated_at=now() where slug=${lit(p.slug)} and blocks=${json(o)};`);
+for (const V of VERSIONS) {
+  for (const t of TEMPLATES) {
+    const o = V.templates[t.name];
+    if (o && !(o.subject === t.subject && same(o.blocks, t.blocks))) out.push(`  update email_templates set subject=${lit(t.subject)}, blocks=${json(t.blocks)} where workspace_id=ws and name=${lit(t.name)} and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
+  }
+  for (const c of CAMPAIGNS) {
+    const o = V.campaigns[c.name];
+    if (o && !(o.subject === c.subject && same(o.blocks, c.blocks))) out.push(`  update campaigns set subject=${lit(c.subject)}, blocks=${json(c.blocks)} where workspace_id=ws and name=${lit(c.name)} and status='scheduled' and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
+  }
+  for (const p of PAGES) {
+    const o = p.slug === 'nos-offres' ? V.nosOffres : V.pages[p.slug]?.blocks;
+    const nb = p.slug === 'nos-offres' ? K.NOS_OFFRES : p.blocks;
+    if (o && !same(o, nb)) out.push(`  update landing_pages set blocks=${json(nb)}, updated_at=now() where slug=${lit(p.slug)} and blocks=${json(o)};`);
+  }
 }
 out.push(`  insert into booking_pages (workspace_id, slug, title, owner_id, duration_min) select ws, 'audit-kolo', 'Audit de marque offert (30 min)', adm, 30 where not exists (select 1 from booking_pages where slug='audit-kolo');`);
 out.push(`  insert into coupons (workspace_id, code, kind, value) select ws, 'KOLOANNIV', 'percent', 10 where not exists (select 1 from coupons where workspace_id=ws and code='KOLOANNIV');`);
