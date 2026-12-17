@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publications Kolo — janvier 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#0A0A0A;--blanc:#FFFFFF;--lav:#E4E8F6;--rose:#F1E5E9;--sauge:#DCEBE4;--gris:#F5F6F8;--txt:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blanc);color:var(--noir);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:600}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 12px;font-weight:600}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;color:var(--txt)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.key{background:var(--gris);border-radius:14px;padding:10px 14px;font-size:14px}
+.key b{display:block;font-size:22px}
+.lav{background:var(--lav)}.sauge{background:var(--sauge)}.gris{background:var(--gris)}
+/* Maquettes */
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:24px}
+.post{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 #e6e8ee;aspect-ratio:4/5;display:flex;flex-direction:column}
+.post img{width:100%;height:52%;object-fit:cover;display:block}
+.post .pan{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.post .rub{font-size:12px;color:var(--txt)}
+.post .tt{font-size:18px;overflow-wrap:break-word;line-height:1.15;font-weight:600;margin:6px 0}
+.post .ft{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.post .cta{background:var(--noir);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600}
+.post.split{flex-direction:row}.post.split img{width:50%;height:100%}.post.split .pan{background:var(--sauge);padding:14px}.post.split .tt{font-size:16px;hyphens:auto}.post.split .ft{flex-direction:column;align-items:flex-start;gap:6px}
+.post.prix .pan{background:var(--lav)}.prixv{font-size:21px;font-weight:600;line-height:1.1}
+.post.reel{position:relative}.post.reel img{height:100%}.post.reel .pan{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:16px;flex:none}
+.cap{font-size:13px;color:var(--txt);margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.rule{background:#fff;border-radius:16px;padding:16px}
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sw{width:46px;height:46px;border-radius:12px;border:1px solid #e2e4ea}
+/* Calendrier */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px;position:sticky;top:0;background:var(--blanc);padding:10px 0;z-index:2}
+.bar button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 16px;background:var(--gris);cursor:pointer;min-height:44px}
+.bar button[aria-pressed=true]{background:var(--noir);color:#fff}
+.bar button:focus-visible,.copy:focus-visible{outline:3px solid #7a86c9;outline-offset:2px}
+.week{margin-bottom:34px}
+.wk{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;border-bottom:2px solid var(--noir);padding-bottom:8px;margin-bottom:14px}
+.wk span{color:var(--txt)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.day{background:var(--gris);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{background:#fff;border-radius:999px;padding:3px 10px}
+.tag.o{background:var(--sauge)}
+.hook{font-weight:600;font-size:17px;line-height:1.3;color:var(--noir)}
+.txt{white-space:pre-line;font-size:15px;color:var(--txt)}
+.vis{font-size:14px;background:#fff;border-radius:12px;padding:8px 10px}
+.lnk{display:flex;gap:6px;align-items:center;background:#fff;border-radius:12px;padding:6px 6px 6px 10px}
+.lnk code{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:inherit;font-size:13px;border:0;border-radius:999px;background:var(--noir);color:#fff;padding:8px 12px;cursor:pointer;min-height:36px}
+.mail{background:var(--rose)}
+.note{font-size:13px;color:var(--txt)}
+footer{font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.post.split{flex-direction:column}.post.split img{width:100%;height:55%}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Janvier 2027 : 16 contenus, 4 offres, un seul cap — des demandes d’audit et de devis.</h1>
+    <p>Chaque semaine met en avant une offre du site, en écho à l’e-mail de promotion déjà programmé dans le CRM. Chaque publication mène à une page d’offre : le prospect y remplit le formulaire, et le CRM enchaîne seul la confirmation et les relances de J+1 à J+7.</p>
+    <div class="keys">
+      <div class="key lav"><b>16</b>contenus maîtres</div>
+      <div class="key sauge"><b>4</b>réseaux + statut WhatsApp</div>
+      <div class="key gris"><b>10</b>audits gratuits à remplir</div>
+    </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&fm=jpg&q=72" alt="Équipe au travail autour d’une table">
+</div></section>
+
+<section class="band gris"><div class="wrap">
+  <h2>Le style visuel proposé</h2>
+  <p>Photos de banque d’images nettes et lumineuses, jamais de voile noir : le texte se pose sur un aplat blanc, lavande ou sauge, à côté ou sous la photo. Police Outfit, deux graisses. Un seul message par visuel, un bouton d’action.</p>
+  <div class="posts" id="posts"></div>
+  <div class="rules">
+    <div class="rule"><h3>Couleurs Kolo</h3><p>Noir et blanc en base, lavande, sauge et rose en aplats. Jamais de dégradé.</p><div class="palette"><span class="sw" style="background:#0A0A0A"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#E4E8F6"></span><span class="sw" style="background:#F1E5E9"></span><span class="sw" style="background:#DCEBE4"></span><span class="sw" style="background:#F5F6F8"></span></div></div>
+    <div class="rule"><h3>Structure de chaque texte</h3><p>Accroche qui interpelle, constat, analyse Kolo, conseil concret, question ou appel à l’action, lien vers l’offre.</p></div>
+    <div class="rule"><h3>Toujours une offre au bout</h3><p>Aucun contenu « pour les likes » : chaque publication renvoie vers une page d’offre ou vers l’audit gratuit (10 places par mois).</p></div>
+    <div class="rule"><h3>Preuves réelles uniquement</h3><p>On cite les marques accompagnées et ce qui a été réalisé pour elles, jamais de chiffres inventés.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Le calendrier, jour par jour</h2>
+  <p>Choisissez le réseau où vous publiez : les liens s’adaptent pour que le CRM note d’où vient chaque demande (Formulaires et pages → Liens &amp; partage).</p>
+  <div class="bar" role="group" aria-label="Réseau" id="bar"></div>
+  <div id="cal"></div>
+  <p class="note">Rythme conseillé : LinkedIn et Facebook les lundis, mercredis et vendredis ; Instagram les mêmes jours plus une story par jour ; TikTok, Reels et Shorts le mercredi et le samedi ; statut WhatsApp chaque jour de publication. Horaires à tester : 8 h, 12 h 30 ou 19 h (heure d’Abidjan), puis garder ceux qui rapportent le plus de demandes.</p>
+</div></section>
+
+<section class="band lav"><div class="wrap">
+  <footer><p><b>La stratégie donne la direction. La marque crée la différence. Le développement transforme le potentiel en opportunités.</b></p><p>Kolo Brand Studio — Votre marque, visible et rentable. Photos : Unsplash (licence libre).</p></footer>
+</div></section>
+
+<script>
+{
+const APP = 'https://paulinxavier123.github.io/kolo-crm';
+const PH = { atelier:'1552664730-d307ca884978', equipe:'1522202176988-66273c2fd55f', reunion:'1542744173-8e7e53415bb0', dirigeante:'1573497019940-1c28c88b4f3e', echange:'1556761175-5973dc0f32e7', collegues:'1600880292203-757bb62b4baf' };
+const img = (k, w = 700) => `https://images.unsplash.com/photo-${PH[k]}?w=${w}&fm=jpg&q=70`;
+const NETS = [['linkedin','LinkedIn'],['facebook','Facebook'],['instagram','Instagram'],['tiktok','TikTok'],['whatsapp','Statut WhatsApp']];
+let net = 'facebook';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+const POSTS = [
+  { cls:'', k:'atelier', rub:'Le regard stratégique', tt:'Votre page Facebook travaille-t-elle pour vous ?', cta:'Audit gratuit', cap:'Visuel simple : photo en haut, aplat blanc et titre en bas.' },
+  { cls:'split', k:'reunion', rub:'Carrousel · 1/7', tt:'5 signes que votre communication vous coûte des clients', cta:'Faites glisser →', cap:'Couverture de carrousel : moitié photo, moitié aplat sauge.' },
+  { cls:'prix', k:'collegues', rub:'Offre Essentiel', tt:'20 publications par mois, pilotées pour vous', prix:'250 000 FCFA / mois', cta:'Je demande', cap:'Visuel d’offre : prix lisible sur aplat lavande.' },
+  { cls:'reel', k:'dirigeante', rub:'Vidéo courte', tt:'Un logo n’est pas une marque.', cta:'Voir la vidéo', cap:'Couverture de Reel ou TikTok : texte dans un cartouche blanc, photo entière.' },
+];
+document.getElementById('posts').innerHTML = POSTS.map((p) => `<div><div class="post ${p.cls}"><img src="${img(p.k)}" alt="Photo d’illustration Kolo" loading="lazy"><div class="pan"><div><div class="rub">${esc(p.rub)}</div><div class="tt">${esc(p.tt)}</div>${p.prix ? `<div class="prixv">${esc(p.prix)}</div>` : ''}</div><div class="ft"><span>Kolo Brand Studio</span><span class="cta">${esc(p.cta)}</span></div></div></div><p class="cap">${esc(p.cap)}</p></div>`).join('');
+
+const O = { audit:['Audit gratuit','audit-offert'], essentiel:['Offre Essentiel','offre-essentiel'], croissance:['Offre Croissance','offre-croissance'], site:['Site vitrine','site-vitrine'], identite:['Identité de marque','identite-de-marque'], strategie:['Stratégie de marque','strategie-de-marque'], secteur:['Diagnostic par secteur','votre-secteur'], lettre:['Lettre Le Regard Stratégique','le-regard-strategique'] };
+const WEEKS = [
+  { t:'Semaine 1 · 4–9 janvier', f:'Nouvelle année : l’audit gratuit', mail:'Mercredi 6 : e-mail « Nouvelle année : 10 audits de marque offerts en janvier »', d:[
+    { j:'Lundi 4', r:'Le regard stratégique', fmt:'Visuel + texte', o:'audit', k:'atelier',
+      h:'2027 commence. Votre marque est-elle prête à vous suivre ?',
+      x:'Nouveaux objectifs, nouveaux clients à convaincre… mais une page qui publie au hasard, des visuels qui changent à chaque post et un WhatsApp qui répond trop tard.\nAvant d’investir en publicité cette année, regardez ce qui freine déjà votre marque.\nEn janvier, nous offrons l’audit gratuit de votre page aux 10 premières entreprises inscrites : visuels, régularité, moyens de contact et priorités d’amélioration.\nQuelle est votre priorité de communication pour 2027 ?',
+      v:'Photo d’atelier, aplat blanc : « 2027 commence. Votre marque est-elle prête ? »' },
+    { j:'Mercredi 6', r:'Les dessous du marketing', fmt:'Carrousel 7 diapositives + Reel', o:'audit', k:'reunion',
+      h:'5 signes que votre communication vous coûte des clients',
+      x:'1. Vous publiez quand vous avez le temps.\n2. Chaque visuel a un style différent.\n3. Vos publications n’ont pas d’objectif.\n4. Les messages WhatsApp attendent des heures.\n5. Vous ne savez pas ce qui rapporte.\nUn seul signe ? L’audit gratuit vous dit quoi corriger en premier.',
+      v:'Couverture moitié photo, moitié sauge ; une diapositive par signe ; dernière diapositive = bouton audit.' },
+    { j:'Vendredi 8', r:'Terrain & stratégie', fmt:'Carrousel réalisations', o:'secteur', k:'equipe',
+      h:'Hôtel, fédération, mairie, industrie : chaque secteur a ses codes',
+      x:'Hôtel Yatchenin, FIHB, Mairie de Korhogo, AMS, DigiTourisme Forum : chaque marque avait un objectif différent, et une communication construite pour elle.\nVisibilité d’un hôtel, grands rendez-vous sportifs, actualité municipale, savoir-faire industriel.\nQuel est le défi de votre secteur ? Recevez un diagnostic adapté.',
+      v:'Une diapositive par réalisation, avec les vrais visuels produits pour chaque client.' },
+    { j:'Samedi 9', r:'Vidéo courte', fmt:'Reel / TikTok / Short, 45 s', o:'audit', k:'dirigeante',
+      h:'« Ce que je regarde en premier quand j’audite une page »',
+      x:'Face caméra. 0–3 s : « En 30 secondes, je sais si une page va vendre. »\n3–35 s : les 3 points regardés (photo de profil et bannière, régularité, bouton de contact).\n35–45 s : « 10 audits gratuits en janvier, lien en bio. »',
+      v:'Couverture photo entière, cartouche blanc avec la phrase d’accroche. Sous-titres.' } ] },
+  { t:'Semaine 2 · 11–16 janvier', f:'Offre Essentiel : la régularité', mail:'Mercredi 13 : e-mail « Vos réseaux sociaux enfin réguliers en 2027 »', d:[
+    { j:'Lundi 11', r:'Parole de stratège', fmt:'Texte long + visuel', o:'essentiel', k:'collegues',
+      h:'Publier « quand on a le temps », c’est disparaître le reste du temps.',
+      x:'Vos clients ne vous oublient pas parce que vous êtes moins bon. Ils vous oublient parce qu’ils ne vous voient plus.\nLa régularité fait la mémorisation ; la cohérence fait la confiance.\nL’offre Essentiel : 20 publications par mois sur 2 à 3 réseaux, un calendrier validé avec vous, un reporting et un appel stratégique. 250 000 FCFA par mois.',
+      v:'Photo d’équipe, aplat lavande avec le prix.' },
+    { j:'Mercredi 13', r:'Les dessous du marketing', fmt:'Carrousel 8 diapositives', o:'essentiel', k:'atelier',
+      h:'Comment construire un calendrier éditorial d’un mois',
+      x:'1. Un objectif par mois.\n2. 4 piliers : expertise, preuve, coulisses, offre.\n3. 5 publications par semaine maximum, mais tenues.\n4. Un format par réseau.\n5. Un appel à l’action par publication.\n6. Un bilan chiffré en fin de mois.\nPas le temps de le faire ? C’est exactement l’offre Essentiel.',
+      v:'Couverture : un calendrier dessiné sur aplat blanc à côté de la photo.' },
+    { j:'Vendredi 15', r:'Terrain & stratégie', fmt:'Visuel avant/après', o:'essentiel', k:'echange',
+      h:'Akiba, Sengol Voyage, 2AIE : visibles toute l’année',
+      x:'Une boulangerie-pâtisserie, une agence de voyage, une société d’import-export : trois métiers, un même besoin, être visible régulièrement.\nProduits, destinations et tarifs, conseils aux importateurs : des contenus utiles, publiés avec méthode.\nVotre marque peut être la prochaine.',
+      v:'Grille des vrais visuels réalisés, cadre blanc, logo Kolo discret.' },
+    { j:'Samedi 16', r:'Vidéo courte', fmt:'Reel / TikTok, 30 s', o:'essentiel', k:'reunion',
+      h:'« Une journée de publications chez Kolo »',
+      x:'Coulisses : réunion calendrier, création d’un visuel, validation client, mise en ligne.\nTexte final : « 20 publications par mois, sans y passer vos soirées. »',
+      v:'Plans courts en coulisses, sous-titres, couverture avec cartouche blanc.' } ] },
+  { t:'Semaine 3 · 18–23 janvier', f:'Site vitrine : rassurer pour convertir', mail:'Mercredi 20 : e-mail « Votre site vitrine prêt pour vos prospects de 2027 »', d:[
+    { j:'Lundi 18', r:'Le déclic business', fmt:'Visuel + texte', o:'site', k:'echange',
+      h:'Vos prospects vérifient votre sérieux avant de vous appeler.',
+      x:'Les réseaux sociaux attirent, le site rassure. Un prospect qui hésite, un partenaire ou une institution tape votre nom : que trouve-t-il ?\nUn site vitrine professionnel présente vos offres, vos preuves, et un contact WhatsApp en un clic.\nÀ partir de 400 000 FCFA.',
+      v:'Photo d’échange client, aplat blanc, maquette de site simplifiée dessinée.' },
+    { j:'Mercredi 20', r:'Les dessous du marketing', fmt:'Carrousel 6 diapositives', o:'site', k:'atelier',
+      h:'Les 5 pages qu’un site vitrine doit avoir',
+      x:'1. Accueil : votre promesse en une phrase.\n2. Offres : ce que vous vendez, clairement.\n3. Réalisations : la preuve.\n4. À propos : pourquoi vous croire.\n5. Contact : WhatsApp en un clic.\nIl vous en manque une ? Parlons-en.',
+      v:'Une diapositive par page, sur aplat sauge.' },
+    { j:'Vendredi 22', r:'La marque en question', fmt:'Sondage + visuel', o:'site', k:'collegues',
+      h:'Avez-vous un site qui vous rapporte des demandes ?',
+      x:'Oui, régulièrement / Il existe, mais rien ne se passe / Pas encore de site.\nSi vous avez répondu 2 ou 3, la page ci-dessous est pour vous.',
+      v:'Sondage natif (LinkedIn, Facebook, story Instagram) + visuel lien.' },
+    { j:'Samedi 23', r:'Vidéo courte', fmt:'Reel / TikTok, 40 s', o:'site', k:'dirigeante',
+      h:'« L’erreur n°1 des sites d’entreprise en Côte d’Ivoire »',
+      x:'Face caméra : « Pas de bouton WhatsApp. Le client veut écrire, il ne trouve pas, il part. »\nFin : « On construit des sites qui transforment les visites en demandes. Lien en bio. »',
+      v:'Couverture photo entière, cartouche blanc.' } ] },
+  { t:'Semaine 4 · 25–30 janvier', f:'Identité de marque, puis cap sur février', mail:'Mercredi 27 : e-mail « Votre logo reflète-t-il encore votre niveau de service ? »', d:[
+    { j:'Lundi 25', r:'La marque en question', fmt:'Visuel + texte', o:'identite', k:'dirigeante',
+      h:'Un logo n’est pas une marque.',
+      x:'Un logo seul ne suffit pas : sans couleurs, typographies et règles d’usage, chaque support part dans une direction différente.\nLa charte garantit une image cohérente, donc mémorisable.\nIdentité de marque (logo, couleurs, charte) : à partir de 200 000 FCFA.',
+      v:'Photo, aplat blanc, palette de couleurs en pastilles.' },
+    { j:'Mercredi 27', r:'Les dessous du marketing', fmt:'Carrousel 7 diapositives', o:'identite', k:'atelier',
+      h:'Votre identité est-elle prête ? 6 questions à vous poser',
+      x:'1. Votre logo est-il lisible en petit ?\n2. Avez-vous 2 à 3 couleurs fixes ?\n3. Une ou deux polices maximum ?\n4. Vos visuels se ressemblent-ils ?\n5. Votre carte de visite et votre page racontent-elles la même chose ?\n6. Un client vous reconnaît-il sans lire votre nom ?\nMoins de 4 « oui » ? Parlons de votre identité.',
+      v:'Couverture moitié photo, moitié lavande.' },
+    { j:'Vendredi 29', r:'Parole de stratège', fmt:'Texte long', o:'strategie', k:'reunion',
+      h:'Une offre solide mal comprise vend moins qu’une offre moyenne bien expliquée.',
+      x:'Le positionnement n’est pas un luxe : c’est ce qui fait choisir votre entreprise en 5 secondes.\nPour qui ? Quel problème résolvez-vous mieux que les autres ? Pourquoi vous croire ?\nEn février, nous ouvrons l’accompagnement stratégie de marque sur 3 mois, à partir de 300 000 FCFA.',
+      v:'Photo de réunion, aplat blanc, les 3 questions en liste.' },
+    { j:'Samedi 30', r:'Vidéo courte', fmt:'Reel / TikTok, 45 s', o:'croissance', k:'equipe',
+      h:'« Publier ne suffit plus : voici ce qui fait venir les demandes »',
+      x:'Teaser de février : contenus réguliers + Meta Ads suivies chaque semaine = demandes WhatsApp.\nFin : « L’offre Croissance, 400 000 FCFA par mois. Lien en bio. »',
+      v:'Couverture photo d’équipe, cartouche blanc.' } ] },
+];
+
+const link = (o) => `${APP}/p/${O[o][1]}/?utm_source=${net}`;
+function render() {
+  document.getElementById('bar').innerHTML = NETS.map(([k, l]) => `<button type="button" data-n="${k}" aria-pressed="${k === net}">${l}</button>`).join('');
+  document.getElementById('cal').innerHTML = WEEKS.map((w) => `<div class="week"><div class="wk"><h3>${esc(w.t)}</h3><span>${esc(w.f)}</span></div>
+    <div class="days">${w.d.map((d) => `<article class="day"><div class="meta"><span class="tag"><b>${esc(d.j)}</b></span><span class="tag">${esc(d.r)}</span><span class="tag">${esc(d.fmt)}</span><span class="tag o">${esc(O[d.o][0])}</span></div>
+      <div class="hook">${esc(d.h)}</div><div class="txt">${esc(d.x)}</div><div class="vis"><b>Visuel :</b> ${esc(d.v)}</div>
+      <div class="lnk"><code>${esc(link(d.o))}</code><button type="button" class="copy" data-c="${esc(d.h + '\n\n' + d.x + '\n\n👉 ' + link(d.o))}">Copier le texte</button></div></article>`).join('')}
+      <article class="day mail"><div class="hook">E-mail programmé dans le CRM</div><div class="txt">${esc(w.mail)}</div><p class="note">Il part seul à 9 h aux abonnés et prospects ayant donné leur accord (Campagnes).</p></article></div></div>`).join('');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.n) { net = b.dataset.n; render(); }
+  else if (b.dataset.c) { navigator.clipboard.writeText(b.dataset.c).then(() => { b.textContent = 'Copié ✓'; setTimeout(() => (b.textContent = 'Copier le texte'), 1500); }).catch(() => { b.textContent = 'Copie impossible'; }); }
+});
+render();
+}
+</script>
+</body>
+</html>
