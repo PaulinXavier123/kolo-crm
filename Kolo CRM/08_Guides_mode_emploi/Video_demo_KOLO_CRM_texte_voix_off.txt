@@ -1,17 +1,29 @@
 Texte de la voix off : vidéo de démonstration KOLO CRM (2 min 24)
-Voix de synthèse française. Pour enregistrer votre propre voix (CapCut, par exemple), lisez ce texte en suivant les temps indiqués.
+Voix actuelle : voix de synthèse masculine française. Narrateur idéal : un homme, le dirigeant de Kolo Brand Studio, qui présente SON outil, avec assurance et énergie.
+Ton : vivant, posé, sûr de lui. Bien articuler la fin des mots et des phrases. Le temps indique quand chaque passage commence à l'écran.
 
-00:00  KOLO CRM. Une journée chez Kolo Brand Studio, de la demande au client fidèle.
-00:05  Vous vous connectez à votre espace sécurisé.
-00:08  Le tableau de bord résume vos contacts, vos opportunités, vos campagnes et les tâches du jour.
-00:15  Un prospect, Koffi, clique sur le lien de l'Offre Essentiel partagé sur vos réseaux. Il découvre l'offre, le prix et la méthode. Puis il remplit le formulaire de demande, en trente secondes.
-00:36  Le CRM fait la suite tout seul. Koffi reçoit un e-mail de confirmation dans la minute, et vous, une notification. Sa fiche est créée, avec une opportunité, et une tâche : lui écrire sur WhatsApp sous deux heures.
-00:53  Chaque offre a son scénario de relances, du premier au septième jour. Il s'arrête dès que le prospect devient client.
-01:02  Dans la boîte de réception, vous répondez avec l'un des vingt-cinq modèles prêts. Le prénom du client s'insère seul.
-01:10  L'opportunité de Koffi est déjà dans le pipeline.
-01:15  Pour le devis, vous choisissez l'offre dans le catalogue : son prix s'ajoute en un clic. Trois mois d'engagement, TVA à 18 %. Le total se calcule seul, et l'aperçu est prêt à envoyer.
-01:37  Koffi paie par Wave. Vous enregistrez le paiement reçu, avec sa référence.
-01:47  Le CRM le remercie, passe le devis en accepté, et crédite ses points de fidélité. Koffi entre au palier Argent du Club Partenaires. La page Club Kolo lui explique comment gagner, et utiliser ses points.
-02:02  Côté communication : le calendrier éditorial, les liens pour chaque réseau, et les campagnes de promotion sont prêts.
-02:15  Et vous pilotez tout, avec les analyses et les intégrations.
-02:20  Kolo Brand Studio. Votre marque, visible et rentable.
+00:00  Voici KOLO CRM, l'outil qui fait tourner Kolo Brand Studio. Je me connecte, et je vous montre comment il travaille.
+
+00:08  Dès l'accueil, je vois tout : mes contacts, mes opportunités, mes campagnes, et les tâches du jour.
+
+00:15  Maintenant, mettons-nous à la place d'un prospect. Koffi voit ma publication sur Facebook, et clique sur le lien de l'Offre Essentiel. Il découvre ce qui est inclus, et le prix : deux cent cinquante mille francs par mois. Ça l'intéresse. Il remplit le formulaire : nom, e-mail, téléphone, entreprise. Trente secondes, c'est envoyé.
+
+00:36  Et là, c'est le CRM qui prend le relais. Koffi reçoit son e-mail de confirmation dans la minute. Moi, je reçois une notification. Sa fiche est déjà créée, avec l'opportunité, et une tâche urgente : lui écrire sur WhatsApp dans les deux heures. Rien ne se perd.
+
+00:53  Derrière, chaque offre a son scénario de relances : premier jour, deuxième, quatrième, septième. Dès que Koffi signe, les relances s'arrêtent.
+
+01:02  Quand un client m'écrit sur WhatsApp, je réponds avec un de mes vingt-cinq modèles. Le prénom se met tout seul.
+
+01:10  Dans le pipeline, l'affaire de Koffi est déjà là.
+
+01:14  Koffi veut avancer. Je prépare son devis. Je choisis l'Offre Essentiel dans mon catalogue : le prix arrive tout seul. Je mets trois mois d'engagement. La TVA à dix-huit pour cent est calculée, le total aussi. J'enregistre, et j'ai mon devis propre, prêt à envoyer. Pas de calculatrice, pas de fichier Word.
+
+01:37  Koffi règle par Wave. J'enregistre le paiement reçu, avec la référence de la transaction. Un clic, c'est confirmé.
+
+01:47  Et regardez la suite : le CRM le remercie, passe le devis en accepté, et lui crédite huit cent quatre-vingt-cinq points de fidélité. Koffi passe au palier Argent du Club Partenaires. La page Club Kolo lui explique comment utiliser ses points.
+
+02:02  Pour ma communication, tout est prêt aussi : le calendrier éditorial du mois, les liens pour chaque réseau, et mes campagnes de promotion, que je lance quand je veux.
+
+02:15  Et je pilote l'ensemble : chiffres, conversions, intégrations.
+
+02:20  KOLO CRM. Votre marque, visible et rentable.

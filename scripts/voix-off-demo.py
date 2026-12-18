@@ -1,35 +1,44 @@
-# Voix off de la vidéo de démo : synthèse française hors ligne (kokoro-onnx, voix ff_siwis), modèles téléchargés depuis les versions GitHub de thewh1teagle/kokoro-onnx (model-files-v1.0).
-# Usage : python scripts/voix-off-demo.py (dans le dossier des modèles), puis ffmpeg pour assembler voix.wav et la vidéo.
-import soundfile as sf, numpy as np, json
-from kokoro_onnx import Kokoro
-k = Kokoro("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
-# (début souhaité en secondes, texte prononcé)
+# Usage : dans un dossier contenant fr_FR-tom-medium.onnx (+ .json, voix Piper, huggingface.co/rhasspy/piper-voices) et un venv avec piper-tts : python voix-off-demo.py
+# Voix off masculine (piper fr_FR-tom-medium), calée sur les chapitres de la vidéo de démo.
+import subprocess, json, sys, wave, numpy as np, soundfile as sf
+MODEL = sys.argv[1] if len(sys.argv) > 1 else 'fr_FR-tom-medium.onnx'
+SPK = sys.argv[2] if len(sys.argv) > 2 else None
+# (début à l'écran, fin disponible, texte prononcé : orthographe adaptée à la synthèse)
 SEG = [
- (0.6, "Kolo, C R M. Une journée chez Kolo Brènde Stoudio, de la demande au client fidèle."),
- (5.0, "Vous vous connectez à votre espace sécurisé."),
- (8.5, "Le tableau de bord résume vos contacts, vos opportunités, vos campagnes et les tâches du jour."),
- (15.5, "Un prospect, Koffi, clique sur le lien de l'Offre Essentiel partagé sur vos réseaux. Il découvre l'offre, le prix et la méthode. Puis il remplit le formulaire de demande, en trente secondes."),
- (36.5, "Le C R M fait la suite tout seul. Koffi reçoit un e-mail de confirmation dans la minute, et vous, une notification. Sa fiche est créée, avec une opportunité, et une tâche : lui écrire sur Ouatsape sous deux heures."),
- (53.5, "Chaque offre a son scénario de relances, du premier au septième jour. Il s'arrête dès que le prospect devient client."),
- (62.5, "Dans la boîte de réception, vous répondez avec l'un des vingt-cinq modèles prêts. Le prénom du client s'insère seul."),
- (70.5, "L'opportunité de Koffi est déjà dans le pipeline."),
- (75.0, "Pour le devis, vous choisissez l'offre dans le catalogue : son prix s'ajoute en un clic. Trois mois d'engagement, T V A à dix-huit pour cent. Le total se calcule seul, et l'aperçu est prêt à envoyer."),
- (97.5, "Koffi paie par Ouève. Vous enregistrez le paiement reçu, avec sa référence."),
- (107.5, "Le C R M le remercie, passe le devis en accepté, et crédite ses points de fidélité. Koffi entre au palier Argent du Club Partenaires. La page Club Kolo lui explique comment gagner, et utiliser ses points."),
- (122.5, "Côté communication : le calendrier éditorial, les liens pour chaque réseau, et les campagnes de promotion sont prêts."),
- (135.5, "Et vous pilotez tout, avec les analyses et les intégrations."),
- (140.3, "Kolo Brènde Stoudio. Votre marque, visible et rentable."),
+ (0.4, 8.0, "Voici Kolo, cé-erre-aime, l'outil qui fait tourner Kolo Brènde Studio. Je me connecte, et je vous montre comment il travaille."),
+ (8.3, 15.0, "Dès l'accueil, je vois tout : mes contacts, mes opportunités, mes campagnes, et les tâches du jour."),
+ (15.3, 36.0, "Maintenant, mettons-nous à la place d'un prospect. Koffi voit ma publication sur Facebook, et clique sur le lien de l'Offre Essentiel. Il découvre ce qui est inclus, et le prix : deux cent cinquante mille francs par mois. Ça l'intéresse. Il remplit le formulaire : nom, i-mèl, téléphone, entreprise. Trente secondes, c'est envoyé."),
+ (36.3, 53.0, "Et là, c'est le CRM qui prend le relais. Koffi reçoit son i-mèl de confirmation dans la minute. Moi, je reçois une notification. Sa fiche est déjà créée, avec l'opportunité, et une tâche urgente : lui écrire sur Ouattsappe dans les deux heures. Rien ne se perd."),
+ (53.3, 62.0, "Derrière, chaque offre a son scénario de relances : premier jour, deuxième, quatrième, septième. Dès que Koffi signe, les relances s'arrêtent."),
+ (62.3, 70.0, "Quand un client m'écrit sur Ouattsappe, je réponds avec un de mes vingt-cinq modèles. Le prénom se met tout seul."),
+ (70.2, 74.0, "Dans le païpe-laïne, l'affaire de Koffi est déjà là."),
+ (74.3, 97.0, "Koffi veut avancer. Je prépare son devis. Je choisis l'Offre Essentiel dans mon catalogue : le prix arrive tout seul. Je mets trois mois d'engagement. La TVA à dix-huit pour cent est calculée, le total aussi. J'enregistre, et j'ai mon devis propre, prêt à envoyer. Pas de calculatrice, pas de fichier Oueurde."),
+ (97.3, 107.0, "Koffi règle par Wave. J'enregistre le paiement reçu, avec la référence de la transaction. Un clic, c'est confirmé."),
+ (107.3, 122.0, "Et regardez la suite : le CRM le remercie, passe le devis en accepté, et lui crédite huit cent quatre-vingt-cinq points de fidélité. Koffi passe au palier Argent du Club Partenaires. La page Club Kolo lui explique comment utiliser ses points."),
+ (122.3, 135.0, "Pour ma communication, tout est prêt aussi : le calendrier éditorial du mois, les liens pour chaque réseau, et mes campagnes de promotion, que je lance quand je veux."),
+ (135.3, 140.0, "Et je pilote l'ensemble : chiffres, conversions, intégrations."),
+ (140.3, 144.3, "Kolo, cé-erre-aime. Votre marque, visible et rentable."),
 ]
-sr = 24000; clips = []
-for t, txt in SEG:
-    s, sr = k.create(txt, voice="ff_siwis", speed=1.0, lang="fr-fr")
-    clips.append((t, s))
-cur = 0.0; plan = []
-for i, (t, s) in enumerate(clips):
-    st = max(t, cur + 0.25); d = len(s) / sr; plan.append((st, d)); cur = st + d
-    print(f"{i:2d} voulu {t:6.1f}  début {st:6.1f}  durée {d:5.1f}  fin {cur:6.1f}" + ("   <-- décalé" if st > t + 0.3 else ""))
-total = max(cur + 0.5, 144.0)
-out = np.zeros(int(total * sr), dtype=np.float32)
-for (st, d), (t, s) in zip(plan, clips):
-    a = int(st * sr); out[a:a + len(s)] += s
-sf.write("voix.wav", out, sr); print("total", total)
+SR = 22050
+def synth(text, ls, i):
+    out = f'seg{i:02d}.wav'
+    cmd = ['./venv/bin/piper', '-m', MODEL, '-f', out, '--length-scale', str(ls), '--noise-scale', '0.6', '--noise-w-scale', '0.85', '--sentence-silence', '0.12']
+    if SPK: cmd += ['-s', SPK]
+    subprocess.run(cmd, input=text.encode(), check=True, capture_output=True)
+    a, sr = sf.read(out, dtype='float32'); 
+    # retire les silences de début et de fin
+    nz = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, nz[0] - 200): nz[-1] + 1200]
+    return a, sr
+plan = []; cur = 0.0
+for i, (st, end, txt) in enumerate(SEG):
+    ls = 0.9
+    a, SR = synth(txt, ls, i)
+    room = end - max(st, cur) - 0.2
+    while len(a) / SR > room and ls > 0.78:
+        ls = round(ls - 0.03, 2); a, SR = synth(txt, ls, i)
+    start = max(st, cur + 0.15); d = len(a) / SR; cur = start + d
+    plan.append((start, a)); print(f'{i:2d} début {start:6.1f} durée {d:5.1f} fin {cur:6.1f} / {end:6.1f} vitesse {ls}' + ('  DÉBORDE' if cur > end + 0.1 else ''))
+out = np.zeros(int(144.6 * SR), dtype=np.float32)
+for start, a in plan:
+    s = int(start * SR); out[s:s + len(a)] += a[: len(out) - s]
+sf.write('voix_homme.wav', out, SR)
