@@ -11,7 +11,7 @@ import { dateTime, initials } from '@/lib/format';
 import { apiUrl, appHref, appPath, CROSS_SITE } from '@/lib/site';
 
 function Logo() {
-  return <Link href="/" className="flex items-center gap-2 px-2"><span className="grid size-8 place-items-center rounded-lg bg-ink text-sm font-semibold text-white">K</span><span className="text-[15px] font-semibold tracking-tight">KOLO CRM</span></Link>;
+  return <Link href="/" className="flex items-center gap-2 px-2"><img src={appHref('/brand/kolo-logo.svg')} alt="" width={32} height={32} className="size-8" /><span className="text-[15px] font-semibold tracking-tight">KOLO CRM</span></Link>;
 }
 
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
