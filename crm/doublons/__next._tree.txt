@@ -1,6 +1,6 @@
-:HL["/kolo-crm/_next/static/css/d6d5d4fa4b8be836.css","style"]
+:HL["/kolo-crm/_next/static/css/882af423f4913e0f.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"doublons","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"crm","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"j478JUXzR6vOOp3OPTOrp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"F61PlHMRTx9u6WdLS7La4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
