@@ -31,6 +31,10 @@ export async function daily() {
   // Fichiers supprimés : leur contenu stocké en base (Vercel) est retiré aussi.
   if (config.STORAGE_DRIVER === 'postgres') await q(`delete from file_blobs b where not exists (select 1 from files f where f.storage_key = b.storage_key)`);
   await q(`delete from kv_store where expires_at < now()`).catch(() => {});
+  // Espace clients : rattrapage des clients sans espace, puis brouillons des rapports mensuels (du 1er au 5 du mois).
+  const clients = await import('../modules/clients.js');
+  await clients.backfillClients(undefined, 300).catch((e) => console.error('[clients] rattrapage', e.message));
+  await clients.monthlyReports().catch((e) => console.error('[clients] rapports', e.message));
 }
 
 // Sauvegarde chiffrée : pg_dump compressé puis chiffré AES-256-GCM (clé dérivée de ENCRYPTION_KEY). Copie hors site : voir infra/backup.sh.

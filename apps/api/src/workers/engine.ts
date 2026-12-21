@@ -31,6 +31,8 @@ export async function dispatchEvent(eventId: string) {
     if (d) await enqueue('webhooks', 'deliver', { deliveryId: d.id }, { attempts: 8, backoff: { type: 'exponential', delay: 10_000 } });
   }
   if (ev.contact_id) {
+    // Espace clients : un client engagé (vente gagnée, paiement confirmé, statut « client ») reçoit son tableau de bord.
+    if (['deal.won', 'payment.succeeded', 'contact.updated'].includes(ev.type)) await import('../modules/clients.js').then((m) => m.syncFromEvent(ev)).catch((e) => console.error('[clients] synchronisation', e.message));
     for (const f of flows) {
       if (!matchesFilter(f.trigger.filter, ev.payload)) continue;
       // Contrôle de doublons : un contact n'entre qu'une fois dans un scénario (sauf ré-entrée autorisée).

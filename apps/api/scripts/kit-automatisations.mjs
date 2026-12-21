@@ -212,7 +212,7 @@ TEMPLATES.push(...F.TEMPLATES); FORMS.push(...F.FORMS); PAGES.push(...F.PAGES); 
 
 // ——— Funnel marketing TOFU → MOFU → BOFU → client → montée en gamme (voir kit-funnel.mjs et l'onglet « Funnel marketing ») ———
 import { kitFunnel } from './kit-funnel.mjs';
-const FN = kitFunnel({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail, O: K.O });
+const FN = kitFunnel({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail, O: K.O, px: K.px });
 TEMPLATES.push(...FN.TEMPLATES); FORMS.push(...FN.FORMS); PAGES.push(...FN.PAGES); WORKFLOWS.push(...FN.WORKFLOWS); K.PRODUCTS.push(...FN.PRODUCTS);
 // Bio des réseaux (kolo-liens) : le test de marque et les packs, juste après le diagnostic sectoriel. Page des offres : renvoi vers les packs.
 { const links = PAGES.find((p) => p.slug === 'kolo-liens').blocks.find((b) => b.type === 'links').items;
@@ -243,6 +243,11 @@ for (const [name, desc] of LISTS) out.push(`  insert into lists (workspace_id, n
 for (const p of F.PROGRAMS) out.push(`  insert into loyalty_programs (workspace_id, name, points_per_unit, tiers, rewards, expiry_days, terms) select ws, ${lit(p.name)}, ${p.points_per_unit}, ${json(p.tiers)}, ${json(p.rewards)}, ${p.expiry_days}, ${lit(p.terms)} where not exists (select 1 from loyalty_programs where workspace_id=ws and name=${lit(p.name)});`);
 for (const p of K.PRODUCTS) out.push(`  insert into products (workspace_id, name, sku, category, description, price, currency, image_url, active) select ws, ${lit(p.name)}, ${lit(p.sku)}, ${lit(p.category)}, ${lit(p.description)}, ${p.price}, 'XOF', ${lit(p.image_url)}, true where not exists (select 1 from products where workspace_id=ws and (sku=${lit(p.sku)} or name=${lit(p.name)}));`);
 for (const r of F.REPLIES) out.push(`  insert into reply_templates (workspace_id, name, body) select ws, ${lit(r.name)}, ${lit(r.body)} where not exists (select 1 from reply_templates where workspace_id=ws and name=${lit(r.name)});`);
+for (const [name, old] of Object.entries(F.REPLIES_OLD)) { const r = F.REPLIES.find((x) => x.name === name); out.push(`  update reply_templates set body=${lit(r.body)} where workspace_id=ws and name=${lit(name)} and body=${lit(old)};`); }
+// Fiches produits dont le texte a été réécrit (prix de départ selon la complexité) : seulement si personne ne les a modifiées.
+for (const p of K.PRODUCTS) if (p.ancienne && p.ancienne !== p.description) out.push(`  update products set description=${lit(p.description)} where workspace_id=ws and sku=${lit(p.sku)} and description=${lit(p.ancienne)};`);
+// Ancien modèle de réponse de démonstration « Tarifs » (prix erroné) : remplacé s'il n'a pas été modifié.
+out.push(`  update reply_templates set body=${lit("Bonjour, merci pour votre message. Nos formules mensuelles : Essentiel à 250 000 FCFA par mois, Croissance à 400 000 FCFA par mois. Nos prestations ponctuelles démarrent à 50 000 FCFA (audit digital complet) ; leur prix évolue selon la complexité de votre projet et il est confirmé dans un devis. Je vous propose un appel de 15 minutes pour cadrer votre besoin.")} where workspace_id=ws and name='Tarifs' and body like 'Bonjour, merci pour votre message ! Nos prestations démarrent à 250 000 FCFA pour un audit de marque.%';`);
 for (const t of TEMPLATES) out.push(`  insert into email_templates (workspace_id, name, channel, category, subject, blocks, transactional) select ws, ${lit(t.name)}, 'email', ${lit(t.category)}, ${lit(t.subject)}, ${json(t.blocks)}, ${!!t.transactional} where not exists (select 1 from email_templates where workspace_id=ws and name=${lit(t.name)});`);
 for (const f of FORMS) out.push(`  insert into forms (workspace_id, name, slug, fields, list_id, consent_text, success_message) select ws, ${lit(f.name)}, ${lit(f.slug)}, ${json(f.fields)}, ${f.list ? `(select id from lists where workspace_id=ws and name=${lit(f.list)} limit 1)` : 'null'}, ${lit(f.consent)}, ${lit(f.success)} where not exists (select 1 from forms where slug=${lit(f.slug)});`);
 for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, title, slug, status, published_at, blocks, seo) select ws, ${lit(p.title)}, ${lit(p.slug)}, 'published', now(), ${json(p.blocks)}, ${json(p.seo)} where not exists (select 1 from landing_pages where slug=${lit(p.slug)});`);
@@ -250,7 +255,7 @@ for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, titl
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 // Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
 // seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
-const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json', './kit-version-4.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
+const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json', './kit-version-4.json', './kit-version-5.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 for (const V of VERSIONS) {
   for (const t of TEMPLATES) {
@@ -259,7 +264,7 @@ for (const V of VERSIONS) {
   }
   for (const c of CAMPAIGNS) {
     const o = V.campaigns[c.name];
-    if (o && !(o.subject === c.subject && same(o.blocks, c.blocks))) out.push(`  update campaigns set subject=${lit(c.subject)}, blocks=${json(c.blocks)} where workspace_id=ws and name=${lit(c.name)} and status='scheduled' and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
+    if (o && !(o.subject === c.subject && same(o.blocks, c.blocks))) out.push(`  update campaigns set subject=${lit(c.subject)}, blocks=${json(c.blocks)} where workspace_id=ws and name=${lit(c.name)} and status in ('scheduled','draft') and subject=${lit(o.subject)} and blocks=${json(o.blocks)};`);
   }
   for (const p of PAGES) {
     const o = p.slug === 'nos-offres' ? V.nosOffres : V.pages[p.slug]?.blocks;

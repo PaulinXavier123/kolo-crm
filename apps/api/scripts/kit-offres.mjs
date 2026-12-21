@@ -20,6 +20,11 @@ export function kitOffres(h) {
   ];
   const SECTEURS = ['PME et entreprises', 'Start-up', 'Restaurants et hôtellerie', 'Immobilier', 'Commerce et distribution', 'Santé et bien-être', 'Institutions et organisations', 'Événementiel', 'Industrie', 'Autre'];
   const lien = (slug) => `${URL.app}/p/${slug}/`;
+  // Prestations ponctuelles : prix de départ, le montant final dépend de la complexité (taille, supports, marchés…).
+  const SELON = 'selon la complexité de votre projet';
+  const px = (o) => (o.paliers ? `${o.prix}, ${SELON}` : `${o.prix}${o.periode}`);
+  const NOTE_PRIX = 'Prix de départ. Le montant final dépend de la complexité de votre projet (taille de l’entreprise, nombre de supports, de marchés ou de pages) : il est fixé avec vous dans la proposition commerciale, avant tout démarrage. Paiement par Wave, Orange Money, MTN Money ou virement.';
+  const FAQ_PRIX = { q: 'Pourquoi « à partir de » ?', a: 'Parce qu’une marque simple et une marque avec plusieurs gammes, marchés ou supports ne demandent pas le même travail. Le prix de départ correspond au besoin de base. Après un premier échange, nous vous remettons une proposition avec le montant exact, avant tout démarrage.' };
 
   // ——— Les 7 offres du site ———
   const O = [
@@ -50,7 +55,11 @@ export function kitOffres(h) {
       preuve: 'Mairie de Korhogo, Fédération Ivoirienne de Handball (FIHB), Abidjan Métallurgie & Services : institutions, fédérations et industriels accompagnés avec des dispositifs adaptés.',
       objection: { q: '« Mon besoin est trop spécifique. »', a: 'C’est précisément le rôle du sur-mesure. Kolo relie quatre pôles (branding, communication, marketing, développement commercial) : nous assemblons uniquement ce qui sert vos objectifs.' },
       relais: { titre: 'Besoin d’y voir clair avant de vous engager ?', texte: 'L’audit digital complet (à partir de 50 000 FCFA) analyse en profondeur vos pages, vos concurrents et votre publicité, avec des recommandations. Une base solide pour construire votre accompagnement.', cta: 'Découvrir l’audit digital complet', href: lien('audit-digital-complet') } },
-    { key: 'audit-digital', slug: 'audit-digital-complet', nom: 'Audit digital complet', prix: 'À partir de 50 000 FCFA', periode: '', valeur: 50000, pole: 'Kolo Digital Marketing', ph: 'atelier', ph2: 'echange',
+    { key: 'audit-digital', slug: 'audit-digital-complet', nom: 'Audit digital complet', prix: 'À partir de 50 000 FCFA', periode: '', valeur: 50000,
+      paliers: [
+        { title: 'Base : à partir de 50 000 FCFA', text: 'Une page ou un compte principal, deux concurrents directs, pas d’historique publicitaire à analyser.' },
+        { title: 'Le prix augmente avec', text: 'Le nombre de pages, réseaux et sites à analyser, le nombre de concurrents étudiés, l’historique de vos campagnes publicitaires et le nombre de marques ou de points de vente.' },
+        { title: 'Montant final', text: 'Fixé après un premier échange, dans la proposition commerciale, avant tout démarrage. Vous savez ce que vous payez avant de vous engager.' }], pole: 'Kolo Digital Marketing', ph: 'atelier', ph2: 'echange',
       accroche: 'Sachez exactement ce qui freine votre présence en ligne, et quoi corriger en premier.',
       sous: 'Une analyse approfondie de votre présence digitale : vos pages, vos concurrents, votre publicité. Vous recevez des recommandations claires et priorisées.',
       inclus: ['Analyse de vos pages et réseaux sociaux', 'Analyse de vos concurrents directs', 'Analyse de vos publicités en ligne', 'Recommandations priorisées selon leur effet sur vos ventes', 'Restitution commentée'],
@@ -59,7 +68,11 @@ export function kitOffres(h) {
       preuve: 'Les marques qui nous ont fait confiance (industrie, hôtellerie, institutions, sport, voyage) ont toutes commencé par un diagnostic : c’est la première étape de notre méthode.',
       objection: { q: '« Pourquoi payer un audit alors que l’audit de page est gratuit ? »', a: 'L’audit gratuit donne un premier regard sur une page. L’audit digital complet analyse l’ensemble de votre présence, vos concurrents et vos publicités, avec un plan d’action détaillé.' },
       relais: { titre: 'Vous voulez d’abord un premier regard ?', texte: 'L’audit gratuit de votre page est offert aux 10 premières entreprises du mois : visuels, régularité des publications, moyens de contact et priorités d’amélioration.', cta: 'Je demande l’audit gratuit', href: URL.audit } },
-    { key: 'identite', slug: 'identite-de-marque', nom: 'Identité de marque', prix: 'À partir de 200 000 FCFA', periode: '', valeur: 200000, pole: 'Kolo Brand Identity', ph: 'dirigeante', ph2: 'atelier',
+    { key: 'identite', slug: 'identite-de-marque', nom: 'Identité de marque', prix: 'À partir de 200 000 FCFA', periode: '', valeur: 200000,
+      paliers: [
+        { title: 'Base : à partir de 200 000 FCFA', text: 'Une marque, un logo, une palette de couleurs, des typographies et une charte simple, avec les déclinaisons pour vos réseaux sociaux.' },
+        { title: 'Le prix augmente avec', text: 'La taille de l’entreprise, le nombre de supports à décliner (documents, signalétique, emballages, véhicules), les sous-marques ou gammes, la création du nom de marque et les délais demandés.' },
+        { title: 'Montant final', text: 'Fixé après l’atelier de découverte, dans la proposition commerciale, avant tout démarrage. Vous savez ce que vous payez avant de vous engager.' }], pole: 'Kolo Brand Identity', ph: 'dirigeante', ph2: 'atelier',
       accroche: 'Une marque identifiable, cohérente et différenciante.',
       sous: 'Logo, couleurs et charte graphique : une identité qui inspire confiance au premier regard et reste reconnaissable sur tous vos supports.',
       inclus: ['Logo et système graphique', 'Palette de couleurs et typographies', 'Charte graphique (règles d’utilisation)', 'Déclinaisons pour vos réseaux sociaux et supports'],
@@ -68,7 +81,11 @@ export function kitOffres(h) {
       preuve: 'Kolo Brand Identity conçoit des identités et des systèmes graphiques pour des PME, des start-up et des institutions en Côte d’Ivoire.',
       objection: { q: '« Un logo, c’est un logo. »', a: 'Un logo seul ne suffit pas : sans règles de couleurs, de typographies et d’usage, chaque support part dans une direction différente. La charte garantit une image cohérente, donc mémorisable.' },
       relais: { titre: 'Et pour faire vivre votre nouvelle identité ?', texte: 'Une fois votre identité prête, l’offre Essentiel la déploie sur vos réseaux sociaux : 20 publications par mois, cohérentes avec votre charte.', cta: 'Découvrir l’offre Essentiel', href: lien('offre-essentiel') } },
-    { key: 'strategie', slug: 'strategie-de-marque', nom: 'Stratégie de marque sur 3 mois', prix: 'À partir de 300 000 FCFA', periode: '', valeur: 300000, pole: 'Kolo Brand Identity', ph: 'reunion', ph2: 'collegues',
+    { key: 'strategie', slug: 'strategie-de-marque', nom: 'Stratégie de marque sur 3 mois', prix: 'À partir de 300 000 FCFA', periode: '', valeur: 300000,
+      paliers: [
+        { title: 'Base : à partir de 300 000 FCFA', text: 'Une marque, une offre principale, un marché, et un plan d’action sur 3 mois avec suivi.' },
+        { title: 'Le prix augmente avec', text: 'La taille de l’organisation, le nombre d’offres, de cibles et de marchés, le nombre d’entretiens (dirigeants, équipes, clients), l’architecture de marque (plusieurs marques ou filiales) et un repositionnement complet.' },
+        { title: 'Montant final', text: 'Fixé après le diagnostic, dans la proposition commerciale, avant tout démarrage. Vous savez ce que vous payez avant de vous engager.' }], pole: 'Kolo Brand Identity', ph: 'reunion', ph2: 'collegues',
       accroche: 'Un positionnement clair, un message fort, un plan pour les 3 prochains mois.',
       sous: 'Stratégie de marque et positionnement, plateforme de marque, architecture et message : en 3 mois, votre marque sait qui elle sert, ce qu’elle promet et comment le dire.',
       inclus: ['Stratégie de marque et positionnement', 'Plateforme de marque (mission, promesse, valeurs, ton)', 'Architecture de marque et messages clés', 'Plan d’action sur 3 mois et suivi'],
@@ -76,8 +93,12 @@ export function kitOffres(h) {
       mois1: 'Mois 1 : diagnostic, entretiens et positionnement.\nMois 2 : plateforme de marque et messages clés.\nMois 3 : déploiement, outils et mesure des premiers effets.',
       preuve: 'Kolo relie stratégie, branding, communication et croissance commerciale : la stratégie de marque est le socle de tous nos accompagnements.',
       objection: { q: '« On n’a pas le temps de faire de la stratégie, on doit vendre. »', a: 'Justement : un positionnement clair fait vendre plus vite, parce que vos prospects comprennent immédiatement pourquoi vous choisir. En trois mois, vous obtenez des messages clairs, réutilisables dans toutes vos communications.' },
-      relais: { titre: 'Vous voulez commencer par l’image ?', texte: 'L’identité de marque (logo, couleurs, charte, à partir de 200 000 FCFA) est souvent la première étape visible d’une stratégie de marque.', cta: 'Découvrir l’identité de marque', href: lien('identite-de-marque') } },
-    { key: 'site', slug: 'site-vitrine', nom: 'Site vitrine professionnel', prix: 'À partir de 400 000 FCFA', periode: '', valeur: 400000, pole: 'Kolo Growth Partners', ph: 'echange', ph2: 'equipe',
+      relais: { titre: 'Vous voulez commencer par l’image ?', texte: 'L’identité de marque (logo, couleurs, charte, à partir de 200 000 FCFA selon la complexité) est souvent la première étape visible d’une stratégie de marque.', cta: 'Découvrir l’identité de marque', href: lien('identite-de-marque') } },
+    { key: 'site', slug: 'site-vitrine', nom: 'Site vitrine professionnel', prix: 'À partir de 400 000 FCFA', periode: '', valeur: 400000,
+      paliers: [
+        { title: 'Base : à partir de 400 000 FCFA', text: 'Un site vitrine de quelques pages (accueil, offres, réalisations, contact), adapté au téléphone, avec bouton WhatsApp et formulaire.' },
+        { title: 'Le prix augmente avec', text: 'Le nombre de pages, les langues, la rédaction des contenus, les fonctions spéciales (réservation, catalogue, espace membres) et les délais demandés.' },
+        { title: 'Montant final', text: 'Fixé après la définition de la structure, dans la proposition commerciale, avant tout démarrage. Vous savez ce que vous payez avant de vous engager.' }], pole: 'Kolo Growth Partners', ph: 'echange', ph2: 'equipe',
       accroche: 'Un site qui transforme vos visiteurs en demandes de devis.',
       sous: 'Un site vitrine professionnel, rapide, lisible sur téléphone et pensé pour la conversion : vos offres, vos preuves, et un contact WhatsApp en un clic.',
       inclus: ['Site vitrine professionnel, adapté au téléphone', 'Pages offres, réalisations et contact', 'Bouton WhatsApp et formulaire de demande', 'Bases du référencement (SEO) et mesure des visites'],
@@ -101,10 +122,10 @@ export function kitOffres(h) {
     const t = (s) => `${o.nom} — ${s}`;
     TEMPLATES.push(
       { name: t('demande reçue (J0)'), category: 'Transactionnel', transactional: true, subject: `Votre demande « ${o.nom} » est bien reçue`, blocks: [hello,
-        txt(`Merci pour votre intérêt pour ${o.nom} (${o.prix}${o.periode}). Un membre de l’équipe Kolo Brand Studio vous écrit sur WhatsApp, aux heures ouvrées, pour préciser vos objectifs.`),
+        txt(`Merci pour votre intérêt pour ${o.nom} (${px(o)}). Un membre de l’équipe Kolo Brand Studio vous écrit sur WhatsApp, aux heures ouvrées, pour préciser vos objectifs.`),
         img(o.ph, `${o.nom}, Kolo Brand Studio`),
         txt(`Ce qui est inclus :\n• ${o.inclus.join('\n• ')}`),
-        txt(`Pôle en charge : ${o.pole}.${o.periode ? ' Le périmètre et les montants sont confirmés dans la proposition commerciale.' : ''}`),
+        txt(`Pôle en charge : ${o.pole}.${o.periode ? ' Le périmètre et les montants sont confirmés dans la proposition commerciale.' : o.paliers ? ` ${NOTE_PRIX.split(' Paiement')[0]}` : ''}`),
         btn('Choisir un créneau d’échange', URL.rdv), txt(WA_TXT), ...sign] },
       { name: t('comment ça se passe (J+1)'), category: 'Relance offre', subject: `${o.nom} : comment nous démarrons`, blocks: [hello,
         txt(`Hier, vous avez demandé ${o.nom}. Voici comment nous démarrons :`),
@@ -116,7 +137,7 @@ export function kitOffres(h) {
         txt('AMS, 2AIE, DigiTourisme Forum, Hôtel Yatchenin, HCS Consulting, Akiba, Sengol Voyage, FIHB, Mairie de Korhogo : industrie, hôtellerie, voyage, sport, institutions. Chaque marque avait un objectif différent, et une stratégie construite pour elle.'),
         img('collegues', 'Réalisations Kolo Brand Studio'),
         txt(`Nos réalisations sont présentées sur notre site : ${URL.site}`),
-        txt(`${o.nom} : ${o.prix}${o.periode}.`), btn(`Je démarre avec ${o.nom}`, page), ...sign] },
+        txt(`${o.nom} : ${px(o)}.`), btn(`Je démarre avec ${o.nom}`, page), ...sign] },
       { name: t('vos questions (J+4)'), category: 'Relance offre', subject: `${o.nom} : les réponses à vos questions`, blocks: [hello,
         txt('Avant de démarrer, nos clients nous posent souvent les mêmes questions. Voici nos réponses.'),
         txt(`${o.objection.q}\n${o.objection.a}`),
@@ -124,20 +145,21 @@ export function kitOffres(h) {
         img('reunion', 'Échange avec un conseiller Kolo'), btn('Réserver un échange de 30 minutes', URL.rdv), txt(WA_TXT), ...sign] },
       { name: t('dernière relance et alternative (J+7)'), category: 'Relance offre', subject: `{{contact.first_name|Votre projet}} : on avance ensemble ?`, blocks: [hello,
         txt(`Il y a une semaine, vous vous êtes intéressé(e) à ${o.nom}. C’est notre dernier message à ce sujet.`),
-        txt(`Si le moment est le bon : ${o.prix}${o.periode}, et un premier échange pour cadrer vos objectifs.`), btn('Je confirme mon intérêt', URL.rdv),
+        txt(`Si le moment est le bon : ${px(o)}, et un premier échange pour cadrer vos objectifs.`), btn('Je confirme mon intérêt', URL.rdv),
         img('echange', 'Conseiller Kolo disponible'),
         txt(`${o.relais.titre}\n${o.relais.texte}\n${o.relais.cta} : ${o.relais.href}`), ...sign] },
     );
     FORMS.push({ name: `Demande — ${o.nom}`, slug: `demande-${o.key}`, list: LISTE, consent: 'J’accepte que Kolo Brand Studio me recontacte au sujet de ma demande (e-mail et WhatsApp).', success: `Merci ! Votre demande pour ${o.nom} est bien reçue : un e-mail de confirmation arrive dans la minute et nous vous écrivons sur WhatsApp.`,
       fields: [{ key: 'first_name', label: 'Prénom', required: true }, { key: 'email', label: 'E-mail', required: true }, { key: 'phone', label: 'Téléphone (WhatsApp)' }, { key: 'company', label: 'Entreprise' }, { key: 'sector', label: 'Secteur' }, { key: 'need', label: 'Message' }] });
     PAGES.push({ title: o.nom, slug: o.slug, seo: { title: `${o.nom} — ${o.prix}${o.periode} | Kolo Brand Studio`, description: `${o.accroche} ${o.sous}`.slice(0, 300), image: photo(P[o.ph]) }, blocks: [
-      { type: 'hero', title: o.accroche, subtitle: `${o.nom} · ${o.prix}${o.periode}. ${o.sous}`, cta: 'Je demande cette offre', ctaHref: '#form', image: photo(P[o.ph], 'webp') },
-      { type: 'offers', title: 'Ce qui est inclus', items: [{ name: o.nom, price: o.prix, period: o.periode, badge: o.badge, points: o.inclus, cta: 'Je demande cette offre', href: '#form' }], note: o.periode ? CONDITIONS : 'Paiement par Wave, Orange Money, MTN Money ou virement.' },
+      { type: 'hero', title: o.accroche, subtitle: `${o.nom} · ${px(o)}. ${o.sous}`, cta: 'Je demande cette offre', ctaHref: '#form', image: photo(P[o.ph], 'webp') },
+      { type: 'offers', title: 'Ce qui est inclus', items: [{ name: o.nom, price: o.prix, period: o.paliers ? ' selon la complexité' : o.periode, badge: o.badge, points: o.inclus, cta: 'Je demande cette offre', href: '#form' }], note: o.periode ? CONDITIONS : o.paliers ? NOTE_PRIX : 'Paiement par Wave, Orange Money, MTN Money ou virement.' },
+      ...(o.paliers ? [{ type: 'features', title: 'Comment le prix est fixé', items: o.paliers }] : []),
       { type: 'text', title: 'Pour qui ?', text: o.pourqui },
       { type: 'features', title: 'Comment ça se passe', items: METHODE },
       { type: 'image', url: photo(P[o.ph2], 'webp'), alt: `Équipe Kolo Brand Studio, ${o.nom}` },
       { type: 'text', title: 'Ils nous ont fait confiance', text: `${o.preuve}\nAMS · 2AIE · DigiTourisme Forum · Hôtel Yatchenin · HCS Consulting · Akiba · Sengol Voyage · FIHB · Mairie de Korhogo` },
-      { type: 'faq', items: [{ q: o.objection.q, a: o.objection.a }, ...FAQ_COMMUNE] },
+      { type: 'faq', items: [{ q: o.objection.q, a: o.objection.a }, ...(o.paliers ? [FAQ_PRIX] : []), ...FAQ_COMMUNE] },
       { type: 'form', formSlug: `demande-${o.key}`, title: `Demander ${o.nom}`, cta: 'Envoyer ma demande', consent: 'J’accepte que Kolo Brand Studio me recontacte au sujet de ma demande (e-mail et WhatsApp).', extra: [{ name: 'company', label: 'Entreprise', required: true }, { name: 'sector', label: 'Secteur d’activité', options: SECTEURS }, { name: 'need', label: 'Votre objectif principal (facultatif)' }] },
       { type: 'cta', title: o.relais.titre, text: o.relais.texte, cta: o.relais.cta, href: o.relais.href }] });
     const stop = (k, next) => [[`${k}a`, 'condition', { field: '', operator: 'has_tag', value: 'RDV pris' }, 'fin', `${k}b`], [`${k}b`, 'condition', { field: '', operator: 'has_tag', value: 'Client' }, 'fin', next]];
@@ -212,10 +234,10 @@ export function kitOffres(h) {
       { label: 'Offre Essentiel : 250 000 FCFA / mois', href: lien('offre-essentiel'), ghost: true },
       { label: 'Offre Croissance : 400 000 FCFA / mois', href: lien('offre-croissance'), ghost: true },
       { label: 'Offre Sur mesure', href: lien('offre-sur-mesure'), ghost: true },
-      { label: 'Audit digital complet : dès 50 000 FCFA', href: lien('audit-digital-complet'), ghost: true },
-      { label: 'Identité de marque : dès 200 000 FCFA', href: lien('identite-de-marque'), ghost: true },
-      { label: 'Stratégie de marque 3 mois : dès 300 000 FCFA', href: lien('strategie-de-marque'), ghost: true },
-      { label: 'Site vitrine : dès 400 000 FCFA', href: lien('site-vitrine'), ghost: true },
+      { label: 'Audit digital complet : dès 50 000 FCFA, selon complexité', href: lien('audit-digital-complet'), ghost: true },
+      { label: 'Identité de marque : dès 200 000 FCFA, selon complexité', href: lien('identite-de-marque'), ghost: true },
+      { label: 'Stratégie de marque 3 mois : dès 300 000 FCFA, selon complexité', href: lien('strategie-de-marque'), ghost: true },
+      { label: 'Site vitrine : dès 400 000 FCFA, selon complexité', href: lien('site-vitrine'), ghost: true },
       { label: 'Diagnostic pour mon secteur', href: lien('votre-secteur'), ghost: true },
       { label: 'Recevoir la lettre Le Regard Stratégique', href: URL.lettre, ghost: true },
       { label: 'Écrire sur WhatsApp', href: URL.wa },
@@ -223,9 +245,9 @@ export function kitOffres(h) {
 
   // Page « Nos accompagnements » : remplacée par les vraies offres et les vrais prix du site (seulement si elle n'a pas été modifiée depuis).
   const NOS_OFFRES = [
-    { type: 'hero', title: 'Votre marque, visible et rentable.', subtitle: 'Trois formules mensuelles et des prestations ponctuelles, avec des prix affichés, sans surprise. Quatre pôles, une seule stratégie : branding, communication, marketing et développement commercial.', cta: 'Demander un devis', ctaHref: '#form', image: photo(P.reunion, 'webp') },
+    { type: 'hero', title: 'Votre marque, visible et rentable.', subtitle: 'Trois formules mensuelles et des prestations ponctuelles. Les prix de départ sont affichés ; pour les prestations ponctuelles, le montant final dépend de la complexité de votre projet et il est fixé avec vous avant tout démarrage. Quatre pôles, une seule stratégie : branding, communication, marketing et développement commercial.', cta: 'Demander un devis', ctaHref: '#form', image: photo(P.reunion, 'webp') },
     { type: 'offers', title: 'Formules mensuelles', items: O.slice(0, 3).map((o) => ({ name: o.nom.replace('Offre ', ''), price: o.prix, period: o.periode, badge: o.badge, points: o.inclus.slice(0, 4), cta: 'Voir le détail', href: lien(o.slug) })), note: CONDITIONS },
-    { type: 'offers', title: 'Prestations ponctuelles', items: O.slice(3).map((o) => ({ name: o.nom, price: o.prix, points: o.inclus.slice(0, 3), cta: 'Voir le détail', href: lien(o.slug) })) },
+    { type: 'offers', title: 'Prestations ponctuelles', items: O.slice(3).map((o) => ({ name: o.nom, price: o.prix, period: ' selon la complexité', points: o.inclus.slice(0, 3), cta: 'Voir le détail', href: lien(o.slug) })), note: NOTE_PRIX },
     { type: 'features', title: 'Comment ça marche', items: METHODE },
     { type: 'image', url: photo(P.dirigeante, 'webp'), alt: 'Dirigeante accompagnée par Kolo Brand Studio' },
     { type: 'faq', items: FAQ_COMMUNE },
@@ -233,7 +255,7 @@ export function kitOffres(h) {
 
   // ——— Campagnes de promotion par offre (9 h, heure d'Abidjan) : lettre + prospects des offres ———
   const camp = (at, o, subject, intro) => ({ name: `Promo — ${o.nom}`, at, subject, lists: ['Newsletter — Le Regard Stratégique', LISTE], blocks: [hello, txt(intro), img(o.ph, o.nom),
-    txt(`${o.nom} · ${o.prix}${o.periode}\n• ${o.inclus.join('\n• ')}`), btn('Je découvre l’offre', lien(o.slug)), txt(`${o.relais.titre} ${o.relais.texte}\n${o.relais.cta} : ${o.relais.href}`), txt(WA_TXT), ...sign] });
+    txt(`${o.nom} · ${px(o)}\n• ${o.inclus.join('\n• ')}`), btn('Je découvre l’offre', lien(o.slug)), txt(`${o.relais.titre} ${o.relais.texte}\n${o.relais.cta} : ${o.relais.href}`), txt(WA_TXT), ...sign] });
   const by = Object.fromEntries(O.map((o) => [o.key, o]));
   CAMPAIGNS.push(
     camp('2027-01-13T09:00:00Z', by.essentiel, 'Vos réseaux sociaux enfin réguliers en 2027', 'Bonne résolution 2027 : publier régulièrement, avec une ligne claire, sans y passer vos soirées. C’est exactement ce que fait l’offre Essentiel.'),
@@ -251,11 +273,12 @@ export function kitOffres(h) {
     const prix = mensuelle ? Number(o.prix.replace(/\D/g, '')) : o.valeur;
     const condition = mensuelle
       ? `Prix mensuel. ${CONDITIONS}`
-      : prix ? `Prix de départ : ${o.prix.toLowerCase()}. Montant final confirmé dans la proposition commerciale. Paiement par Wave, Orange Money, MTN Money ou virement.`
+      : prix ? `Prix de départ : ${o.prix.toLowerCase()}, ${SELON}.\n${o.paliers.map((x) => `${x.title} : ${x.text}`).join('\n')}\nPaiement par Wave, Orange Money, MTN Money ou virement.`
         : 'Sur devis : périmètre et montant confirmés dans la proposition commerciale.';
-    return { name: o.nom, sku: `KOLO-${String(i + 1).padStart(2, '0')}-${o.key.toUpperCase()}`, category: mensuelle || !prix ? 'Formule mensuelle' : 'Prestation ponctuelle', price: prix,
+    const ancienne = !mensuelle && prix ? `${o.pole}.\n• ${o.inclus.join('\n• ')}\nPrix de départ : ${o.prix.toLowerCase()}. Montant final confirmé dans la proposition commerciale. Paiement par Wave, Orange Money, MTN Money ou virement.\nPage de l’offre : ${lien(o.slug)}` : null;
+    return { ancienne, name: o.nom, sku: `KOLO-${String(i + 1).padStart(2, '0')}-${o.key.toUpperCase()}`, category: mensuelle || !prix ? 'Formule mensuelle' : 'Prestation ponctuelle', price: prix,
       description: `${o.pole}.\n• ${o.inclus.join('\n• ')}\n${condition}\nPage de l’offre : ${lien(o.slug)}`, image_url: photo(P[o.ph]) };
   });
 
-  return { O, TEMPLATES, FORMS, PAGES, WORKFLOWS, CAMPAIGNS, LISTS, NOS_OFFRES, SECTEURS, PRODUCTS };
+  return { O, px, SELON, TEMPLATES, FORMS, PAGES, WORKFLOWS, CAMPAIGNS, LISTS, NOS_OFFRES, SECTEURS, PRODUCTS };
 }

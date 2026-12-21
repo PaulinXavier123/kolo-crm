@@ -28,6 +28,7 @@ opportunités, devis, statut, score). Aucune saisie manuelle n'est nécessaire.
   - Pack Visibilité : Identité de marque + Essentiel 3 mois, dès 950 000 FCFA
   - Pack Conquête : Site vitrine + Croissance 3 mois, dès 1 600 000 FCFA
   - Pack Repositionnement : Stratégie de marque + Identité de marque, dès 500 000 FCFA
+  - Pour l'identité, la stratégie, l'audit et le site, ce sont des prix de départ : le montant évolue selon la complexité (voir « Prix selon la complexité » dans ESPACE_CLIENTS.md).
   Le montant d'un pack est la somme des offres incluses. Les 4 packs sont aussi dans le catalogue (devis).
 - **Montée en gamme après la vente** : quand une opportunité est gagnée, l'offre suivante est proposée au bon moment
   (e-mail + tâche pour l'équipe), sauf si le client l'a déjà.

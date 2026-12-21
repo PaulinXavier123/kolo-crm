@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const PATTERNS = [['r', '*', '*'], ['r', '*'], ['p', '*'], ['automatisations', '*'], ['campagnes', '*'], ['reserver', '*']];
+const PATTERNS = [['r', '*', '*'], ['r', '*'], ['p', '*'], ['automatisations', '*'], ['campagnes', '*'], ['clients', '*'], ['reserver', '*']];
 
 function runtime(base) {
   return `(function(){var B=${JSON.stringify(base)},P=${JSON.stringify(PATTERNS)};

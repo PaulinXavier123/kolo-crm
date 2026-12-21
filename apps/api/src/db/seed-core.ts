@@ -143,7 +143,7 @@ export async function seed({ demo = false }: { demo?: boolean } = {}) {
     }
     for (let i = 0; i < 3; i++) await q(`insert into coupons (workspace_id, code, program_id, contact_id, kind, value, wallet_pass, expires_at) values ($1,$2,$3,$4,$5,$6,true, now() + interval '90 days')`,
       [ws.id, `KOLO-${['BIENVENUE', 'FIDELE10', 'ATELIER'][i]}`, prog.id, contactIds[i * 3], i === 2 ? 'amount' : 'percent', [10, 10, 50000][i]]);
-    await q(`insert into reply_templates (workspace_id, name, body) values ($1,'Tarifs','Bonjour, merci pour votre message ! Nos prestations démarrent à 250 000 FCFA pour un audit de marque. Je vous propose un appel de 15 minutes pour cerner votre besoin.')`, [ws.id]);
+    await q(`insert into reply_templates (workspace_id, name, body) values ($1,'Tarifs','Bonjour, merci pour votre message. Nos formules mensuelles : Essentiel à 250 000 FCFA par mois, Croissance à 400 000 FCFA par mois. Nos prestations ponctuelles démarrent à 50 000 FCFA (audit digital complet) ; leur prix évolue selon la complexité de votre projet et il est confirmé dans un devis. Je vous propose un appel de 15 minutes pour cadrer votre besoin.')`, [ws.id]);
     console.log('Jeu de démonstration créé : 10 entreprises, 60 contacts, 28 opportunités, campagnes, scénario, formulaire, landing page, tickets, produits, fidélité.');
   }
   console.log(`\nOrganisation : Kolo Brand Studio\nAdministrateur : ${adminEmail}${existingAdmin ? ' (existant, mot de passe inchangé)' : `\nMot de passe initial : ${ENV.SEED_ADMIN_PASSWORD?.trim() ? 'celui de SEED_ADMIN_PASSWORD (non affiché)' : adminPassword}\n→ Changez-le dès la première connexion et activez la MFA.`}`);

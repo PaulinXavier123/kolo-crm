@@ -7,7 +7,7 @@
 // Importé par kit-automatisations.mjs. Les noms utilisés ici sont repris par apps/api/src/modules/funnel.ts (onglet Funnel marketing).
 
 export function kitFunnel(h) {
-  const { URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail, O } = h;
+  const { URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail, O, px } = h;
   const lien = (slug) => `${URL.app}/p/${slug}/`;
   const by = Object.fromEntries(O.map((o) => [o.key, o]));
   const TEMPLATES = [], FORMS = [], PAGES = [], WORKFLOWS = [], PRODUCTS = [];
@@ -65,7 +65,7 @@ export function kitFunnel(h) {
     txt('Merci d’avoir fait le test de marque Kolo. Voici votre résultat.'),
     txt(r.constat), img(r.o.ph, r.o.nom),
     txt(`Deux actions à faire vous-même dès cette semaine :\n1. ${r.conseils[0]}\n2. ${r.conseils[1]}`),
-    txt(`Si vous préférez être accompagné(e) : ${r.o.nom} (${r.o.prix}${r.o.periode}). ${r.o.accroche}`),
+    txt(`Si vous préférez être accompagné(e) : ${r.o.nom} (${px(r.o)}). ${r.o.accroche}`),
     btn(`Découvrir ${r.o.nom}`, lien(r.o.slug)), txt(WA_TXT), ...sign] });
   TEMPLATES.push(
     { name: 'Test de marque — votre audit offert (J+3)', category: 'Funnel', subject: '{{contact.first_name|Votre marque}} : et si on regardait votre page ensemble ?', blocks: [hello,
@@ -99,7 +99,7 @@ export function kitFunnel(h) {
   TEMPLATES.push(
     { name: 'Nurture — quelle offre pour votre situation ? (J+10)', category: 'Funnel', subject: 'Quelle offre Kolo pour votre situation ?', blocks: [hello,
       txt('Depuis votre inscription à la lettre, vous avez lu nos conseils sur la marque et le positionnement. Voici comment nos offres répondent aux situations que nous rencontrons le plus :'),
-      txt(`• Pas de logo professionnel : ${by.identite.nom} (${by.identite.prix}).\n• Pas de site, ou un site sans demandes : ${by.site.nom} (${by.site.prix}).\n• Des réseaux irréguliers : ${by.essentiel.nom} (${by.essentiel.prix}${by.essentiel.periode}).\n• De la visibilité mais peu de demandes : ${by.croissance.nom} (${by.croissance.prix}${by.croissance.periode}).\n• Une offre mal comprise : ${by.strategie.nom} (${by.strategie.prix}).\n• Besoin de savoir ce qui rapporte : ${by['audit-digital'].nom} (${by['audit-digital'].prix}).`),
+      txt(`Prestations ponctuelles : prix de départ, ajusté selon la complexité de votre projet.\n• Pas de logo professionnel : ${by.identite.nom} (${by.identite.prix}).\n• Pas de site, ou un site sans demandes : ${by.site.nom} (${by.site.prix}).\n• Des réseaux irréguliers : ${by.essentiel.nom} (${by.essentiel.prix}${by.essentiel.periode}).\n• De la visibilité mais peu de demandes : ${by.croissance.nom} (${by.croissance.prix}${by.croissance.periode}).\n• Une offre mal comprise : ${by.strategie.nom} (${by.strategie.prix}).\n• Besoin de savoir ce qui rapporte : ${by['audit-digital'].nom} (${by['audit-digital'].prix}).`),
       txt('Vous hésitez ? Le test de marque vous donne la priorité en 2 minutes.'),
       img('dirigeante', 'Dirigeante accompagnée par Kolo Brand Studio'), btn('Je fais le test de marque', lien('test-de-marque')), ...sign] },
     { name: 'Nurture — notre méthode, étape par étape (J+17)', category: 'Funnel', subject: 'Comment nous travaillons, du diagnostic aux résultats', blocks: [hello,
@@ -134,8 +134,8 @@ export function kitFunnel(h) {
     seo: { title: 'Packs Kolo : identité, réseaux sociaux, site et publicité combinés | Kolo Brand Studio', description: 'Pack Lancement, Visibilité, Conquête et Repositionnement : deux offres Kolo qui se complètent, un seul interlocuteur, un calendrier coordonné.', image: photo(P.equipe) },
     blocks: [
       { type: 'hero', title: 'Deux offres qui se complètent, un seul interlocuteur.', subtitle: 'Votre identité sert directement vos publications et votre site. Votre site reçoit les visiteurs de vos campagnes. Les packs Kolo coordonnent les deux, avec un calendrier unique.', cta: 'Je demande mon pack', ctaHref: '#form', image: photo(P.equipe, 'webp') },
-      { type: 'offers', title: 'Les packs', items: PACKS.map((p) => ({ name: p.nom, price: `dès ${fcfa(p.valeur)}`, points: [...p.offres.map((o) => `${o.nom} (${o.prix}${o.periode ? `${o.periode}, 3 mois` : ''})`), p.pourqui], cta: 'Je demande ce pack', href: '#form' })),
-        note: 'Le montant d’un pack est la somme des prestations incluses (3 mois pour les offres mensuelles). Le périmètre, le calendrier et le montant final sont confirmés dans la proposition commerciale. Paiement par Wave, Orange Money, MTN Money ou virement.' },
+      { type: 'offers', title: 'Les packs', items: PACKS.map((p) => ({ name: p.nom, price: `dès ${fcfa(p.valeur)}`, period: p.offres.some((o) => o.paliers) ? ' selon la complexité' : '', points: [...p.offres.map((o) => `${o.nom} (${o.prix}${o.periode ? `${o.periode}, 3 mois` : ''})`), p.pourqui], cta: 'Je demande ce pack', href: '#form' })),
+        note: 'Le montant d’un pack est la somme des prestations incluses (3 mois pour les offres mensuelles). Pour l’identité, la stratégie, l’audit et le site, ce sont des prix de départ : ils évoluent selon la complexité de votre marque (taille, supports, marchés, pages). Le périmètre, le calendrier et le montant final sont confirmés dans la proposition commerciale. Paiement par Wave, Orange Money, MTN Money ou virement.' },
       { type: 'features', title: 'Pourquoi combiner', items: [
         { title: 'Un seul interlocuteur', text: 'La même équipe suit votre image, vos contenus et vos résultats.' },
         { title: 'Un calendrier coordonné', text: 'Chaque étape prépare la suivante : pas de site sans identité, pas de publicité sans page prête.' },
@@ -167,7 +167,8 @@ export function kitFunnel(h) {
     ['w2', 'wait', { days: 3 }, 'c20'], ...stop('c2', 'e2', ['RDV pris', 'Client']), ['e2', 'send_email', mail('Pack — on fixe le calendrier ? (J+5)'), 't2'],
     ['t2', 'create_task', { title: 'Relance téléphonique pack (J+5) : {{contact.first_name}}', taskType: 'follow_up', dueInHours: 24, priority: 'high' }, 'fin'], ['fin', 'end', {}, null]] });
   PACKS.forEach((p, i) => PRODUCTS.push({ name: p.nom, sku: `KOLO-P${i + 1}-${p.key.toUpperCase()}`, category: 'Pack', price: p.valeur, image_url: photo(P[p.ph]),
-    description: `${p.offres.map((o) => `${o.nom} (${o.prix}${o.periode ? `${o.periode}, 3 mois` : ''})`).join(' + ')}. ${p.pourqui} Montant : somme des prestations incluses, confirmé dans la proposition commerciale. Page : ${lien('packs-kolo')}` }));
+    ancienne: `${p.offres.map((o) => `${o.nom} (${o.prix}${o.periode ? `${o.periode}, 3 mois` : ''})`).join(' + ')}. ${p.pourqui} Montant : somme des prestations incluses, confirmé dans la proposition commerciale. Page : ${lien('packs-kolo')}`,
+    description: `${p.offres.map((o) => `${o.nom} (${o.prix}${o.periode ? `${o.periode}, 3 mois` : ''})`).join(' + ')}. ${p.pourqui} Montant de départ : somme des prestations incluses. Pour l’identité, la stratégie, l’audit et le site, le prix évolue selon la complexité du projet ; montant final confirmé dans la proposition commerciale. Page : ${lien('packs-kolo')}` }));
 
   // ——— Après la vente : montée en gamme selon l'offre signée ———
   // [offre signée, [[délai en jours, offre proposée, sujet, texte], ...]] — l'opportunité gagnée doit porter le nom de l'offre (c'est le cas des opportunités créées par les formulaires).
@@ -187,7 +188,7 @@ export function kitFunnel(h) {
   for (const [src, steps] of UP) {
     const nm = `Montée en gamme — ${src.nom}`;
     steps.forEach(([, o, sujet, texte]) => TEMPLATES.push({ name: `${nm} → ${o.nom}`, category: 'Montée en gamme', subject: sujet, blocks: [hello,
-      txt(texte), txt(`${o.nom} : ${o.prix}${o.periode}. ${o.accroche}`), img(o.ph, o.nom), btn(`Découvrir ${o.nom}`, lien(o.slug)),
+      txt(texte), txt(`${o.nom} : ${px(o)}. ${o.accroche}`), img(o.ph, o.nom), btn(`Découvrir ${o.nom}`, lien(o.slug)),
       txt('Une question ? Répondez simplement à cet e-mail.'), ...sign] }));
     const wf = [['c', 'condition', { field: 'event.name', operator: 'contains', value: src.nom }, 't', 'fin'], ['t', 'add_tag', { tag: `Client : ${src.nom}` }, 'w0']];
     steps.forEach(([d, o], i) => {

@@ -13,10 +13,10 @@ type StagePlan = { key: string; code: string; name: string; goal: string; messag
 
 const OFFERS = [
   { key: 'audit-gratuit', name: 'Audit gratuit de votre page', price: 'Offert (10 places / mois)', slug: 'audit-offert', role: 'Porte d’entrée' },
-  { key: 'audit-digital', name: 'Audit digital complet', price: 'Dès 50 000 FCFA', slug: 'audit-digital-complet', role: 'Premier achat' },
-  { key: 'identite', name: 'Identité de marque', price: 'Dès 200 000 FCFA', slug: 'identite-de-marque', role: 'Prestation ponctuelle' },
-  { key: 'strategie', name: 'Stratégie de marque sur 3 mois', price: 'Dès 300 000 FCFA', slug: 'strategie-de-marque', role: 'Prestation ponctuelle' },
-  { key: 'site', name: 'Site vitrine professionnel', price: 'Dès 400 000 FCFA', slug: 'site-vitrine', role: 'Prestation ponctuelle' },
+  { key: 'audit-digital', name: 'Audit digital complet', price: 'Dès 50 000 FCFA, selon la complexité', slug: 'audit-digital-complet', role: 'Premier achat' },
+  { key: 'identite', name: 'Identité de marque', price: 'Dès 200 000 FCFA, selon la complexité', slug: 'identite-de-marque', role: 'Prestation ponctuelle' },
+  { key: 'strategie', name: 'Stratégie de marque sur 3 mois', price: 'Dès 300 000 FCFA, selon la complexité', slug: 'strategie-de-marque', role: 'Prestation ponctuelle' },
+  { key: 'site', name: 'Site vitrine professionnel', price: 'Dès 400 000 FCFA, selon la complexité', slug: 'site-vitrine', role: 'Prestation ponctuelle' },
   { key: 'essentiel', name: 'Offre Essentiel', price: '250 000 FCFA / mois', slug: 'offre-essentiel', role: 'Formule mensuelle (la plus choisie)' },
   { key: 'croissance', name: 'Offre Croissance', price: '400 000 FCFA / mois', slug: 'offre-croissance', role: 'Formule mensuelle (pour vendre)' },
   { key: 'packs', name: 'Packs Kolo (deux offres combinées)', price: 'Somme des offres incluses', slug: 'packs-kolo', role: 'Combinaison' },

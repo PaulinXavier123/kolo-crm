@@ -22,6 +22,7 @@ import { authRoutes } from './modules/auth.js';
 import { crmRoutes } from './modules/crm.js';
 import { salesRoutes } from './modules/sales.js';
 import { marketingRoutes } from './modules/marketing.js';
+import { clientRoutes } from './modules/clients.js';
 import { funnelRoutes } from './modules/funnel.js';
 import { automationRoutes } from './modules/automation.js';
 import { serviceRoutes } from './modules/service.js';
@@ -132,7 +133,7 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
       readOnly: d.name === 'events', noCreate: d.name === 'payments' || d.name === 'events' }));
     priv.get('/api/v1/meta/resources', async (_req, rep) => { rep.header('cache-control', 'private, max-age=300'); return meta; });
     for (const def of ALL) registerResource(priv, def, def.name === 'events' ? { skip: ['create', 'update', 'delete'] } : def.name === 'payments' ? { skip: ['create', 'delete'] } : {});
-    await priv.register(crmRoutes); await priv.register(salesRoutes); await priv.register(marketingRoutes); await priv.register(funnelRoutes); await priv.register(automationRoutes);
+    await priv.register(crmRoutes); await priv.register(salesRoutes); await priv.register(marketingRoutes); await priv.register(funnelRoutes); await priv.register(clientRoutes); await priv.register(automationRoutes);
     await priv.register(serviceRoutes); await priv.register(commerceRoutes); await priv.register(analyticsRoutes); await priv.register(adminRoutes);
     await priv.register(fileRoutes); await priv.register(aiRoutes); await priv.register(vitalsRoutes); await priv.register(connectorRoutes);
   });

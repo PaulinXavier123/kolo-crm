@@ -26,3 +26,10 @@ h1, h2, h3, strong, th { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } * { transition: none !important; } }
 
 .scroll-thin { scrollbar-width: thin; }
+
+/* Rapport client : seule la zone du rapport est imprimée (impression ou « Enregistrer en PDF »). */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; overflow: visible; }
+}
