@@ -19,6 +19,7 @@ import { sendSms } from '../providers/sms.js';
 import { streamAssistant } from '../providers/ai.js';
 import { paypalCheck } from '../providers/payments.js';
 import { providerConfig } from '../providers/settings.js';
+import { listAdAccounts } from '../providers/meta-ads.js';
 import { fetchWithTimeout } from '../lib/http.js';
 import { ensureBrevoWebhook, workspaceToken } from './connectors.js';
 
@@ -31,6 +32,7 @@ export const CATALOG: { provider: string; category: string; label: string; field
   { provider: 'twilio', category: 'SMS / Voix', label: 'Twilio (SMS international, téléphonie VoIP)', fields: ['account_sid', 'auth_token', 'from'], labels: { account_sid: 'Account SID', auth_token: 'Auth token', from: 'Numéro ou nom d\'expéditeur' }, help: 'Console Twilio → Account Info : Account SID et Auth Token.', cost: 'Au message / à la minute' },
   { provider: 'whatsapp', category: 'WhatsApp', label: 'WhatsApp Business Platform (Cloud API Meta)', fields: ['token', 'phone_number_id', 'waba_id', 'app_secret'], labels: { token: 'Jeton d\'accès permanent (utilisateur système Meta)', phone_number_id: 'Identifiant du numéro de téléphone (Phone number ID)', waba_id: 'Identifiant du compte WhatsApp Business (WABA ID)', app_secret: 'Clé secrète de l\'application Meta (App secret)' }, help: 'Ces valeurs se trouvent sur developers.facebook.com → votre application → WhatsApp → Configuration de l\'API, et Paramètres de l\'app → Général pour la clé secrète.', cost: 'Messages de service gratuits ; modèles marketing facturés par Meta à l\'unité' },
   { provider: 'meta', category: 'Réseaux sociaux', label: 'Meta (Messenger, Instagram)', fields: ['page_token', 'app_secret'], labels: { page_token: 'Jeton de la Page Facebook', app_secret: 'Clé secrète de l\'application Meta' }, help: 'Même application Meta que WhatsApp.', cost: 'Gratuit (API)', blocked: 'Disponible après la vérification de l\'entreprise par Meta (même démarche que WhatsApp).' },
+  { provider: 'meta_ads', category: 'Publicité', label: 'Meta Ads (import des campagnes de vos clients)', fields: ['token', 'app_secret'], labels: { token: 'Jeton de l\'utilisateur système Meta (droit ads_read)', app_secret: 'Clé secrète de l\'application Meta (facultatif, renforce la sécurité)' }, help: 'business.facebook.com → Paramètres de l\'entreprise → Utilisateurs → Utilisateurs système → votre utilisateur système → Générer un jeton : choisissez votre application, cochez ads_read, expiration « Jamais ». Ensuite, chaque client donne à Kolo un accès partenaire à son compte publicitaire. Lecture seule : le CRM ne crée ni ne paie aucune publicité.', cost: 'Gratuit (API Meta)' },
   { provider: 'stripe', category: 'Paiement', label: 'Stripe (cartes bancaires internationales)', fields: ['secret_key', 'webhook_secret'], labels: { secret_key: 'Clé secrète (sk_live_… ou sk_test_…)', webhook_secret: 'Secret de signature du webhook (whsec_…)' }, help: 'Stripe → Développeurs → Clés API, puis Webhooks → Ajouter un endpoint avec l\'URL ci-dessous et l\'événement checkout.session.completed.', cost: 'Commission par transaction' },
   { provider: 'cinetpay', category: 'Paiement', label: 'CinetPay (Mobile Money CI : Orange, MTN, Moov, Wave, cartes)', fields: ['api_key', 'site_id'], labels: { api_key: 'API Key', site_id: 'Site ID' }, help: 'Compte marchand sur cinetpay.com → Intégration : API Key et Site ID. La confirmation de paiement est vérifiée automatiquement auprès de CinetPay.', cost: 'Commission par transaction' },
   { provider: 'paypal', category: 'Paiement', label: 'PayPal (clients à l\'international, EUR / USD)', fields: ['client_id', 'client_secret', 'mode'], labels: { client_id: 'Client ID', client_secret: 'Secret', mode: 'Mode : sandbox (essai) ou live (réel)' }, help: 'developer.paypal.com → Apps & Credentials → Create App. Tapez « sandbox » pour essayer, « live » pour encaisser réellement. PayPal n\'accepte pas le franc CFA.', cost: 'Commission par transaction' },
@@ -251,6 +253,7 @@ export async function adminRoutes(app: FastifyInstance) {
         if (!r.ok) throw new Error(r.status === 401 ? 'Clé Stripe refusée.' : `Stripe ${r.status}`);
       }
       if (provider === 'paypal') await paypalCheck(ctx.workspaceId);
+      if (provider === 'meta_ads') { const accts = await listAdAccounts(ctx.workspaceId); if (!accts) throw new Error('Jeton Meta Ads absent.'); }
       if (provider === 'brevo') await ensureBrevoWebhook(ctx.workspaceId);
       if (['brevo', 'smtp'].includes(provider)) {
         const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });

@@ -15,13 +15,14 @@ const TABS = [{ key: 'overview', label: 'Vue d’ensemble' }, { key: 'deliverabl
 const HEALTH_TONE: Record<string, 'sauge' | 'lavande' | 'rose'> = { good: 'sauge', watch: 'lavande', risk: 'rose' };
 
 // Formulaire générique (ajout ou modification) d'un élément du client.
-function FormDrawer({ open, title, fields, initial, onClose, onSubmit }: { open: boolean; title: string; fields: F[]; initial?: Record<string, any>; onClose: () => void; onSubmit: (v: Record<string, any>) => Promise<void> }) {
-  const [v, setV] = useState<Record<string, any>>({}); const [busy, setBusy] = useState(false);
+function FormDrawer({ open, title, fields, initial, onClose, onSubmit, onChange }: { open: boolean; title: string; fields: F[]; initial?: Record<string, any>; onClose: () => void; onSubmit: (v: Record<string, any>) => Promise<void>; onChange?: (v: Record<string, any>) => void }) {
+  const [v, setV0] = useState<Record<string, any>>({}); const [busy, setBusy] = useState(false);
+  const setV = (x: Record<string, any>) => { setV0(x); onChange?.(x); };
   useEffect(() => {
     if (!open) return;
     const init: Record<string, any> = { ...(initial ?? {}) };
     for (const f of fields) if (init[f.name]) { if (f.type === 'date') init[f.name] = d10(init[f.name]); if (f.type === 'month') init[f.name] = String(init[f.name]).slice(0, 7); }
-    setV(init);
+    setV0(init);
   }, [open, initial]); // eslint-disable-line react-hooks/exhaustive-deps
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true);
@@ -81,6 +82,8 @@ export default function ClientDashboard() {
   </div>;
 }
 type Ctx = { id: string; data: any; call: (path: string, method: string, body?: unknown, ok?: string, sub?: string) => Promise<any>; refresh: (sub?: string) => void };
+const money = (n: unknown, cur?: string | null) => (!cur || cur === 'XOF' ? fcfa(n) : `${Number(n ?? 0).toLocaleString('fr-FR')} ${cur}`);
+const useMetaAccounts = () => useQuery({ queryKey: ['meta-ad-accounts'], queryFn: () => api<{ connected: boolean; data: any[] }>('/clients/meta/ad-accounts'), staleTime: 300_000, retry: false });
 const useSub = (id: string, name: string) => useQuery({ queryKey: ['client-sub', id, name], queryFn: () => api<{ data: any[]; total: number }>(`/clients/${id}/${name}?pageSize=100`) });
 
 function Overview({ data, call, go }: Ctx & { go: (t: string) => void }) {
@@ -177,7 +180,11 @@ function Strategy({ data, call }: Ctx) {
 
 function Platforms({ id, call }: Ctx) {
   const { data } = useSub(id, 'platforms'); const [form, setForm] = useState<any>(null);
-  const fields: F[] = [{ name: 'kind', label: 'Plateforme', type: 'select', options: PLATFORM, required: true }, { name: 'label', label: 'Nom du compte ou de la page' }, { name: 'url', label: 'Lien', type: 'url' },
+  const meta = useMetaAccounts();
+  const metaOpts = meta.data?.connected && meta.data.data.length ? Object.fromEntries(meta.data.data.map((x) => [x.id, `${x.name} (${x.id})${x.clients.length ? ` · relié à ${x.clients.map((c: any) => c.name).join(', ')}` : ''}`])) : null;
+  const adField: F = metaOpts ? { name: 'external_id', label: 'Compte publicitaire Meta à importer', type: 'select', options: metaOpts, hint: 'Seulement pour « Compte publicitaire Meta » : comptes partagés avec Kolo' }
+    : { name: 'external_id', label: 'Identifiant du compte publicitaire Meta (act_…)', hint: 'Seulement pour « Compte publicitaire Meta ». Visible dans le gestionnaire de publicités du client, ou collez le lien.' };
+  const fields: F[] = [{ name: 'kind', label: 'Plateforme', type: 'select', options: PLATFORM, required: true }, ...(form?.kind === 'meta_ads' ? [adField] : []), { name: 'label', label: 'Nom du compte ou de la page' }, { name: 'url', label: 'Lien', type: 'url' },
     { name: 'access', label: 'Accès de Kolo', type: 'select', options: ACCESS, required: true }, { name: 'access_method', label: 'Comment l’accès est donné', hint: 'ex. rôle administrateur via Business Manager' },
     { name: 'followers', label: 'Abonnés', type: 'number' }, { name: 'last_check', label: 'Dernière vérification', type: 'date' }, { name: 'notes', label: 'Notes', type: 'textarea' }];
   return <Card title="Plateformes du client" action={<Button onClick={() => setForm({ access: 'a_demander' })}>Ajouter une plateforme</Button>}>
@@ -185,18 +192,26 @@ function Platforms({ id, call }: Ctx) {
     {data?.data.length ? <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-sm">
       <thead><tr className="border-b border-line text-left text-xs text-muted"><th className="py-2 pr-3">Plateforme</th><th className="pr-3">Lien</th><th className="pr-3">Méthode d’accès</th><th className="pr-3 text-right">Abonnés</th><th className="w-44">Accès</th></tr></thead>
       <tbody>{data.data.map((p) => <tr key={p.id} className="border-b border-line/60">
-        <td className="py-2 pr-3"><button className="font-medium hover:underline" onClick={() => setForm(p)}>{PLATFORM[p.kind]}</button>{p.label && <span className="block text-xs text-muted">{p.label}</span>}</td>
+        <td className="py-2 pr-3"><button className="font-medium hover:underline" onClick={() => setForm(p)}>{PLATFORM[p.kind]}</button>{p.label && <span className="block text-xs text-muted">{p.label}</span>}
+          {p.kind === 'meta_ads' && <span className={cx('block text-xs', p.sync_error ? 'text-red-700' : 'text-muted')}>{p.sync_error ? `Import en erreur : ${p.sync_error}` : p.external_id ? (p.last_sync_at ? `Import automatique · dernier le ${dateTime(p.last_sync_at)}` : `Relié (${p.external_id}) · premier import au prochain passage`) : 'Choisissez le compte publicitaire pour l’import automatique'}</span>}</td>
         <td className="pr-3 text-xs">{p.url ? <a href={p.url} target="_blank" rel="noreferrer" className="underline">Ouvrir</a> : <span className="text-muted">—</span>}</td>
         <td className="pr-3 text-xs">{p.access_method ?? '—'}</td><td className="pr-3 text-right">{p.followers != null ? Number(p.followers).toLocaleString('fr-FR') : '—'}</td>
         <td><Select value={p.access} aria-label="Accès" onChange={(e) => call(`/platforms/${p.id}`, 'PATCH', { access: e.target.value }, 'Accès mis à jour.', 'platforms')}>{Object.entries(ACCESS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></td>
       </tr>)}</tbody></table></div> : <p className="text-sm text-muted">Aucune plateforme enregistrée.</p>}
-    <FormDrawer open={!!form} title={form?.id ? 'Modifier la plateforme' : 'Nouvelle plateforme'} fields={fields} initial={form ?? undefined} onClose={() => setForm(null)}
+    <FormDrawer open={!!form} title={form?.id ? 'Modifier la plateforme' : 'Nouvelle plateforme'} fields={fields} initial={form ?? undefined} onClose={() => setForm(null)} onChange={(v) => { if (v.kind !== form?.kind) setForm({ ...form, ...v }); }}
       onSubmit={async (v) => { await call(form?.id ? `/platforms/${form.id}` : '/platforms', form?.id ? 'PATCH' : 'POST', v, 'Plateforme enregistrée.', 'platforms'); setForm(null); }} />
   </Card>;
 }
 
 function Ads({ id, call }: Ctx) {
-  const { data } = useSub(id, 'ads'); const [form, setForm] = useState<any>(null);
+  const { data } = useSub(id, 'ads'); const [form, setForm] = useState<any>(null); const [syncing, setSyncing] = useState(false); const toast = useToast();
+  const sync = async () => {
+    setSyncing(true);
+    try { const r = await call('/meta-sync', 'POST', {}, undefined, 'ads'); refreshKpis();
+      toast(r.errors.length ? `Import partiel : ${r.errors.join(' ; ')}` : `Import Meta terminé : ${r.campaigns} campagne${r.campaigns > 1 ? 's' : ''} à jour.`, r.errors.length ? 'error' : undefined); }
+    catch { /* message déjà affiché */ } finally { setSyncing(false); }
+  };
+  const qc = useQueryClient(); const refreshKpis = () => qc.invalidateQueries({ queryKey: ['client-sub', id, 'kpis'] });
   const fields: F[] = [{ name: 'name', label: 'Nom de la campagne', required: true }, { name: 'platform', label: 'Plateforme', type: 'select', options: AD_PLATFORM, required: true },
     { name: 'objective', label: 'Objectif', hint: 'ex. messages WhatsApp, demandes de devis' }, { name: 'status', label: 'Statut', type: 'select', options: AD_STATUS, required: true },
     { name: 'start_date', label: 'Début', type: 'date' }, { name: 'end_date', label: 'Fin', type: 'date' }, { name: 'budget', label: 'Budget prévu (FCFA, payé par le client)', type: 'number' },
@@ -208,14 +223,14 @@ function Ads({ id, call }: Ctx) {
       <Stat label="Dépensé (total)" value={fcfa(spend)} /><Stat label="Résultats" value={res} hint="Demandes et messages" />
       <Stat label="Coût par résultat" value={res ? fcfa(spend / res) : '—'} /><Stat label="Campagnes actives" value={rows.filter((r) => r.status === 'active').length} />
     </div>
-    <Card title="Campagnes publicitaires" action={<Button onClick={() => setForm({ platform: 'meta', status: 'preparation' })}>Ajouter une campagne</Button>}>
-      <p className="mb-4 text-sm text-muted">Chiffres relevés dans le gestionnaire de publicités du client (Meta, Google…) et mis à jour chaque semaine. Le budget est payé directement par le client sur son propre compte.</p>
+    <Card title="Campagnes publicitaires" action={<div className="flex gap-2"><Button variant="ghost" onClick={sync} disabled={syncing}>{syncing ? 'Import en cours…' : 'Importer depuis Meta'}</Button><Button onClick={() => setForm({ platform: 'meta', status: 'preparation' })}>Ajouter une campagne</Button></div>}>
+      <p className="mb-4 text-sm text-muted">Les campagnes Meta (Facebook, Instagram) sont importées automatiquement chaque nuit depuis le compte publicitaire du client relié dans l’onglet Plateformes, en lecture seule. Les autres plateformes se saisissent à la main. Le budget est payé directement par le client sur son propre compte.</p>
       {rows.length ? <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-sm">
         <thead><tr className="border-b border-line text-left text-xs text-muted"><th className="py-2 pr-3">Campagne</th><th className="pr-3">Statut</th><th className="pr-3 text-right">Budget</th><th className="pr-3 text-right">Dépensé</th><th className="pr-3 text-right">Clics</th><th className="pr-3 text-right">Résultats</th><th className="text-right">Coût / résultat</th></tr></thead>
         <tbody>{rows.map((r) => { const n = Number(r.leads) + Number(r.messages); return <tr key={r.id} className="border-b border-line/60">
-          <td className="py-2 pr-3"><button className="font-medium hover:underline" onClick={() => setForm(r)}>{r.name}</button><span className="block text-xs text-muted">{AD_PLATFORM[r.platform]}{r.objective ? ` · ${r.objective}` : ''} · {frDay(r.start_date)}</span></td>
-          <td className="pr-3"><Badge value={r.status}>{AD_STATUS[r.status]}</Badge></td><td className="pr-3 text-right">{fcfa(r.budget)}</td><td className="pr-3 text-right">{fcfa(r.spend)}</td>
-          <td className="pr-3 text-right">{Number(r.clicks).toLocaleString('fr-FR')}</td><td className="pr-3 text-right">{n}</td><td className="text-right">{n ? fcfa(Number(r.spend) / n) : '—'}</td></tr>; })}</tbody></table></div>
+          <td className="py-2 pr-3"><button className="font-medium hover:underline" onClick={() => setForm(r)}>{r.name}</button><span className="block text-xs text-muted">{AD_PLATFORM[r.platform]}{r.objective ? ` · ${r.objective}` : ''} · {frDay(r.start_date)}{r.synced_at ? ` · importée le ${dateTime(r.synced_at)}` : ''}</span></td>
+          <td className="pr-3"><Badge value={r.status}>{AD_STATUS[r.status]}</Badge></td><td className="pr-3 text-right">{Number(r.budget) ? money(r.budget, r.currency) : '—'}</td><td className="pr-3 text-right">{money(r.spend, r.currency)}</td>
+          <td className="pr-3 text-right">{Number(r.clicks).toLocaleString('fr-FR')}</td><td className="pr-3 text-right">{n}</td><td className="text-right">{n ? money(Math.round(Number(r.spend) / n), r.currency) : '—'}</td></tr>; })}</tbody></table></div>
         : <p className="text-sm text-muted">Aucune campagne enregistrée.</p>}
     </Card>
     <FormDrawer open={!!form} title={form?.id ? 'Mettre à jour la campagne' : 'Nouvelle campagne'} fields={fields} initial={form ? { ...form, start_date: d10(form.start_date), end_date: d10(form.end_date) } : undefined} onClose={() => setForm(null)}

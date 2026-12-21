@@ -103,3 +103,33 @@ Le texte « selon la complexité » apparaît partout où ces prix sont cités :
 | Site vitrine | le nombre de pages ; les langues ; la rédaction ; les fonctions spéciales (réservation, catalogue) ; les délais |
 
 Les textes que vous aviez déjà modifiés vous-même n'ont pas été remplacés.
+
+## 6. Import automatique Meta Ads (Facebook et Instagram)
+
+Les campagnes publicitaires de chaque client arrivent seules dans son onglet **Publicité**, chaque nuit. Le CRM lit les chiffres (droit `ads_read`) : il ne crée, ne modifie et ne paie aucune publicité.
+
+### À faire une seule fois (Kolo)
+
+1. Ouvrez business.facebook.com, puis **Paramètres de l'entreprise**.
+2. Allez dans **Utilisateurs**, puis **Utilisateurs système**. Ouvrez l'utilisateur système déjà créé pour WhatsApp (ou créez-en un, rôle Administrateur).
+3. Cliquez sur **Générer un jeton**. Choisissez votre application Meta, cochez **ads_read**, expiration **Jamais**. Copiez le jeton.
+4. Dans le CRM : **Intégrations**, carte **Meta Ads (import des campagnes de vos clients)**. Collez le jeton. Ajoutez la clé secrète de l'application (Paramètres de l'app, Général) : c'est facultatif, mais cela protège le jeton.
+5. Cliquez sur **Enregistrer**, puis **Tester**.
+
+Ne collez jamais ce jeton dans une conversation ou un e-mail : seulement dans la page Intégrations, où il est chiffré.
+
+### Pour chaque nouveau client
+
+1. Demandez au client un **accès partenaire** à son compte publicitaire : dans son Business Manager, **Comptes publicitaires**, **Attribuer des partenaires**, avec l'identifiant de votre Business Manager. Jamais de mot de passe.
+2. Dans votre Business Manager, attribuez ce compte publicitaire à votre utilisateur système (Utilisateurs système, **Ajouter des éléments**, droit « Voir les performances »).
+3. Dans le CRM : fiche du client, onglet **Plateformes**, **Ajouter une plateforme**, choisissez **Compte publicitaire Meta**. La liste des comptes partagés avec Kolo s'affiche : sélectionnez le bon. Accès : **Accordé**.
+4. Onglet **Publicité**, bouton **Importer depuis Meta** pour le premier import. Ensuite, tout se fait seul chaque nuit.
+
+### Ce qui est importé
+
+- Chaque campagne : nom, objectif, statut, dates, budget, montant dépensé, clics, demandes (formulaires) et conversations (messages).
+- Les totaux des 3 derniers mois dans l'onglet **Indicateurs** (Publicité Meta : dépenses, personnes atteintes, clics, demandes et messages).
+- Les montants sont en FCFA. Un compte en euros est converti au taux fixe (1 € = 655,957 FCFA). Un compte en dollars reste en dollars, la devise est affichée.
+- Les rapports mensuels reprennent ces chiffres automatiquement.
+
+Si un import échoue (accès retiré, compte fermé), le message s'affiche sous la plateforme et dans le Journal. Les campagnes Google Ads et TikTok Ads se saisissent encore à la main.

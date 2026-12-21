@@ -14,7 +14,8 @@ export async function runJob(j: JobRun) {
     case 'automation': return runExecution(j.data.executionId);
     case 'webhooks': return deliverWebhook(j.data.deliveryId, j.attempt);
     case 'exports': return j.name === 'export' ? runExport(j.data.exportId) : j.name === 'import-commit' ? commitImport(j.data) : null;
-    case 'maintenance': return j.name === 'tick' ? tick() : j.name === 'daily' ? daily() : j.name === 'backup' ? backup() : j.name === 'client-report' ? import('../modules/clients.js').then((m) => m.generateReport(j.data.workspaceId, j.data.accountId, j.data.start, j.data.end, null, true)) : null;
+    case 'maintenance': return j.name === 'tick' ? tick() : j.name === 'daily' ? daily() : j.name === 'backup' ? backup() : j.name === 'client-report' ? import('../modules/clients.js').then((m) => m.generateReport(j.data.workspaceId, j.data.accountId, j.data.start, j.data.end, null, true))
+      : j.name === 'meta-ads-sync' ? import('../modules/clients.js').then((m) => m.syncClientMeta(j.data.workspaceId, j.data.accountId)) : null;
     default: throw new Error(`File inconnue : ${j.queue}`);
   }
 }

@@ -35,6 +35,7 @@ export async function daily() {
   const clients = await import('../modules/clients.js');
   await clients.backfillClients(undefined, 300).catch((e) => console.error('[clients] rattrapage', e.message));
   await clients.monthlyReports().catch((e) => console.error('[clients] rapports', e.message));
+  await clients.metaAdsDaily().catch((e) => console.error('[clients] meta ads', e.message));
 }
 
 // Sauvegarde chiffrée : pg_dump compressé puis chiffré AES-256-GCM (clé dérivée de ENCRYPTION_KEY). Copie hors site : voir infra/backup.sh.

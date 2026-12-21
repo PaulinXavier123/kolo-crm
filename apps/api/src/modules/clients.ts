@@ -7,6 +7,7 @@ import { audit } from '../lib/audit.js';
 import { enqueue } from '../lib/queue.js';
 import { sendEmail } from '../providers/email.js';
 import { renderBlocks, emailLayout } from './render.js';
+import { fetchAdAccount, listAdAccounts, metaAdsConfig, normalizeAdAccount } from '../providers/meta-ads.js';
 
 // Espace clients : un tableau de bord par client engagé. Le compte client est créé automatiquement quand une opportunité
 // est gagnée, quand un paiement est confirmé ou quand un contact passe au statut « client » (et rattrapé chaque jour).
@@ -118,7 +119,8 @@ export async function backfillClients(ws?: string, limit = 300) {
 const fmt = (n: unknown) => Math.round(Number(n ?? 0)).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
 const frDate = (d: string) => new Date(`${String(d).slice(0, 10)}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const METRICS: Record<string, string> = { abonnes: 'Abonnés (toutes plateformes)', portee: 'Personnes atteintes', publications: 'Publications', interactions: 'Interactions',
-  messages: 'Messages reçus', leads: 'Demandes de clients (leads)', visites: 'Visites du site', ventes: 'Ventes déclarées par le client', chiffre_affaires: 'Chiffre d’affaires déclaré (FCFA)' };
+  messages: 'Messages reçus', leads: 'Demandes de clients (leads)', visites: 'Visites du site', ventes: 'Ventes déclarées par le client', chiffre_affaires: 'Chiffre d’affaires déclaré (FCFA)',
+  pub_depenses: 'Publicité Meta : montant dépensé', pub_portee: 'Publicité Meta : personnes atteintes', pub_clics: 'Publicité Meta : clics', pub_resultats: 'Publicité Meta : demandes et messages' };
 
 export async function buildSnapshot(accountId: string, start: string, end: string) {
   const [leads, bySource, done, open, ads, kpis] = await Promise.all([
@@ -197,6 +199,53 @@ function reportEmail(acc: any, r: any) {
 // ——— Sous-ressources d'un client : définitions déclaratives (colonnes explicites, validation zod) ———
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const txt = (n = 2000) => z.string().max(n).nullable().optional();
+// ——— Import Meta Ads ———
+// Les campagnes, dépenses et résultats sont lus chaque jour dans le compte publicitaire du client (droit ads_read uniquement).
+const META_PLATFORMS = `select id, external_id, label from client_platforms where account_id=$1 and kind='meta_ads' and external_id is not null and access not in ('retire','sans_objet')`;
+
+export async function syncClientMeta(ws: string, accountId: string, actorId: string | null = null) {
+  if (!(await metaAdsConfig(ws))) throw badRequest('Connectez d’abord Meta Ads dans Administration → Intégrations.');
+  const plats = await q<any>(META_PLATFORMS, [accountId]);
+  if (!plats.length) throw badRequest('Aucun compte publicitaire Meta relié : ajoutez-le dans l’onglet Plateformes (identifiant act_…).');
+  let campaigns = 0; const errors: string[] = []; const months = new Map<string, { spend: number; currency: string; reach: number; clicks: number; results: number }>();
+  for (const p of plats) {
+    try {
+      const r = await fetchAdAccount(ws, p.external_id);
+      if (r.campaigns.length) await q(`insert into client_ad_campaigns (workspace_id, account_id, platform, external_id, name, objective, status, start_date, end_date, budget, spend, currency, impressions, clicks, reach, leads, messages, synced_at)
+          select $1, $2, 'meta', x.external_id, x.name, x.objective, x.status, x.start_date, x.end_date, x.budget, x.spend, x.currency, x.impressions, x.clicks, x.reach, x.leads, x.messages, now()
+          from jsonb_to_recordset($3::jsonb) as x(external_id text, name text, objective text, status text, start_date date, end_date date, budget numeric, spend numeric, currency text, impressions bigint, clicks bigint, reach bigint, leads int, messages int)
+        on conflict (account_id, platform, external_id) where external_id is not null do update set name=excluded.name, objective=excluded.objective, status=excluded.status, start_date=excluded.start_date,
+          end_date=excluded.end_date, budget=case when excluded.budget > 0 then excluded.budget else client_ad_campaigns.budget end, spend=excluded.spend, currency=excluded.currency,
+          impressions=excluded.impressions, clicks=excluded.clicks, reach=excluded.reach, leads=excluded.leads, messages=excluded.messages, synced_at=now()`, [ws, accountId, JSON.stringify(r.campaigns)]);
+      campaigns += r.campaigns.length;
+      for (const m of r.months) { const t = months.get(m.period) ?? { spend: 0, currency: m.currency, reach: 0, clicks: 0, results: 0 };
+        t.spend += m.spend; t.reach += m.reach; t.clicks += m.clicks; t.results += m.results; months.set(m.period, t); }
+      await q(`update client_platforms set last_sync_at=now(), sync_error=null, label=coalesce(label, $2) where id=$1`, [p.id, r.name]);
+    } catch (e: any) {
+      const msg = String(e.message).slice(0, 300); errors.push(`${p.label ?? p.external_id} : ${msg}`);
+      await q(`update client_platforms set sync_error=$2 where id=$1`, [p.id, msg]);
+    }
+  }
+  for (const [period, t] of months) {
+    const src = `Meta Ads, import automatique${t.currency !== 'XOF' ? ` (montant en ${t.currency})` : ''}`;
+    for (const [metric, value] of [['pub_depenses', t.spend], ['pub_portee', t.reach], ['pub_clics', t.clicks], ['pub_resultats', t.results]] as const)
+      await q(`insert into client_kpis (workspace_id, account_id, period, metric, value, source) values ($1,$2,$3,$4,$5,$6)
+        on conflict (account_id, period, metric) do update set value=excluded.value, source=excluded.source`, [ws, accountId, period, metric, value, src]);
+  }
+  await logEvent(ws, accountId, 'publicite', errors.length && !campaigns ? `Import Meta Ads en échec : ${errors.join(' ; ')}`
+    : `Import Meta Ads : ${campaigns} campagne${campaigns > 1 ? 's' : ''} mise${campaigns > 1 ? 's' : ''} à jour${errors.length ? ` (${errors.length} compte${errors.length > 1 ? 's' : ''} en erreur)` : ''}.`, actorId);
+  return { accounts: plats.length, campaigns, months: months.size, errors };
+}
+
+/** Tâche quotidienne : une tâche de file par client ayant un compte Meta relié (rapide même avec 1 000 clients et plus). */
+export async function metaAdsDaily() {
+  const day = new Date().toISOString().slice(0, 10);
+  const rows = await q<any>(`select distinct p.workspace_id, p.account_id from client_platforms p join client_accounts a on a.id=p.account_id join integrations i on i.workspace_id=p.workspace_id and i.provider='meta_ads' and i.status<>'disabled'
+    where p.kind='meta_ads' and p.external_id is not null and p.access not in ('retire','sans_objet') and a.archived_at is null and a.status <> 'ended' limit 5000`);
+  for (const r of rows) await enqueue('maintenance', 'meta-ads-sync', { workspaceId: r.workspace_id, accountId: r.account_id }, { jobId: `meta-${r.account_id}-${day}` });
+  return rows.length;
+}
+
 const num = z.coerce.number().min(0).max(1e13);
 type Sub = { table: string; label: string; fem?: boolean; cols: string[]; order: string; schema: z.ZodObject<any>; title: (r: any) => string };
 const SUBS: Record<string, Sub> = {
@@ -207,12 +256,13 @@ const SUBS: Record<string, Sub> = {
       status: z.enum(['a_faire', 'en_cours', 'a_valider', 'valide', 'publie', 'annule']).optional(), due_date: date.nullable().optional(), assignee_id: z.string().uuid().nullable().optional(),
       link: z.string().url().max(2048).nullable().optional().or(z.literal('').transform(() => null)), notes: txt(), position: z.coerce.number().int().optional() }) },
   platforms: { table: 'client_platforms', label: 'Plateforme', fem: true, order: 'kind, created_at', title: (r) => r.label || PLATFORM_FR[r.kind] || r.kind,
-    cols: ['id', 'kind', 'label', 'url', 'access', 'access_method', 'followers', 'last_check', 'notes', 'updated_at'],
+    cols: ['id', 'kind', 'label', 'url', 'access', 'access_method', 'followers', 'last_check', 'notes', 'external_id', 'last_sync_at', 'sync_error', 'updated_at'],
     schema: z.object({ kind: z.enum(['facebook', 'instagram', 'tiktok', 'linkedin', 'youtube', 'x', 'site', 'google_business', 'whatsapp', 'meta_ads', 'google_ads', 'tiktok_ads', 'autre']),
       label: txt(200), url: z.string().url().max(2048).nullable().optional().or(z.literal('').transform(() => null)), access: z.enum(['a_demander', 'demande', 'accorde', 'retire', 'sans_objet']).optional(),
-      access_method: txt(300), followers: z.coerce.number().int().min(0).nullable().optional(), last_check: date.nullable().optional(), notes: txt() }) },
+      access_method: txt(300), followers: z.coerce.number().int().min(0).nullable().optional(), last_check: date.nullable().optional(), notes: txt(),
+      external_id: z.string().max(200).nullable().optional().transform((v, c) => { if (!v) return null; const n = normalizeAdAccount(v); if (!n) { c.addIssue({ code: 'custom', message: 'Identifiant de compte publicitaire invalide (ex. act_1234567890)' }); return z.NEVER; } return n; }) }) },
   ads: { table: 'client_ad_campaigns', label: 'Campagne publicitaire', fem: true, order: `case status when 'active' then 0 when 'preparation' then 1 when 'paused' then 2 else 3 end, start_date desc nulls last`, title: (r) => r.name,
-    cols: ['id', 'name', 'platform', 'objective', 'status', 'start_date', 'end_date', 'budget', 'spend', 'impressions', 'clicks', 'leads', 'messages', 'notes', 'updated_at'],
+    cols: ['id', 'name', 'platform', 'objective', 'status', 'start_date', 'end_date', 'budget', 'spend', 'impressions', 'clicks', 'leads', 'messages', 'notes', 'external_id', 'currency', 'reach', 'synced_at', 'updated_at'],
     schema: z.object({ name: z.string().min(1).max(200), platform: z.enum(['meta', 'google', 'tiktok', 'linkedin', 'autre']).optional(), objective: txt(200),
       status: z.enum(['preparation', 'active', 'paused', 'ended']).optional(), start_date: date.nullable().optional(), end_date: date.nullable().optional(),
       budget: num.optional(), spend: num.optional(), impressions: z.coerce.number().int().min(0).optional(), clicks: z.coerce.number().int().min(0).optional(),
@@ -254,6 +304,20 @@ async function account(ws: string, id: string) {
 
 export async function clientRoutes(app: FastifyInstance) {
   const read = requirePerm('crm', 'read'), write = requirePerm('crm', 'update'), create = requirePerm('crm', 'create'), del = requirePerm('crm', 'delete');
+
+  // Comptes publicitaires partagés avec Kolo, pour les relier aux clients sans recopier d'identifiant.
+  app.get('/api/v1/clients/meta/ad-accounts', { preHandler: read }, async (req) => {
+    const ws = ctxOf(req).workspaceId;
+    const accounts = await listAdAccounts(ws).catch((e) => { throw badRequest(String(e.message)); });
+    if (!accounts) return { connected: false, data: [] };
+    const linked = await q<any>(`select p.external_id, a.id as account_id, a.name from client_platforms p join client_accounts a on a.id=p.account_id where p.workspace_id=$1 and p.kind='meta_ads' and p.external_id is not null`, [ws]);
+    return { connected: true, data: accounts.map((x) => ({ ...x, clients: linked.filter((l) => l.external_id === x.id).map((l) => ({ id: l.account_id, name: l.name })) })) };
+  });
+  app.post('/api/v1/clients/:id/meta-sync', { preHandler: write }, async (req) => {
+    const ctx = ctxOf(req); const id = (req.params as any).id; z.string().uuid().parse(id);
+    if (!(await one('select 1 from client_accounts where id=$1 and workspace_id=$2', [id, ctx.workspaceId]))) throw notFound('Client');
+    return syncClientMeta(ctx.workspaceId, id, ctx.userId);
+  });
 
   // Liste paginée : les agrégats (livrables, retards, leads, publicité) ne sont calculés que pour les lignes de la page.
   app.get('/api/v1/clients', { preHandler: read }, async (req) => {
