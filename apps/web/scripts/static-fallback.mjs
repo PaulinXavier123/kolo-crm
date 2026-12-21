@@ -45,6 +45,24 @@ export function finish(outDir, base) {
     html = html.replace(/<head>/, `<head>${script}${extra}`);
     fs.writeFileSync(f, html); n++;
   }
+  // Pages publiques partagées sur les réseaux : une vraie page (code 200) par adresse, avec titre, description et image
+  // pour l'aperçu Facebook, WhatsApp, Instagram, TikTok et LinkedIn. Les autres adresses passent par 404.html.
+  const site = process.env.PUBLIC_SITE_ORIGIN ?? 'https://paulinxavier123.github.io';
+  const esc = (t) => String(t).replace(/ — /g, ' : ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const list = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'public-pages.json'), 'utf8'));
+  let pub = 0;
+  for (const pg of list) {
+    const tpl = path.join(outDir, pg.path.split('/')[0], '_', 'index.html'); if (!fs.existsSync(tpl)) continue;
+    const url = `${site}${base}/${pg.path}/`;
+    const meta = `<title>${esc(pg.title)}</title><meta name="description" content="${esc(pg.description)}"/>`
+      + `<meta property="og:type" content="website"/><meta property="og:site_name" content="Kolo Brand Studio"/><meta property="og:locale" content="fr_FR"/>`
+      + `<meta property="og:title" content="${esc(pg.title)}"/><meta property="og:description" content="${esc(pg.description)}"/><meta property="og:url" content="${url}"/>`
+      + (pg.image ? `<meta property="og:image" content="${esc(pg.image)}"/><meta property="og:image:width" content="1120"/><meta name="twitter:card" content="summary_large_image"/>` : '')
+      + `<link rel="canonical" href="${url}"/>`;
+    const html = fs.readFileSync(tpl, 'utf8').replace(/<title>[^<]*<\/title>/, '').replace(/<meta name="description"[^>]*>/, '').replace(/<head>/, `<head>${meta}`);
+    const dir = path.join(outDir, ...pg.path.split('/')); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html); pub++;
+  }
+  console.log(`Pages publiques avec aperçu : ${pub}.`);
   // GitHub Pages : pas de traitement Jekyll (dossier _next conservé).
   fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
   console.log(`Export statique prêt : ${n} pages, base ${base}.`);
