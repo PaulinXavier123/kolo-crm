@@ -1,4 +1,4 @@
 :HL["/kolo-crm/_next/static/css/882af423f4913e0f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"F61PlHMRTx9u6WdLS7La4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"0CwEUWcn7yphdomJmiIy7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
