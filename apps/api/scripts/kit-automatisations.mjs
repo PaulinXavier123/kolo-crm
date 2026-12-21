@@ -210,6 +210,15 @@ import { kitFidelite } from './kit-fidelite.mjs';
 const F = kitFidelite({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail });
 TEMPLATES.push(...F.TEMPLATES); FORMS.push(...F.FORMS); PAGES.push(...F.PAGES); WORKFLOWS.push(...F.WORKFLOWS);
 
+// ——— Funnel marketing TOFU → MOFU → BOFU → client → montée en gamme (voir kit-funnel.mjs et l'onglet « Funnel marketing ») ———
+import { kitFunnel } from './kit-funnel.mjs';
+const FN = kitFunnel({ URL, P, photo, hello, sign, img, btn, btnA, txt, WA_TXT, mail, O: K.O });
+TEMPLATES.push(...FN.TEMPLATES); FORMS.push(...FN.FORMS); PAGES.push(...FN.PAGES); WORKFLOWS.push(...FN.WORKFLOWS); K.PRODUCTS.push(...FN.PRODUCTS);
+// Bio des réseaux (kolo-liens) : le test de marque et les packs, juste après le diagnostic sectoriel. Page des offres : renvoi vers les packs.
+{ const links = PAGES.find((p) => p.slug === 'kolo-liens').blocks.find((b) => b.type === 'links').items;
+  links.splice(links.findIndex((x) => x.label === 'Diagnostic pour mon secteur') + 1, 0, ...FN.LIENS_EXTRA);
+  K.NOS_OFFRES.splice(K.NOS_OFFRES.findIndex((b) => b.type === 'form'), 0, FN.NOS_OFFRES_CTA); }
+
 // ——— Génération SQL ———
 let n = 0;
 const lit = (s) => { const tag = `$k${++n}$`; if (String(s).includes(tag)) throw new Error('tag'); return `${tag}${s}${tag}`; };
@@ -241,7 +250,7 @@ for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, titl
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 // Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
 // seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
-const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
+const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json', './kit-version-4.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 for (const V of VERSIONS) {
   for (const t of TEMPLATES) {
