@@ -229,16 +229,30 @@ export function kitOffres(h) {
   // ——— Page de liens pour les réseaux sociaux (lien en bio) ———
   PAGES.push({ title: 'Kolo Brand Studio — liens', slug: 'kolo-liens', seo: { title: 'Kolo Brand Studio — Votre marque, visible et rentable', description: 'Audit gratuit, offres Essentiel et Croissance, identité de marque, site vitrine, lettre stratégique : tous les liens de Kolo Brand Studio.', image: photo(P.collegues) }, blocks: [
     { type: 'hero', title: 'Kolo Brand Studio', subtitle: 'Votre marque, visible et rentable. Studio de développement des marques et de croissance commerciale, à Abidjan.', image: photo(P.collegues, 'webp') },
-    { type: 'links', items: [
+    // Lien unique (bio des réseaux, WhatsApp) : toutes les offres et tous les formulaires, rangés par étape.
+    { type: 'links', title: 'Commencer gratuitement', items: [
       { label: 'Audit gratuit de ma page (10 places / mois)', href: URL.audit },
+      { label: 'Réserver mon audit dans l’agenda', href: URL.rdv, ghost: true },
+      { label: 'Diagnostic pour mon secteur', href: lien('votre-secteur'), ghost: true },
+    ] },
+    { type: 'links', title: 'Formules mensuelles', items: [
       { label: 'Offre Essentiel : 250 000 FCFA / mois', href: lien('offre-essentiel'), ghost: true },
       { label: 'Offre Croissance : 400 000 FCFA / mois', href: lien('offre-croissance'), ghost: true },
-      { label: 'Offre Sur mesure', href: lien('offre-sur-mesure'), ghost: true },
-      { label: 'Audit digital complet : dès 50 000 FCFA, selon complexité', href: lien('audit-digital-complet'), ghost: true },
-      { label: 'Identité de marque : dès 200 000 FCFA, selon complexité', href: lien('identite-de-marque'), ghost: true },
-      { label: 'Stratégie de marque 3 mois : dès 300 000 FCFA, selon complexité', href: lien('strategie-de-marque'), ghost: true },
-      { label: 'Site vitrine : dès 400 000 FCFA, selon complexité', href: lien('site-vitrine'), ghost: true },
-      { label: 'Diagnostic pour mon secteur', href: lien('votre-secteur'), ghost: true },
+      { label: 'Offre Sur mesure : sur devis', href: lien('offre-sur-mesure'), ghost: true },
+      { label: 'Comparer toutes les offres', href: URL.offres, ghost: true },
+    ] },
+    { type: 'links', title: 'Prestations ponctuelles (prix selon la complexité)', items: [
+      { label: 'Audit digital complet : dès 50 000 FCFA', href: lien('audit-digital-complet'), ghost: true },
+      { label: 'Identité de marque : dès 200 000 FCFA', href: lien('identite-de-marque'), ghost: true },
+      { label: 'Stratégie de marque 3 mois : dès 300 000 FCFA', href: lien('strategie-de-marque'), ghost: true },
+      { label: 'Site vitrine : dès 400 000 FCFA', href: lien('site-vitrine'), ghost: true },
+    ] },
+    { type: 'links', title: 'Clients Kolo', items: [
+      { label: 'Club Partenaires : mes points', href: lien('club-kolo'), ghost: true },
+      { label: 'Recommander une entreprise', href: lien('recommander'), ghost: true },
+      { label: 'Donner mon avis', href: lien('votre-avis'), ghost: true },
+    ] },
+    { type: 'links', title: 'Rester en contact', items: [
       { label: 'Recevoir la lettre Le Regard Stratégique', href: URL.lettre, ghost: true },
       { label: 'Écrire sur WhatsApp', href: URL.wa },
     ] }] });

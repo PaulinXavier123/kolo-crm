@@ -1,20 +1,110 @@
 [
- {"path":"p/kolo-liens","title":"Kolo Brand Studio — Votre marque, visible et rentable","description":"Audit gratuit, offres Essentiel et Croissance, identité de marque, site vitrine, lettre stratégique : tous les liens de Kolo Brand Studio.","image":"https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"},
- {"path":"p/nos-offres","title":"Accompagnements de marque — Kolo Brand Studio","description":"Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.","image":"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"},
- {"path":"p/audit-offert","title":"Audit de marque offert — Kolo Brand Studio","description":"Audit de marque et de présence en ligne offert aux 10 premières entreprises du mois, à Abidjan ou en visio.","image":"https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"},
- {"path":"p/test-de-marque","title":"Votre marque est-elle prête à vendre ? Le test en 2 minutes | Kolo Brand Studio","description":"5 questions sur votre image, vos réseaux, votre site et votre publicité. Vous recevez par e-mail la priorité à traiter en premier et la solution adaptée.","image":"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"},
- {"path":"p/offre-essentiel","title":"Offre Essentiel — 250 000 FCFA / mois | Kolo Brand Studio","description":"Des réseaux sociaux réguliers, professionnels et pilotés pour vous. 20 publications par mois sur 2 à 3 réseaux, un calendrier validé avec vous, un reporting et un appel stratégique.","image":"https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"},
- {"path":"p/offre-croissance","title":"Offre Croissance — 400 000 FCFA / mois | Kolo Brand Studio","description":"Vos réseaux sociaux et vos publicités Meta, pilotés pour générer des demandes. Tout l’Essentiel, plus vos campagnes Meta Ads gérées et un suivi hebdomadaire des résultats.","image":"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"},
- {"path":"p/offre-sur-mesure","title":"Offre Sur mesure — Sur devis | Kolo Brand Studio","description":"Un accompagnement construit autour de vos objectifs, pas l’inverse. Services, volume de contenus, réseaux, budget publicitaire et durée définis avec vous.","image":"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"},
- {"path":"p/audit-digital-complet","title":"Audit digital complet — À partir de 50 000 FCFA | Kolo Brand Studio","description":"Sachez exactement ce qui freine votre présence en ligne, et quoi corriger en premier. Vos pages, vos concurrents, votre publicité, et des recommandations priorisées.","image":"https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"},
- {"path":"p/identite-de-marque","title":"Identité de marque — À partir de 200 000 FCFA | Kolo Brand Studio","description":"Une marque identifiable, cohérente et différenciante. Logo, couleurs et charte graphique : une identité qui inspire confiance au premier regard.","image":"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"},
- {"path":"p/strategie-de-marque","title":"Stratégie de marque sur 3 mois — À partir de 300 000 FCFA | Kolo Brand Studio","description":"Un positionnement clair, un message fort, un plan pour les 3 prochains mois : votre marque sait qui elle sert, ce qu’elle promet et comment le dire.","image":"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"},
- {"path":"p/site-vitrine","title":"Site vitrine professionnel — À partir de 400 000 FCFA | Kolo Brand Studio","description":"Un site qui transforme vos visiteurs en demandes de devis : rapide, lisible sur téléphone, avec un contact WhatsApp en un clic.","image":"https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1120&fm=jpg&q=70"},
- {"path":"p/packs-kolo","title":"Packs Kolo : identité, réseaux sociaux, site et publicité combinés | Kolo Brand Studio","description":"Pack Lancement, Visibilité, Conquête et Repositionnement : deux offres Kolo qui se complètent, un seul interlocuteur, un calendrier coordonné.","image":"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"},
- {"path":"p/votre-secteur","title":"Une stratégie de marque pour votre secteur — Kolo Brand Studio","description":"PME, start-up, hôtellerie, immobilier, commerce, santé, institutions, événementiel, industrie : un diagnostic adapté à votre secteur et un audit gratuit.","image":"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"},
- {"path":"p/le-regard-strategique","title":"Le Regard Stratégique — la lettre de Kolo Brand Studio","description":"Chaque mois, une analyse, une méthode et un cas concret pour rendre votre marque visible et rentable. Guide offert : les 7 erreurs de marque.","image":"https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"},
- {"path":"p/club-kolo","title":"Club Partenaires Kolo · Kolo Brand Studio","description":"Le programme de fidélité des clients de Kolo Brand Studio : des points sur chaque paiement, échangés contre des services pour votre marque.","image":"https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"},
- {"path":"p/recommander","title":"Programme Ambassadeurs · Kolo Brand Studio","description":"Recommandez une entreprise à Kolo Brand Studio : 50 points par recommandation, 300 points quand elle signe.","image":"https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1120&fm=jpg&q=70"},
- {"path":"p/votre-avis","title":"Votre avis · Kolo Brand Studio","description":"Donnez votre avis sur votre accompagnement avec Kolo Brand Studio et gagnez des points Contributeurs.","image":"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"},
- {"path":"reserver/audit-kolo","title":"Réserver votre audit de marque — Kolo Brand Studio","description":"Choisissez un créneau pour votre audit de marque, à Abidjan ou en visio.","image":"https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"}
+ {
+  "path": "p/kolo-liens",
+  "title": "Kolo Brand Studio — Votre marque, visible et rentable",
+  "description": "Toutes les offres de Kolo Brand Studio en un seul lien : audit gratuit, formules mensuelles, identité de marque, stratégie, site vitrine, packs et contact WhatsApp.",
+  "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/nos-offres",
+  "title": "Accompagnements de marque — Kolo Brand Studio",
+  "description": "Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.",
+  "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/audit-offert",
+  "title": "Audit de marque offert — Kolo Brand Studio",
+  "description": "Audit de marque et de présence en ligne offert aux 10 premières entreprises du mois, à Abidjan ou en visio.",
+  "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/test-de-marque",
+  "title": "Votre marque est-elle prête à vendre ? Le test en 2 minutes | Kolo Brand Studio",
+  "description": "5 questions sur votre image, vos réseaux, votre site et votre publicité. Vous recevez par e-mail la priorité à traiter en premier et la solution adaptée.",
+  "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/offre-essentiel",
+  "title": "Offre Essentiel — 250 000 FCFA / mois | Kolo Brand Studio",
+  "description": "Des réseaux sociaux réguliers, professionnels et pilotés pour vous. 20 publications par mois sur 2 à 3 réseaux, un calendrier validé avec vous, un reporting et un appel stratégique.",
+  "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/offre-croissance",
+  "title": "Offre Croissance — 400 000 FCFA / mois | Kolo Brand Studio",
+  "description": "Vos réseaux sociaux et vos publicités Meta, pilotés pour générer des demandes. Tout l’Essentiel, plus vos campagnes Meta Ads gérées et un suivi hebdomadaire des résultats.",
+  "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/offre-sur-mesure",
+  "title": "Offre Sur mesure — Sur devis | Kolo Brand Studio",
+  "description": "Un accompagnement construit autour de vos objectifs, pas l’inverse. Services, volume de contenus, réseaux, budget publicitaire et durée définis avec vous.",
+  "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/audit-digital-complet",
+  "title": "Audit digital complet — À partir de 50 000 FCFA | Kolo Brand Studio",
+  "description": "Sachez exactement ce qui freine votre présence en ligne, et quoi corriger en premier. Vos pages, vos concurrents, votre publicité, et des recommandations priorisées.",
+  "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/identite-de-marque",
+  "title": "Identité de marque — À partir de 200 000 FCFA | Kolo Brand Studio",
+  "description": "Une marque identifiable, cohérente et différenciante. Logo, couleurs et charte graphique : une identité qui inspire confiance au premier regard.",
+  "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/strategie-de-marque",
+  "title": "Stratégie de marque sur 3 mois — À partir de 300 000 FCFA | Kolo Brand Studio",
+  "description": "Un positionnement clair, un message fort, un plan pour les 3 prochains mois : votre marque sait qui elle sert, ce qu’elle promet et comment le dire.",
+  "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/site-vitrine",
+  "title": "Site vitrine professionnel — À partir de 400 000 FCFA | Kolo Brand Studio",
+  "description": "Un site qui transforme vos visiteurs en demandes de devis : rapide, lisible sur téléphone, avec un contact WhatsApp en un clic.",
+  "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/packs-kolo",
+  "title": "Packs Kolo : identité, réseaux sociaux, site et publicité combinés | Kolo Brand Studio",
+  "description": "Pack Lancement, Visibilité, Conquête et Repositionnement : deux offres Kolo qui se complètent, un seul interlocuteur, un calendrier coordonné.",
+  "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/votre-secteur",
+  "title": "Une stratégie de marque pour votre secteur — Kolo Brand Studio",
+  "description": "PME, start-up, hôtellerie, immobilier, commerce, santé, institutions, événementiel, industrie : un diagnostic adapté à votre secteur et un audit gratuit.",
+  "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/le-regard-strategique",
+  "title": "Le Regard Stratégique — la lettre de Kolo Brand Studio",
+  "description": "Chaque mois, une analyse, une méthode et un cas concret pour rendre votre marque visible et rentable. Guide offert : les 7 erreurs de marque.",
+  "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/club-kolo",
+  "title": "Club Partenaires Kolo · Kolo Brand Studio",
+  "description": "Le programme de fidélité des clients de Kolo Brand Studio : des points sur chaque paiement, échangés contre des services pour votre marque.",
+  "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/recommander",
+  "title": "Programme Ambassadeurs · Kolo Brand Studio",
+  "description": "Recommandez une entreprise à Kolo Brand Studio : 50 points par recommandation, 300 points quand elle signe.",
+  "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "p/votre-avis",
+  "title": "Votre avis · Kolo Brand Studio",
+  "description": "Donnez votre avis sur votre accompagnement avec Kolo Brand Studio et gagnez des points Contributeurs.",
+  "image": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1120&fm=jpg&q=70"
+ },
+ {
+  "path": "reserver/audit-kolo",
+  "title": "Réserver votre audit de marque — Kolo Brand Studio",
+  "description": "Choisissez un créneau pour votre audit de marque, à Abidjan ou en visio.",
+  "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1120&fm=jpg&q=70"
+ }
 ]
