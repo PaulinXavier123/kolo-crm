@@ -209,6 +209,8 @@ export async function adminRoutes(app: FastifyInstance) {
     const cat = CATALOG.find((c) => c.provider === provider); if (!cat) throw notFound('Connecteur');
     const b = z.object({ config: z.record(z.string(), z.string().max(4000)), monthly_cost_estimate: z.string().max(120).optional(), status: z.enum(['connected', 'disabled']).default('connected') }).parse(req.body);
     const prev = await one<any>('select config_encrypted from integrations where workspace_id=$1 and provider=$2', [ctx.workspaceId, provider]);
+    // Un gestionnaire de mots de passe peut remplir le champ de clé à la place de l'utilisateur : on refuse une clé Brevo mal formée.
+    if (provider.startsWith('brevo') && b.config.api_key && !/^xkeysib-[A-Za-z0-9-]{20,}$/.test(b.config.api_key.trim())) throw badRequest('Clé API Brevo invalide : elle doit commencer par xkeysib-. Laissez le champ vide pour garder la clé actuelle.');
     const merged = { ...(prev?.config_encrypted ? JSON.parse(decrypt(prev.config_encrypted)) : {}), ...Object.fromEntries(Object.entries(b.config).filter(([, v]) => v !== '')) };
     await q(`insert into integrations (workspace_id, provider, category, status, config_encrypted, monthly_cost_estimate) values ($1,$2,$3,$4,$5,$6)
       on conflict (workspace_id, provider) do update set status=excluded.status, config_encrypted=excluded.config_encrypted, monthly_cost_estimate=coalesce(excluded.monthly_cost_estimate, integrations.monthly_cost_estimate)`,
