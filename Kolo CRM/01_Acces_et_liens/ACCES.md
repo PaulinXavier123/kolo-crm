@@ -8,8 +8,9 @@ Aucun mot de passe ni aucune clé n'est enregistré dans ce dossier. Les clés (
 | Serveur du CRM (API) | https://mhucajlqxtjscztbzfuq.supabase.co/functions/v1/kolo |
 | Base de données et sauvegardes | Supabase, projet `mhucajlqxtjscztbzfuq` (https://supabase.com/dashboard) |
 | Code source | https://github.com/PaulinXavier123/kolo-crm |
-| Site Kolo Brand Studio | https://kolobrandstudio.netlify.app/ |
+| Site Kolo Brand Studio | https://kolobrandstudio.com/ |
 | WhatsApp Kolo | +225 07 49 62 32 33 · https://wa.me/2250749623233 |
+| E-mail professionnel | xavier.kadjo@kolobrandstudio.com (adresse de réponse de tous les e-mails du CRM) |
 | Réservation d'audit (30 min) | https://paulinxavier123.github.io/kolo-crm/reserver/audit-kolo/ |
 | Lien en bio | https://paulinxavier123.github.io/kolo-crm/p/kolo-liens/ |
 

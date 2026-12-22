@@ -55,7 +55,7 @@ export function emailLayout(inner: string, opts: { unsubscribeUrl?: string; pixe
 <table role="presentation" width="600" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;padding:32px"><tr><td>
 ${inner}
 </td></tr></table>
-<p style="font-family:Outfit,Arial,sans-serif;font-size:12px;color:#6B7280;margin:16px">${esc(opts.company ?? 'Kolo Brand Studio')} · Votre marque, visible et rentable.${opts.unsubscribeUrl ? ` <a href="${esc(opts.unsubscribeUrl)}" style="color:#6B7280">Se désinscrire</a>` : ''}</p>
+<p style="font-family:Outfit,Arial,sans-serif;font-size:12px;color:#6B7280;margin:16px">${esc(opts.company ?? 'Kolo Brand Studio')} · Votre marque, visible et rentable.${!opts.company || opts.company === 'Kolo Brand Studio' ? ` <a href="https://kolobrandstudio.com/" style="color:#6B7280">kolobrandstudio.com</a>` : ''}${opts.unsubscribeUrl ? ` <a href="${esc(opts.unsubscribeUrl)}" style="color:#6B7280">Se désinscrire</a>` : ''}</p>
 </td></tr></table>${opts.pixelUrl ? `<img src="${esc(opts.pixelUrl)}" width="1" height="1" alt="" style="display:none">` : ''}</body></html>`;
 }
 
@@ -115,5 +115,5 @@ export function landingHtml(p: any, apiBase: string, src?: string) {
 .card h3{margin:0 0 8px;font-size:20px}.card p{color:#374151;line-height:1.6}.card ul{padding-left:18px;line-height:1.7;color:#374151}.star{background:#E4E8F6;border-color:#0A0A0A}.badge{position:absolute;top:-12px;left:24px;background:#0A0A0A;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px}
 .price{font-size:26px;font-weight:600;color:#0A0A0A!important;margin:8px 0}.price small{font-size:14px;font-weight:400;color:#6B7280}.lead,.note{color:#374151;max-width:760px}.note{font-size:14px;margin-top:20px}
 details{border-bottom:1px solid #E4E8F6;padding:16px 0}summary{font-weight:600;cursor:pointer}.links{max-width:520px;display:grid;gap:12px;text-align:center}.cta{background:#DCEBE4;border-radius:24px;text-align:center}blockquote{font-size:20px;margin:0 0 8px}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}}</style></head><body>${blocks}
-<footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio · Votre marque, visible et rentable.</footer></body></html>`;
+<footer style="text-align:center;padding:32px;color:#6B7280;font-size:13px">Kolo Brand Studio · Votre marque, visible et rentable.<br><a href="mailto:xavier.kadjo@kolobrandstudio.com" style="color:#6B7280">xavier.kadjo@kolobrandstudio.com</a> · <a href="https://kolobrandstudio.com/" style="color:#6B7280">kolobrandstudio.com</a> · WhatsApp +225 07 49 62 32 33</footer></body></html>`;
 }

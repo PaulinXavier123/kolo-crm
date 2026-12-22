@@ -15,7 +15,9 @@ export async function sendEmail(workspaceId: string, m: EmailInput): Promise<Sen
     // Brevo refuse tout expéditeur non validé dans le compte : l'adresse validée configurée prime ;
     // l'adresse prévue par la campagne devient l'adresse de réponse.
     const sender = bcfg?.sender_email ? { name: m.fromName ?? bcfg.sender_name ?? from.name, email: bcfg.sender_email } : from;
-    const replyTo = bcfg?.sender_email && m.fromEmail && m.fromEmail.toLowerCase() !== bcfg.sender_email.toLowerCase() && !/no-?reply/i.test(m.fromEmail) ? { email: m.fromEmail } : undefined;
+    // Les réponses des prospects arrivent sur la boîte professionnelle de Kolo, même si l'expéditeur validé est une autre adresse.
+    const wanted = m.fromEmail && !/no-?reply/i.test(m.fromEmail) ? m.fromEmail : config.CONTACT_EMAIL;
+    const replyTo = wanted && wanted.toLowerCase() !== (bcfg?.sender_email ?? from.email).toLowerCase() ? { email: wanted } : undefined;
     const res = await fetchWithTimeout('https://api.brevo.com/v3/smtp/email', {
       method: 'POST', headers: { 'api-key': brevo, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ sender, replyTo, to: [{ email: m.to }], subject: m.subject, htmlContent: m.html, textContent: m.text, headers: m.headers }),
@@ -27,7 +29,7 @@ export async function sendEmail(workspaceId: string, m: EmailInput): Promise<Sen
   const smtp = (await providerConfig(workspaceId, 'smtp'))?.url ?? config.SMTP_URL;
   if (smtp) {
     const t = nodemailer.createTransport(smtp, { connectionTimeout: 8000, socketTimeout: 15000 } as any);
-    const info = await t.sendMail({ from: `${from.name} <${from.email}>`, to: m.to, subject: m.subject, html: m.html, text: m.text, headers: m.headers });
+    const info = await t.sendMail({ from: `${from.name} <${from.email}>`, replyTo: config.CONTACT_EMAIL || undefined, to: m.to, subject: m.subject, html: m.html, text: m.text, headers: m.headers });
     return { provider: 'smtp', messageId: info.messageId };
   }
   console.info(`[email:sandbox] → ${m.to} « ${m.subject} »`);

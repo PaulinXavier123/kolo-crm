@@ -1,5 +1,5 @@
 // Kit « offres » : une landing page, un formulaire, 5 e-mails et un scénario de relances par offre du site
-// kolobrandstudio.netlify.app (prix et conditions repris du site), un parcours par secteur, une page de liens
+// kolobrandstudio.com (prix et conditions repris du site), un parcours par secteur, une page de liens
 // pour les réseaux sociaux et des campagnes de promotion par offre. Importé par kit-automatisations.mjs.
 
 export function kitOffres(h) {

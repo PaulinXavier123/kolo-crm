@@ -355,7 +355,7 @@ function ReportPrint({ r, a, onClose }: { r: any; a: any; onClose: () => void })
       {s.leads?.bySource?.length > 0 && <Sec t="Provenance des demandes"><p>{s.leads.bySource.map((b: any) => `${LEAD_SOURCE[b.source] ?? b.source} : ${b.n}`).join(' · ')}</p></Sec>}
       {r.recommendations && <Sec t="Nos recommandations"><p className="whitespace-pre-line">{r.recommendations}</p></Sec>}
       {r.next_steps && <Sec t="Prochaines étapes"><p className="whitespace-pre-line">{r.next_steps}</p></Sec>}
-      <p className="mt-12 border-t border-line pt-4 text-sm">Kolo Brand Studio · Votre marque, visible et rentable.<span className="block text-muted">WhatsApp : +225 07 49 62 32 33 · kolobrandstudio.netlify.app</span></p>
+      <p className="mt-12 border-t border-line pt-4 text-sm">Kolo Brand Studio · Votre marque, visible et rentable.<span className="block text-muted">WhatsApp : +225 07 49 62 32 33 · xavier.kadjo@kolobrandstudio.com · kolobrandstudio.com</span></p>
     </div>
   </div>;
 }

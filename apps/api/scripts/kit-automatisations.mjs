@@ -6,7 +6,7 @@
 const APP = process.env.KIT_APP_URL ?? 'https://paulinxavier123.github.io/kolo-crm';
 const URL = {
   app: APP, audit: `${APP}/p/audit-offert/`, offres: `${APP}/p/nos-offres/`, lettre: `${APP}/p/le-regard-strategique/`,
-  rdv: `${APP}/reserver/audit-kolo/`, wa: 'https://wa.me/2250749623233', site: 'https://kolobrandstudio.netlify.app/',
+  rdv: `${APP}/reserver/audit-kolo/`, wa: 'https://wa.me/2250749623233', site: 'https://kolobrandstudio.com/',
 };
 const WA_TXT = 'Vous préférez WhatsApp ? Écrivez-nous au +225 07 49 62 32 33.';
 // Photos (banque Unsplash, licence libre) : à remplacer par les photos de Kolo dès qu'elles sont disponibles.
@@ -19,7 +19,7 @@ const URL_ = globalThis.URL;
 
 // ——— Blocs d'e-mail ———
 const hello = { type: 'heading', text: 'Bonjour {{contact.first_name|à vous}},' };
-const sign = [{ type: 'divider' }, { type: 'text', text: 'L’équipe Kolo Brand Studio\nVotre marque, visible et rentable.' }];
+const sign = [{ type: 'divider' }, { type: 'text', text: 'L’équipe Kolo Brand Studio\nVotre marque, visible et rentable.\nxavier.kadjo@kolobrandstudio.com · kolobrandstudio.com' }];
 const img = (k, alt) => ({ type: 'image', url: photo(P[k]), alt });
 const btn = (label, href) => ({ type: 'button', label, href });
 // Bouton vert #0D6B4E : réservé à l’action principale de conversion (la demande d’audit gratuit), selon le brand book.
@@ -257,7 +257,7 @@ for (const p of PAGES) out.push(`  insert into landing_pages (workspace_id, titl
 out.push(`  update landing_pages set blocks=${json(K.NOS_OFFRES)}, seo = seo || ${json({ description: 'Offres Essentiel (250 000 FCFA/mois), Croissance (400 000 FCFA/mois), Sur mesure, audit digital, identité de marque, stratégie de marque et site vitrine à Abidjan.' })}, updated_at=now() where slug='nos-offres' and blocks->0->>'title' = ${lit('Une marque visible et rentable, de la stratégie à l’exécution.')};`);
 // Mise à jour des e-mails, campagnes programmées et pages de la version 1 du kit (réécriture selon le brand book) :
 // seulement les éléments que personne n'a modifiés depuis (sujet et contenu encore identiques à la version 1).
-const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json', './kit-version-4.json', './kit-version-5.json', './kit-version-6.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
+const VERSIONS = ['./kit-version-1.json', './kit-version-2.json', './kit-version-3.json', './kit-version-4.json', './kit-version-5.json', './kit-version-6.json', './kit-version-7.json'].map((f) => JSON.parse(readFileSync(new URL_(f, import.meta.url), 'utf8')));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 for (const V of VERSIONS) {
   for (const t of TEMPLATES) {

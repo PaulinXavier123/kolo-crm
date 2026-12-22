@@ -26,6 +26,8 @@ const Env = z.object({
   // Fournisseurs (tous facultatifs : sans clé, le connecteur passe en mode « bac à sable » journalisé).
   SMTP_URL: z.string().optional(),
   MAIL_FROM: z.string().default('KOLO CRM <no-reply@kolobrandstudio.com>'),
+  // Adresse professionnelle de Kolo : adresse de réponse des e-mails envoyés aux prospects et clients.
+  CONTACT_EMAIL: z.string().email().default('xavier.kadjo@kolobrandstudio.com'),
   BREVO_API_KEY: z.string().optional(),
   TWILIO_ACCOUNT_SID: z.string().optional(),
   TWILIO_AUTH_TOKEN: z.string().optional(),
