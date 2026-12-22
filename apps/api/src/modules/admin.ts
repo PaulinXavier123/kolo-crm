@@ -221,7 +221,7 @@ export async function adminRoutes(app: FastifyInstance) {
   });
   app.post('/api/v1/integrations/:provider/test', { preHandler: requirePerm('integrations', 'update') }, async (req) => {
     const ctx = ctxOf(req); const provider = (req.params as any).provider;
-    let ok = true, error: string | null = null;
+    let ok = true, error: string | null = null, warning: string | null = null;
     try {
       const body = z.object({ to: z.string().max(200).optional() }).parse(req.body ?? {});
       if (['brevo_sms', 'orange_sms', 'twilio'].includes(provider)) {
@@ -254,7 +254,10 @@ export async function adminRoutes(app: FastifyInstance) {
       }
       if (provider === 'paypal') await paypalCheck(ctx.workspaceId);
       if (provider === 'meta_ads') { const accts = await listAdAccounts(ctx.workspaceId); if (!accts) throw new Error('Jeton Meta Ads absent.'); }
-      if (provider === 'brevo') await ensureBrevoWebhook(ctx.workspaceId);
+      // Le webhook de statistiques est un plus : son échec ne doit pas empêcher l'envoi du test.
+      if (provider === 'brevo') await ensureBrevoWebhook(ctx.workspaceId).catch((e) => { warning = /401|unauthori[sz]ed|key not found/i.test(String(e.message))
+        ? 'E-mail envoyé. Les statistiques de délivrance (webhook) n\'ont pas pu être activées : la clé API Brevo n\'a pas le droit de gérer les webhooks.'
+        : `E-mail envoyé. Statistiques de délivrance non activées : ${String(e.message).slice(0, 160)}`; });
       if (['brevo', 'smtp'].includes(provider)) {
         const r = await sendEmail(ctx.workspaceId, { to, subject: 'Test de connexion KOLO CRM', html: '<p>Bonjour,</p><p>Le connecteur e-mail de KOLO CRM fonctionne : vos campagnes et notifications partiront réellement.</p><p>— KOLO CRM</p>' });
         if (r.provider === 'sandbox') throw new Error('Aucun fournisseur e-mail actif : l\'envoi est resté en mode test.');
@@ -263,7 +266,7 @@ export async function adminRoutes(app: FastifyInstance) {
     } catch (e: any) { ok = false; error = String(e.message).slice(0, 300); }
     await q(`insert into integrations (workspace_id, provider, category, status, last_check_at, last_error) values ($1,$2,'—',$3,now(),$4)
       on conflict (workspace_id, provider) do update set last_check_at=now(), last_error=$4, status = case when $4 is null then integrations.status else 'error' end`, [ctx.workspaceId, provider, ok ? 'connected' : 'error', error]);
-    return { ok, error };
+    return { ok, error, warning };
   });
 
   // ——— Santé, supervision, sauvegardes ———
