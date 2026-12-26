@@ -1,7 +1,7 @@
-:HL["/kolo-crm/_next/static/css/882af423f4913e0f.css","style"]
+:HL["/kolo-crm/_next/static/css/3bfb0e88b1f65468.css","style"]
 5:[["children",{"s":"__PAGE__","h":160}]]
 4:[["children",{"s":{"n":"id","t":"d","k":"_","s":[]},"h":96,"c":"$Q5"}]]
 3:[["children",{"s":{"n":"resource","t":"d","k":"_","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"r","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"UFr2BQKtYmNbkF8G7pRFs","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"p-A_xAqG61u4eAjpmJoEo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
