@@ -6,7 +6,7 @@ import { dateTime } from '@/lib/format';
 import { Badge, Button, Card, Drawer, Input, Label, PageHeader, Skeleton, Tabs, useToast } from '@/components/ui';
 import { apiUrl, CROSS_SITE } from '@/lib/site';
 
-const TESTABLE = ['brevo', 'smtp', 'brevo_sms', 'orange_sms', 'twilio', 'whatsapp', 'anthropic', 'stripe', 'paypal'];
+const TESTABLE = ['brevo', 'smtp', 'brevo_sms', 'orange_sms', 'twilio', 'whatsapp', 'anthropic', 'stripe', 'paypal', 'buffer', 'facebook_page'];
 
 export default function Integrations() {
   const [tab, setTab] = useState('connectors'); const qc = useQueryClient(); const toast = useToast();

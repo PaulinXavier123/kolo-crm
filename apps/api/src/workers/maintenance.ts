@@ -22,6 +22,8 @@ export async function tick() {
   await q(`delete from idempotency_keys where created_at < now() - interval '2 days'`);
   await q(`delete from inbound_webhook_events where received_at < now() - interval '30 days'`);
   await q(`delete from web_vitals where created_at < now() - interval '90 days'`);
+  // Publications validées du calendrier éditorial, à l'heure prévue.
+  await import('../modules/social.js').then((m) => m.socialTick()).catch((e) => console.error('[social]', e.message));
 }
 export async function daily() {
   const b = await q<any>(`select workspace_id, id from contacts where birthday is not null and to_char(birthday,'MM-DD') = to_char(now(),'MM-DD') and archived_at is null`);

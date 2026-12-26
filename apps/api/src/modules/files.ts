@@ -9,7 +9,7 @@ import { badRequest, notFound } from '../lib/errors.js';
 import { audit } from '../lib/audit.js';
 
 // Validation des fichiers : liste blanche de types, vérification des « magic bytes », taille max 15 Mo, nom de stockage aléatoire.
-const ALLOWED: Record<string, (b: Buffer) => boolean> = {
+export const ALLOWED: Record<string, (b: Buffer) => boolean> = {
   'application/pdf': (b) => b.subarray(0, 4).toString() === '%PDF',
   'image/png': (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
   'image/jpeg': (b) => b[0] === 0xff && b[1] === 0xd8,
@@ -24,7 +24,7 @@ async function writeBlob(key: string, buf: Buffer) {
   const full = path.resolve(config.STORAGE_DIR, key);
   await fs.mkdir(path.dirname(full), { recursive: true }); await fs.writeFile(full, buf);
 }
-async function readBlob(key: string): Promise<Buffer> {
+export async function readBlob(key: string): Promise<Buffer> {
   if (config.STORAGE_DRIVER === 'postgres') {
     const r = await one<{ data: Buffer }>(`select data from file_blobs where storage_key=$1`, [key]);
     if (!r) throw notFound('Fichier');
