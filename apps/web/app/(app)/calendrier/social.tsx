@@ -46,9 +46,10 @@ export function Comptes({ canLink }: { canLink: boolean }) {
       {cand.isError && <p className="rounded-xl bg-rose p-3">{(cand.error as Error).message}</p>}
       {!cand.isFetching && cand.data && <>
         {cand.data.errors.map((e) => <p key={e} className="rounded-xl bg-rose p-3">{e}</p>)}
-        {!cand.data.configured.length && <div className="space-y-2 rounded-xl bg-lavande p-4"><p className="font-semibold">Aucun outil de publication n’est encore connecté.</p>
+        {open.network === 'facebook' && !list.length && !cand.data.errors.length && <EtapesFacebook brand={cand.data.brand} />}
+        {open.network !== 'facebook' && !cand.data.configured.includes('buffer') && <div className="space-y-2 rounded-xl bg-lavande p-4"><p className="font-semibold">Aucun outil de publication n’est encore connecté.</p>
           <ol className="list-decimal space-y-1 pl-5"><li>Créez un compte sur buffer.com et reliez-y le compte {open.label} de {cand.data.brand}.</li><li>Dans Buffer : Settings → API → créez une clé.</li><li>Collez cette clé dans <Link className="underline" href="/integrations/">Intégrations</Link>, ligne « Buffer ».</li><li>Revenez ici : le compte apparaîtra.</li></ol></div>}
-        {!!cand.data.configured.length && !list.length && !cand.data.errors.length && <p className="rounded-xl bg-mist p-3">Aucun compte {open.label} trouvé. Reliez-le dans Buffer, puis rouvrez cette fenêtre.</p>}
+        {open.network !== 'facebook' && cand.data.configured.includes('buffer') && !list.length && !cand.data.errors.length && <p className="rounded-xl bg-mist p-3">Aucun compte {open.label} trouvé. Reliez-le dans Buffer, puis rouvrez cette fenêtre.</p>}
         <ul className="space-y-3">{list.map((a) => { const k = `${a.route}:${a.externalId}`; const actuel = open.account?.externalId === a.externalId; return <li key={k} className="space-y-2 rounded-xl border border-line p-4">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="font-semibold">{a.name}</p><p className="break-all text-muted">{a.url ?? a.handle}</p><p className="text-xs text-muted">{a.route === 'buffer' ? 'Par Buffer' : 'Page Facebook en direct'}</p></div>{actuel && <Badge t="sauge">Utilisé</Badge>}</div>
           {a.blocked ? <p className="rounded-lg bg-rose px-3 py-2">{a.blocked}</p> : !a.brand && !actuel && <label className="flex items-start gap-2 rounded-lg bg-rose px-3 py-2"><input type="checkbox" className="mt-1" checked={autre === k} onChange={(e) => setAutre(e.target.checked ? k : null)} /><span>Ce compte ne porte pas le nom de {cand.data!.brand}. Je confirme que ce n’est pas un compte personnel.</span></label>}
@@ -58,6 +59,20 @@ export function Comptes({ canLink }: { canLink: boolean }) {
       </>}
     </div>}</Drawer>
   </Card>;
+}
+
+/** Facebook passe directement par Meta, avec l'application déjà utilisée pour WhatsApp. */
+function EtapesFacebook({ brand }: { brand: string }) {
+  return <div className="space-y-2 rounded-xl bg-lavande p-4"><p className="font-semibold">Relier la Page Facebook par Meta (gratuit)</p>
+    <ol className="list-decimal space-y-2 pl-5">
+      <li>Ouvrez <a className="underline" href="https://business.facebook.com/latest/settings/system_users" target="_blank" rel="noopener noreferrer">Meta Business → Paramètres → Utilisateurs système</a>, puis choisissez celui de WhatsApp.</li>
+      <li>Bouton « Attribuer des éléments » → Pages → {brand} → activez l’accès au contenu, puis enregistrez.</li>
+      <li>Bouton « Générer un jeton » → l’application de WhatsApp → expiration « Jamais ».</li>
+      <li>Cochez <b>pages_show_list</b>, <b>pages_read_engagement</b>, <b>pages_manage_posts</b> et <b>business_management</b>, puis copiez le jeton.</li>
+      <li>Dans <Link className="underline" href="/integrations/">Intégrations</Link>, ligne « Page Facebook en direct », collez le jeton, enregistrez puis testez.</li>
+      <li>Revenez ici et confirmez la Page.</li>
+    </ol>
+    <p className="text-muted">Ne changez pas le jeton de WhatsApp : celui-ci s’ajoute, il ne le remplace pas.</p></div>;
 }
 
 /** État de chaque réseau pour une publication, avec la marche à suivre en cas de souci. */
