@@ -8,8 +8,8 @@ const s=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,.1,160);s.background=ne
 const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.05).texture;s.environmentIntensity=.42;
 const he=new T.HemisphereLight('#ffffff','#e9d3d3',1.12);s.add(he);const so=new T.DirectionalLight('#fff1de',2.15);so.castShadow=true;so.shadow.mapSize.set(2048,2048);so.shadow.radius=5;so.shadow.bias=-.0004;so.shadow.normalBias=.03;so.shadow.camera.near=1;so.shadow.camera.far=70;s.add(so,so.target);
 const omb=new T.ShadowMaterial({color:'#3b2f4a',opacity:.24});const sol=new T.Mesh(new T.PlaneGeometry(300,300),omb);sol.rotation.x=-Math.PI/2;sol.position.y=.004;sol.receiveShadow=true;sol.renderOrder=2;s.add(sol);
-const base=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshBasicMaterial({fog:true,depthWrite:false}));base.rotation.x=-Math.PI/2;base.renderOrder=0;s.add(base);
-const dq=new T.Mesh(new T.CircleGeometry(1,96),new T.MeshBasicMaterial({fog:true,depthWrite:false}));dq.rotation.x=-Math.PI/2;dq.position.y=.002;dq.renderOrder=1;s.add(dq);
+const base=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshBasicMaterial({fog:true,depthWrite:false}));base.rotation.x=-Math.PI/2;base.renderOrder=-3;s.add(base);
+const dq=new T.Mesh(new T.CircleGeometry(1,96),new T.MeshBasicMaterial({fog:true,depthWrite:false}));dq.rotation.x=-Math.PI/2;dq.position.y=.002;dq.renderOrder=-2;s.add(dq);
 /* w('mot', n, phrase) : instant du n-ième emploi d'un mot */
 const plat=J.mots.flatMap(b=>b.m.map(m=>({m:m[0].toLowerCase().replace(/[^a-zàâéèêëîïôùûç’'-]/g,''),t:m[1],l:b.l})));
 const w=(m,l,n=0)=>{const x=plat.filter(p=>p.m===m&&(l===undefined||p.l===l))[n];if(!x)throw Error('mot absent '+m+' '+l+' '+n);return x.t};

@@ -1,0 +1,465 @@
+[
+ {
+  "l": 0,
+  "t": "Voici dix jus. Lequel choisissez-vous ?",
+  "prise": "E2",
+  "k": 0,
+  "i": "défi lancé au spectateur",
+  "reg": 4.5,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.24,
+  "mots": {
+   "dix": [
+    1.5,
+    1.08,
+    1.5
+   ],
+   "lequel": [
+    1.5,
+    1.08,
+    1.5
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 0,
+  "t": "Le moins cher ? C’est normal… ils se ressemblent tous !",
+  "prise": "D1",
+  "k": 1,
+  "i": "sourire en coin, puis évidence",
+  "reg": 5.2,
+  "fin": -2,
+  "relief": 1,
+  "tempo": 1.102,
+  "apres": 0.26,
+  "mots": {
+   "moins": [
+    1.5,
+    1.08,
+    1.5
+   ],
+   "ressemblent": [
+    1,
+    1.08,
+    1.5
+   ],
+   "tous": [
+    1,
+    1.12,
+    2
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 1,
+  "t": "Imaginez Yao !",
+  "prise": "E2",
+  "k": 2,
+  "i": "complice : on présente Yao",
+  "reg": 6,
+  "fin": -1,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.17,
+  "mots": {
+   "yao": [
+    1.5,
+    1.12,
+    1.5
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 1,
+  "t": "Son jus est excellent, et tous ceux qui le goûtent reviennent.",
+  "prise": "E2",
+  "k": 3,
+  "i": "fier de lui, chaleureux",
+  "reg": 5.6,
+  "fin": 1,
+  "relief": 1,
+  "tempo": 1.145,
+  "apres": 0.24,
+  "mots": {
+   "excellent": [
+    2,
+    1.12,
+    2
+   ],
+   "reviennent": [
+    1,
+    1.08,
+    1.5
+   ]
+  },
+  "db": 0.5
+ },
+ {
+  "l": 1,
+  "t": "Mais sur l’étagère… personne ne voit la différence.",
+  "prise": "E1",
+  "k": 4,
+  "i": "la déception, on descend",
+  "reg": 2.2,
+  "fin": -5,
+  "relief": 1,
+  "tempo": 1.06,
+  "apres": 0.24,
+  "mots": {
+   "personne": [
+    1.8,
+    1.12,
+    1.5
+   ]
+  },
+  "db": -0.3
+ },
+ {
+  "l": 1,
+  "t": "Alors on compare les prix… et c’est encore lui qui baisse le sien.",
+  "prise": "C1",
+  "k": 5,
+  "i": "on s'enfonce, un peu amer",
+  "reg": 2.6,
+  "fin": -6,
+  "relief": 1,
+  "tempo": 1.102,
+  "apres": 0.34,
+  "mots": {
+   "encore": [
+    1.2,
+    1.1,
+    1.5
+   ],
+   "baisse": [
+    -0.5,
+    1.1,
+    0.5
+   ]
+  },
+  "db": -0.4
+ },
+ {
+  "l": 2,
+  "t": "Ce qui bloque, ce n’est pas la qualité !",
+  "prise": "E2",
+  "k": 6,
+  "i": "révélation, ferme et proche",
+  "reg": 3.6,
+  "fin": -3,
+  "relief": 1,
+  "tempo": 1.039,
+  "apres": 0.24,
+  "mots": {
+   "bloque": [
+    1,
+    1.08,
+    1
+   ],
+   "pas": [
+    2.5,
+    1.12,
+    2.5
+   ]
+  },
+  "db": 0.8
+ },
+ {
+  "l": 2,
+  "t": "C’est qu’il n’a aucune place… dans la tête des gens.",
+  "prise": "E2",
+  "k": 7,
+  "i": "la vraie cause, posée et grave",
+  "reg": 1.2,
+  "fin": -6,
+  "relief": 1,
+  "tempo": 1.028,
+  "apres": 0.38,
+  "mots": {
+   "aucune": [
+    2,
+    1.14,
+    2
+   ],
+   "tête": [
+    0.8,
+    1.1,
+    1.5
+   ]
+  },
+  "db": -0.2
+ },
+ {
+  "l": 3,
+  "t": "Chez Kolo, on va lui trouver la sienne !",
+  "prise": "D1",
+  "k": 8,
+  "i": "on reprend la main, assuré",
+  "reg": 4.4,
+  "fin": -2,
+  "relief": 1,
+  "tempo": 1.06,
+  "apres": 0.26,
+  "mots": {
+   "kolo": [
+    1.5,
+    1.08,
+    2
+   ],
+   "sienne": [
+    0.8,
+    1.1,
+    1.5
+   ]
+  },
+  "db": 1
+ },
+ {
+  "l": 3,
+  "t": "D’abord, on regarde les places déjà prises.",
+  "prise": "C1",
+  "k": 9,
+  "i": "pédagogue",
+  "reg": 3.4,
+  "fin": -3,
+  "relief": 1,
+  "tempo": 1.102,
+  "apres": 0.2,
+  "mots": {
+   "déjà": [
+    1.5,
+    1.08,
+    1.5
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 3,
+  "t": "Ensuite, on cherche celle qui est libre, et qui compte vraiment pour ses clients.",
+  "prise": "E1",
+  "k": 10,
+  "i": "pédagogue, un cran au-dessus",
+  "reg": 4.3,
+  "fin": -3,
+  "relief": 1,
+  "tempo": 1.102,
+  "apres": 0.26,
+  "mots": {
+   "libre": [
+    2,
+    1.12,
+    2
+   ],
+   "vraiment": [
+    1.2,
+    1.08,
+    1.5
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 3,
+  "t": "Pour Yao, ce sera l’après-match !",
+  "prise": "D1",
+  "k": 11,
+  "i": "la trouvaille, on l'annonce",
+  "reg": 6,
+  "fin": 1,
+  "relief": 1,
+  "tempo": 1.039,
+  "apres": 0.28,
+  "mots": {
+   "l’après-match": [
+    1.5,
+    1.12,
+    2.5
+   ]
+  },
+  "db": 1
+ },
+ {
+  "l": 3,
+  "t": "Et enfin, tout le dit : le nom, l’étiquette, le message !",
+  "prise": "D2",
+  "k": 12,
+  "i": "ça s'emboîte, coup sur coup",
+  "reg": 5,
+  "fin": 2,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.32,
+  "mots": {
+   "tout": [
+    2,
+    1.12,
+    2
+   ],
+   "nom": [
+    0.5,
+    1.1,
+    1.5
+   ],
+   "l’étiquette": [
+    1,
+    1.06,
+    1.5
+   ],
+   "message": [
+    1.6,
+    1.1,
+    2
+   ]
+  },
+  "db": 0.6
+ },
+ {
+  "l": 4,
+  "t": "Résultat ?",
+  "prise": "E2",
+  "k": 13,
+  "i": "on tient en haleine",
+  "reg": 5,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 1.06,
+  "apres": 0.24,
+  "mots": {},
+  "db": 0
+ },
+ {
+  "l": 4,
+  "t": "Au bord du terrain, plus personne ne demande le moins cher…",
+  "prise": "D1",
+  "k": 14,
+  "i": "on installe la scène, presque confidentiel",
+  "reg": 3,
+  "fin": 1.5,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.22,
+  "mots": {
+   "personne": [
+    1.5,
+    1.1,
+    1.5
+   ]
+  },
+  "db": -0.4
+ },
+ {
+  "l": 4,
+  "t": "On demande : un Après-match, bien frais !",
+  "prise": "E2",
+  "k": 15,
+  "i": "la joie, c'est gagné",
+  "reg": 6.5,
+  "fin": -1,
+  "relief": 1,
+  "tempo": 1.06,
+  "apres": 0.36,
+  "mots": {
+   "après-match": [
+    2.2,
+    1.12,
+    2.5
+   ],
+   "frais": [
+    0.5,
+    1.1,
+    1.5
+   ]
+  },
+  "db": 1
+ },
+ {
+  "l": 5,
+  "t": "Et vous ?",
+  "prise": "E2",
+  "k": 16,
+  "i": "on s'adresse à la personne",
+  "reg": 4,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 1.007,
+  "apres": 0.28,
+  "mots": {},
+  "db": 0
+ },
+ {
+  "l": 5,
+  "t": "Face à vos concurrents, pourquoi c’est vous qu’on choisit ?",
+  "prise": "D2",
+  "k": 17,
+  "i": "on fait réfléchir, posé",
+  "reg": 3.2,
+  "fin": 5,
+  "relief": 1,
+  "tempo": 1.06,
+  "apres": 0.3,
+  "mots": {
+   "vous": [
+    1.8,
+    1.12,
+    2
+   ],
+   "pourquoi": [
+    1,
+    1.06,
+    1.5
+   ]
+  },
+  "db": 0
+ },
+ {
+  "l": 5,
+  "t": "Répondez en commentaire !",
+  "prise": "D1",
+  "k": 18,
+  "i": "invitation franche",
+  "reg": 6,
+  "fin": 1,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.24,
+  "mots": {
+   "commentaire": [
+    1,
+    1.05,
+    1.5
+   ]
+  },
+  "db": 0.8
+ },
+ {
+  "l": 5,
+  "t": "Et si la réponse n’est pas claire, cliquez sur le lien, on va trouver votre place ensemble.",
+  "prise": "D1",
+  "k": 19,
+  "i": "chaleureux, rassurant",
+  "reg": 3.3,
+  "fin": -4,
+  "relief": 1,
+  "tempo": 1.081,
+  "apres": 0.1,
+  "mots": {
+   "lien": [
+    1.5,
+    1.08,
+    2
+   ],
+   "ensemble": [
+    0.5,
+    1.12,
+    1
+   ]
+  },
+  "db": 0
+ }
+]

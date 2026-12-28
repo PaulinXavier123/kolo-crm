@@ -18,3 +18,11 @@ Contrôle : `monde/planche.sh <film> t1,t2,… sortie.jpg`. Montage : `monde/fin
 - Aucune superposition : chaque élément a son étage (en haut ce qui apparaît, en bas la boutique et le personnage). À vérifier sur planche avant le rendu.
 - Intonation dirigée phrase par phrase : `films/<film>/jeu.json` donne l'intention, la hauteur, la finale, le rythme, les mots appuyés et le silence qui suit.
   Ordre : enregistrer chaque phrase seule en plusieurs prises → `moteur/mots.py <dossier> <préfixe>` → choisir la prise la plus proche de l'intention → `moteur/jeu.py <film> <dossier> <préfixe>` → `moteur/temps.py <film>`.
+
+## Vidéo 2 « Positionnement » : vraies images dans la 3D
+Accord du client le 28/12/2026 : photos et vidéos libres dans toute la série.
+`kit.js` : `ecran` (vraie vidéo ou photo plein cadre, ouverture et sortie en cercle), `suite` (images d'une vidéo), `tuile` (photo encadrée), `bouteille`, `etiquette`, `ballon`, `epingle`, `coche`.
+Source : Adobe Stock, licences gratuites. Ne pas déposer les fichiers d'origine dans ce dépôt public, seulement le film fini.
+Photos : 119340108, 1575545555, 274875478, 356355346, 378276871, 415980526, 416688364, 463081835, 510258444, 576753445. Vidéos : 1183226644, 429105607, 521300166, 747885471 (boisson recolorée en bissap dans 429105607 et 521300166).
+Yao, « Bissap de Yao » et « Après-match » sont fictifs.
+Avant de choisir les prises de voix, vérifier que `mots-<préfixe>.json` dit bien le texte du script.
