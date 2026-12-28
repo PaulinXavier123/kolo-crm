@@ -1,1 +1,27 @@
-{"mois": "Vidéos des services", "publications": []}
+{
+ "mois": "Vidéos des services",
+ "publications": [
+  {
+   "n": 1,
+   "date": "29/12/2026",
+   "jour": "Mardi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants et entrepreneurs qui communiquent sans obtenir de clients",
+   "message": "Vendre la stratégie de marque sur 3 mois",
+   "hook": "Vous publiez. Vous payez de la pub. Et les clients ne viennent pas ?",
+   "cta": "Cliquer sur le lien et demander l'offre",
+   "legende": "Vous publiez. Vous payez de la pub. Et les clients ne viennent pas ?\n\nLe problème, ce n'est pas toujours votre logo. C'est souvent une marque qui parle à tout le monde, donc à personne. Résultat : on vous compare sur le prix.\n\nAvec la stratégie de marque de Kolo Brand Studio, nous répondons avec vous à trois questions :\n1. Qui servez-vous ?\n2. Que promettez-vous ?\n3. Comment le dire ?\n\nVous repartez avec un positionnement clair, un message fort et un plan d'action sur 3 mois. À partir de 300 000 FCFA, selon la complexité de votre projet.\n\nEn une phrase : quelle est la promesse de votre marque ?\n\n#StrategieDeMarque #Branding #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Stratégie de marque et demandes reçues",
+   "audit": false,
+   "page": "strategie-de-marque",
+   "pageNom": "Stratégie de marque",
+   "img": "calendrier/videos-services/01-strategie-de-marque.jpg",
+   "video": "calendrier/videos-services/01-strategie-de-marque.mp4",
+   "slides": 1,
+   "corrige": null
+  }
+ ]
+}
