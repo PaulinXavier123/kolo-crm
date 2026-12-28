@@ -66,6 +66,28 @@
    "video": "calendrier/videos-services/03-naming-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 4,
+   "date": "01/01/2027",
+   "jour": "Vendredi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants dont l'équipe ne présente pas l'entreprise de la même façon",
+   "message": "Une équipe qui improvise, c'est un client qui doute",
+   "hook": "Que fait votre entreprise ? Posez la question à quatre de vos collègues.",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Que fait votre entreprise ? Posez la question à quatre de vos collègues.\n\nVous risquez d'entendre quatre réponses. Le commercial parle de prix. Le technicien parle de machines. La comptable hésite. Et le patron raconte toute l'histoire. Au milieu, le client ne sait plus qui croire.\n\nPersonne ne ment. Chacun improvise, parce que rien n'a jamais été écrit.\n\nLa plateforme de marque pose ces fondations, sur une seule page :\n1. Pourquoi vous existez.\n2. Ce que vous promettez.\n3. Les valeurs que vous ne négociez jamais, et votre façon de parler.\n\nEt vous ? Si on posait la question à votre équipe demain, qu'est-ce qu'on entendrait ?\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#PlateformeDeMarque #Management #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Stratégie de marque et demandes reçues",
+   "audit": false,
+   "page": "strategie-de-marque",
+   "pageNom": "Stratégie de marque",
+   "img": "calendrier/videos-services/04-plateforme-de-marque-v1.jpg",
+   "video": "calendrier/videos-services/04-plateforme-de-marque-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
