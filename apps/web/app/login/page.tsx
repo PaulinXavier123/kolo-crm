@@ -28,14 +28,16 @@ function LoginForm() {
   const titles: Record<Step, string> = { password: 'Connexion', mfa: 'Vérification en deux étapes', 'otp-request': 'Recevoir un code', 'otp-verify': 'Saisir le code', forgot: 'Mot de passe oublié', reset: 'Nouveau mot de passe' };
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <section className="flex flex-col justify-between bg-ink p-8 text-white md:p-12">
-        <p className="text-lg font-semibold">KOLO CRM</p>
-        <div><h1 className="max-w-md text-3xl leading-tight md:text-4xl">Toutes vos relations clients. Un seul espace.</h1>
+      <section className="relative flex flex-col justify-between overflow-hidden bg-ink p-8 text-white md:p-12">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-clay/40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-16 size-80 rounded-full bg-sky/20 blur-3xl" />
+        <p className="relative flex items-center gap-3 text-lg font-semibold"><span className="grid size-10 place-items-center rounded-xl bg-white"><img src={appHref('/brand/kolo-logo.svg')} alt="" width={30} height={30} className="size-7" /></span>KOLO <span className="-ml-2 text-clay">CRM</span></p>
+        <div className="relative"><h1 className="max-w-md text-3xl leading-tight md:text-4xl">Toutes vos relations clients. Un seul espace.</h1>
           <p className="mt-4 max-w-md text-white/70">Contacts, ventes, campagnes, automatisations, service client et analyses : l’espace de pilotage de Kolo Brand Studio.</p></div>
-        <p className="text-sm text-white/50">Kolo Brand Studio — Votre marque, visible et rentable.</p>
+        <p className="relative text-sm text-white/50">Kolo Brand Studio — Votre marque, visible et rentable.</p>
       </section>
-      <section className="flex items-center justify-center p-6 md:p-12">
-        <form onSubmit={submit} className="w-full max-w-sm space-y-4" noValidate>
+      <section className="app-bg flex items-center justify-center p-6 md:p-12">
+        <form onSubmit={submit} className="card-shadow w-full max-w-sm space-y-4 rounded-[20px] border border-line bg-white p-6 md:p-8" noValidate>
           <h2 className="text-2xl">{titles[step]}</h2>
           {msg && <p className="rounded-xl bg-sauge px-4 py-3 text-sm">{msg}</p>}
           {err && <p role="alert" className="rounded-xl bg-rose px-4 py-3 text-sm text-danger">{err}</p>}

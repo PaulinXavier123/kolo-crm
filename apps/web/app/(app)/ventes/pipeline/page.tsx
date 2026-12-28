@@ -50,8 +50,8 @@ export default function PipelinePage() {
             const total = deals.reduce((a: number, d: any) => a + Number(d.value ?? 0), 0);
             return (
               <section key={s.id} onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (over !== s.id) setOver(s.id); }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(s, e)}
-                className={cx('flex w-72 shrink-0 flex-col rounded-[14px] p-3 transition-colors', over === s.id ? 'bg-lavande' : s.kind === 'won' ? 'bg-sauge/50' : s.kind === 'lost' ? 'bg-rose/50' : 'bg-mist')}>
-                <header className="mb-3 px-1"><div className="flex items-center justify-between"><h2 className="text-sm">{s.name}</h2><span className="text-xs text-muted">{deals.length}</span></div>
+                className={cx('flex w-72 shrink-0 flex-col rounded-[16px] border-t-4 p-3 transition-colors', s.kind === 'won' ? 'border-olive' : s.kind === 'lost' ? 'border-fig' : ['border-sky', 'border-heather', 'border-kraft', 'border-clay'][board.data.stages.indexOf(s) % 4], over === s.id ? 'bg-clay-soft' : s.kind === 'won' ? 'bg-sauge/60' : s.kind === 'lost' ? 'bg-rose/60' : 'bg-sand/80')}>
+                <header className="mb-3 px-1"><div className="flex items-center justify-between"><h2 className="text-sm">{s.name}</h2><span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-muted">{deals.length}</span></div>
                   <p className="text-xs text-muted">{money(total)} · {s.probability ?? 0} %</p></header>
                 <div className="flex min-h-24 flex-col gap-2">{deals.map((d: any) => (
                   <article key={d.id} draggable onDragStart={(e) => { e.dataTransfer.setData('text/plain', d.id); e.dataTransfer.effectAllowed = 'move'; setDrag(d.id); }} onDragEnd={() => setDrag(null)}
@@ -60,7 +60,7 @@ export default function PipelinePage() {
                     <p className="mt-1 text-xs text-muted">{d.company_name ?? '—'}</p>
                     <div className="mt-2 flex items-center justify-between text-xs"><strong>{money(d.value, d.currency)}</strong><span className="text-muted">{d.owner_name ?? ''}</span></div>
                     <select aria-label={`Déplacer « ${d.name} » vers une autre étape`} value="" onChange={(e) => { const st = board.data.stages.find((x: any) => x.id === e.target.value); if (st) move(d.id, st); }}
-                      className="mt-2 w-full rounded-lg border border-line bg-mist px-2 py-1 text-xs text-muted"><option value="">Déplacer vers…</option>{board.data.stages.filter((x: any) => x.id !== s.id).map((x: any) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+                      className="mt-2 w-full rounded-lg border border-line bg-cream px-2 py-1 text-xs text-muted"><option value="">Déplacer vers…</option>{board.data.stages.filter((x: any) => x.id !== s.id).map((x: any) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
                   </article>))}</div>
               </section>
             );

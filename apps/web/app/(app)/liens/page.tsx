@@ -55,7 +55,7 @@ export default function SharePage() {
     </Card>}
 
     <Card className="mb-6" title="1. Où allez-vous publier ?">
-      <div className="flex flex-wrap gap-2">{Object.entries(NET).map(([k, l]) => <button key={k} onClick={() => setNet(k)} className={`rounded-full px-4 py-1.5 text-sm ${net === k ? 'bg-ink text-white' : 'bg-mist hover:bg-lavande'}`}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{Object.entries(NET).map(([k, l]) => <button key={k} onClick={() => setNet(k)} className={`rounded-full px-4 py-1.5 text-sm ${net === k ? 'bg-clay text-white' : 'bg-mist hover:bg-lavande'}`}>{l}</button>)}</div>
       <p className="mt-3 text-sm text-muted">Les liens ci-dessous contiennent ce réseau : chaque demande reçue indiquera sur la fiche du contact le réseau d'où elle vient.</p>
       {bio && <div className="mt-4 rounded-xl bg-lavande p-4"><p className="text-sm font-semibold">Lien à mettre dans la bio de vos profils</p>
         <div className="mt-2 flex flex-wrap items-center gap-2"><code className="min-w-0 flex-1 break-all text-sm">{withSrc(bio.url, net)}</code>

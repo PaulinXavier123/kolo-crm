@@ -78,11 +78,11 @@ export default function ResourceList({ meta, title, base = {} }: { meta: Resourc
           : error ? <Empty title="Chargement impossible" text={(error as Error).message} />
           : !data?.data.length ? <Empty title={`Aucun élément`} text={q ? 'Aucun résultat pour cette recherche.' : 'Commencez par créer le premier élément.'} action={canCreate && <Button size="sm" onClick={() => setCreating(true)}>Créer</Button>} />
           : <div className="overflow-x-auto scroll-thin"><table className="w-full text-left text-sm">
-            <thead className="bg-mist text-[12px] uppercase tracking-wide text-muted"><tr>{meta.name === 'tasks' && <th className="w-10 px-4 py-3"><span className="sr-only">Terminée</span></th>}{cols.map((c) => (
+            <thead className="bg-sand/70 text-[12px] uppercase tracking-wide text-muted"><tr>{meta.name === 'tasks' && <th className="w-10 px-4 py-3"><span className="sr-only">Terminée</span></th>}{cols.map((c) => (
               <th key={c} className={cx('px-4 py-3 font-semibold', meta.sorts.includes(c) && 'cursor-pointer select-none hover:text-ink')} onClick={() => toggleSort(c)} aria-sort={sort.startsWith(c + ':') ? (sort.endsWith('asc') ? 'ascending' : 'descending') : undefined}>
                 {fieldLabel(c)}{sort.startsWith(c + ':') && (sort.endsWith('asc') ? ' ↑' : ' ↓')}</th>))}</tr></thead>
             <tbody className="divide-y divide-line">{data.data.map((r) => (
-              <tr key={r.id} className="cursor-pointer hover:bg-mist/60" onClick={() => router.push(href(r.id))}>
+              <tr key={r.id} className="cursor-pointer hover:bg-clay-soft/40" onClick={() => router.push(href(r.id))}>
                 {meta.name === 'tasks' && <td className="px-4 py-3"><TaskCheck task={r} compact invalidate={[meta.name]} /></td>}
                 {cols.map((c, i) => <td key={c} className={cx('max-w-[260px] truncate px-4 py-3', i === 0 && 'font-semibold')}>
                   {i === 0 ? <Link href={href(r.id)} onClick={(e) => e.stopPropagation()}>{c === 'first_name' ? `${r.first_name ?? ''} ${r.last_name ?? ''}`.trim() || r.email : <Cell name={c} type={fieldType(c)} row={r} />}</Link> : <Cell name={c} type={fieldType(c)} row={r} />}

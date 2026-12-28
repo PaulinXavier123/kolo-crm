@@ -72,11 +72,24 @@ export default function Dashboard() {
           <Select className="w-auto" value={days} onChange={(e) => setDays(Number(e.target.value))} aria-label="Période"><option value={7}>7 derniers jours</option><option value={30}>30 derniers jours</option><option value={90}>90 derniers jours</option><option value={365}>12 derniers mois</option></Select>
           {edit ? <><Button variant="ghost" onClick={() => { setLayout(null); setEdit(false); }}>Annuler</Button><Button onClick={save}>Enregistrer</Button></> : <Button variant="ghost" onClick={() => setEdit(true)}>Personnaliser</Button>}
         </>} />
-      {edit && <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-lavande p-3 text-sm"><span className="font-semibold">Ajouter un widget :</span>
+      <section className="relative mb-6 overflow-hidden rounded-[20px] bg-ink p-6 text-white md:p-8">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-clay/40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 right-40 size-56 rounded-full bg-sky/25 blur-3xl" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F4B9A2]">Kolo Brand Studio</p>
+            <p className="mt-2 text-xl leading-snug md:text-2xl">La stratégie donne la direction. La marque crée la différence. Le développement transforme le potentiel en opportunités.</p></div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/r/contacts" className="rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white hover:bg-clay-dark">Contacts</Link>
+            <Link href="/ventes/pipeline" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Pipeline</Link>
+            <Link href="/r/campaigns" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Campagnes</Link>
+          </div>
+        </div>
+      </section>
+      {edit && <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-clay-soft p-3 text-sm"><span className="font-semibold">Ajouter un widget :</span>
         {Object.entries(WIDGETS).filter(([k]) => !L.some((w) => w.widget === k)).map(([k, v]) => <Button key={k} size="sm" variant="ghost" onClick={() => setLayout([...L, { widget: k, size: v.size }])}>+ {v.label}</Button>)}</div>}
       {dash.isLoading ? <><CardsSkeleton n={8} /><div className="mt-4"><Skeleton className="h-56" /></div></> : (
         <div className="grid grid-cols-12 gap-4">{L.map((w, i) => (
-          <div key={w.widget} className={cx(span[w.size], 'relative', edit && 'rounded-[16px] ring-2 ring-lavande ring-offset-2')}>
+          <div key={w.widget} className={cx(span[w.size], 'relative', edit && 'rounded-[16px] ring-2 ring-clay/40 ring-offset-2 ring-offset-cream')}>
             {render(w.widget)}
             {edit && <div className="absolute right-2 top-2 flex gap-1 rounded-full bg-white p-1 text-xs shadow">
               <button className="px-1.5" onClick={() => move(i, -1)} aria-label="Monter">↑</button><button className="px-1.5" onClick={() => move(i, 1)} aria-label="Descendre">↓</button>

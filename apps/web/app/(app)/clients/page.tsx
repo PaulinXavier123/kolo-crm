@@ -45,7 +45,7 @@ export default function ClientsPage() {
     <Card>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-1">{FILTERS.map((f) => <button key={f.key} onClick={() => { setStatus(f.key); setPage(1); }}
-          className={cx('rounded-full px-3 py-1.5 text-sm', status === f.key ? 'bg-ink text-white' : 'bg-mist hover:bg-lavande')}>{f.label}</button>)}</div>
+          className={cx('rounded-full px-3 py-1.5 text-sm', status === f.key ? 'bg-clay text-white shadow-sm shadow-clay/30' : 'bg-white border border-line hover:bg-clay-soft')}>{f.label}</button>)}</div>
         <div className="ml-auto flex gap-2">
           <Input placeholder="Rechercher un client" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} className="w-56" aria-label="Rechercher un client" />
           <Select value={sort} onChange={(e) => setSort(e.target.value)} className="w-44" aria-label="Trier">
