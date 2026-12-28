@@ -1,4 +1,27 @@
 {
  "mois": "Vidéos des services",
- "publications": []
+ "publications": [
+  {
+   "n": 1,
+   "date": "29/12/2026",
+   "jour": "Mardi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants et entrepreneurs qui communiquent sans attirer de clients",
+   "message": "Votre message dit tout à tout le monde, donc personne ne se sent concerné",
+   "hook": "Pourquoi une belle boutique peut rester vide ?",
+   "cta": "Écrire sa phrase en commentaire, puis cliquer sur le lien",
+   "legende": "Imaginez Awa. Sa boutique est belle. Elle publie tous les jours, elle paie même de la publicité. Et pourtant, les gens passent sans s'arrêter.\n\nAlors elle baisse ses prix. Encore, et encore.\n\nLe blocage n'est pas son produit. C'est son message : « pas cher », « chic », « unique », « pour tous »… À force de tout dire à tout le monde, personne ne se sent concerné.\n\nAvec la stratégie de marque, Kolo Brand Studio remet les choses dans l'ordre :\n1. À qui parlez-vous vraiment ?\n2. Quelle promesse êtes-vous seul à pouvoir tenir ?\n3. Comment la dire partout, de la même façon ?\n\nÀ vous : votre marque, en une seule phrase, ça donne quoi ? Écrivez-la en commentaire.\n\nEt si vous la cherchez encore, trouvons-la ensemble.\n\n#StrategieDeMarque #Entrepreneuriat #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Commentaires, clics vers la page Stratégie de marque et demandes reçues",
+   "audit": false,
+   "page": "strategie-de-marque",
+   "pageNom": "Stratégie de marque",
+   "img": "calendrier/videos-services/01-strategie-de-marque-v2.jpg",
+   "video": "calendrier/videos-services/01-strategie-de-marque-v2.mp4",
+   "slides": 1,
+   "corrige": null
+  }
+ ]
 }
