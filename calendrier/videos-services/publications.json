@@ -22,6 +22,28 @@
    "video": "calendrier/videos-services/01-strategie-de-marque-v3.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 2,
+   "date": "30/12/2026",
+   "jour": "Mercredi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants et entrepreneurs comparés uniquement sur leurs prix",
+   "message": "Quand les offres se ressemblent, le client choisit le prix. Le positionnement lui donne une autre raison de choisir",
+   "hook": "Voici dix jus. Lequel choisissez-vous ?",
+   "cta": "Dire en commentaire pourquoi on vous choisit, puis cliquer sur le lien",
+   "legende": "Voici dix jus. Même bouteille, même étiquette. Lequel choisissez-vous ? Le moins cher, bien sûr.\n\nImaginez Yao. Son bissap est excellent, et tous ceux qui le goûtent reviennent. Mais sur l'étagère, personne ne voit la différence. Alors on compare les prix, et c'est encore lui qui baisse le sien.\n\nLe blocage n'est pas la qualité. C'est qu'il n'occupe aucune place dans la tête des gens.\n\nLe positionnement sert à cela. Chez Kolo Brand Studio, on procède en trois temps :\n1. Regarder les places déjà prises par les concurrents.\n2. Trouver celle qui est libre et qui compte vraiment pour vos clients.\n3. La dire partout : le nom, l'étiquette, le message.\n\nPour Yao, ce sera l'après-match. Au bord du terrain, on ne demande plus « le moins cher ». On demande « un Après-match, bien frais ».\n\nEt vous ? Face à vos concurrents, pourquoi c'est vous qu'on choisit ? Répondez en commentaire.\n\nSi la réponse n'est pas claire, trouvons votre place ensemble.\n\n#Positionnement #StrategieDeMarque #Entrepreneuriat #Abidjan #KoloBrandStudio",
+   "kpi": "Commentaires, clics vers la page Stratégie de marque et demandes reçues",
+   "audit": false,
+   "page": "strategie-de-marque",
+   "pageNom": "Stratégie de marque",
+   "img": "calendrier/videos-services/02-positionnement-v1.jpg",
+   "video": "calendrier/videos-services/02-positionnement-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
