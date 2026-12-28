@@ -1,45 +1,88 @@
 @import "tailwindcss";
 
-/* Palette chaude inspirée de Claude Code : terracotta, crème et brun-noir, avec des accents doux.
-   Les noms historiques (lavande, rose, sauge, mist) sont conservés pour ne rien casser dans les pages. */
+/* Charte du site kolobrandstudio.com : fond lavande, page blanche posée dessus, noir encre, vert Kolo.
+   Courbes et animations reprises du site (--out pour les apparitions, --pop pour les rebonds). */
 @theme {
-  --color-ink: #1F1E1D;
+  --color-ink: #17181C;
   --color-paper: #FFFFFF;
-  --color-cream: #FAF9F5;
-  --color-sand: #F0EEE6;
-  --color-clay: #D97757;
-  --color-clay-dark: #B95A39;
-  --color-clay-soft: #F8E6DD;
-  --color-olive: #788C5D;
-  --color-sky: #6A9BCC;
-  --color-fig: #C46686;
-  --color-kraft: #D4A27F;
-  --color-heather: #8E8BB8;
-  --color-lavande: #E7E6F3;
-  --color-rose: #F7E2E4;
-  --color-sauge: #E2EAD7;
-  --color-mist: #F0EEE6;
-  --color-line: #E6E2D6;
-  --color-muted: #6E6A60;
-  --color-danger: #B42318;
-  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius-card: 16px;
+  --color-fr: #F8F9FE;
+  --color-lavande: #E4E8F6;
+  --color-rose: #F1E5E9;
+  --color-sauge: #DCEBE4;
+  --color-green: #0D6B4E;
+  --color-green-dark: #0A5A41;
+  --color-mist: #EEF0F8;
+  --color-line: #E2E4EC;
+  --color-muted: #5C5D63;
+  --color-danger: #B3261E;
+  --font-sans: "Outfit", "Century Gothic", Avenir, ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 22px;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-pop: cubic-bezier(.34,1.5,.5,1);
 }
+:root { --out: cubic-bezier(.16,1,.3,1); --pop: cubic-bezier(.34,1.5,.5,1); }
 
 html { -webkit-text-size-adjust: 100%; }
-body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-cream); font-weight: 400; }
-h1, h2, h3, strong, th { font-weight: 600; }
-*:focus-visible { outline: 2px solid var(--color-clay); outline-offset: 2px; }
-::selection { background: var(--color-clay-soft); }
+body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-lavande); font-weight: 400; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, strong, th { font-weight: 600; letter-spacing: -.015em; }
+h1 { font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+*:focus-visible { outline: 3px solid var(--color-green); outline-offset: 2px; border-radius: 8px; }
+::selection { background: var(--color-green); color: var(--color-fr); }
 
-/* Fond de l'espace de travail : léger halo terracotta, sans image à télécharger. */
-.app-bg { background: radial-gradient(1200px 400px at 100% -10%, rgba(217,119,87,0.10), transparent 60%), radial-gradient(900px 300px at -10% 110%, rgba(106,155,204,0.08), transparent 60%), var(--color-cream); }
-.card-shadow { box-shadow: 0 1px 2px rgba(31,30,29,0.04), 0 4px 16px rgba(31,30,29,0.04); }
+/* Page blanche posée sur le fond lavande, comme le site. */
+.kpage { background: var(--color-fr); box-shadow: 0 34px 80px -30px rgba(23,24,28,.35); }
+.card-shadow { box-shadow: inset 0 0 0 1px var(--color-line); transition: box-shadow .7s var(--out), transform .7s var(--out); }
+.lift:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--color-line), 0 30px 50px -30px rgba(23,24,28,.45); }
+
+/* Apparitions au défilement : les blocs montent et s'affichent l'un après l'autre (classe posée par Shell). */
+.motion main .r { opacity: 0; transform: translateY(46px); transition: opacity .45s var(--out), transform .7s var(--out); }
+.motion main .r.on { opacity: 1; transform: none; transition: opacity .8s var(--out), transform 1.15s var(--out); transition-delay: calc(var(--d, 0) * .07s); }
+.motion main .r.on.lift:hover { transform: translateY(-6px); transition-delay: 0s; transition-duration: .6s; }
+
+/* Titres : chaque mot sort du bas avec une légère rotation. */
+.wr .w { display: inline-block; overflow: hidden; padding: .08em .04em .16em 0; margin: -.08em -.04em -.16em 0; vertical-align: top; }
+.wr .w > i { display: inline-block; font-style: normal; animation: wrd 1.05s var(--out) both; animation-delay: calc(var(--k) * .075s); transform-origin: 0 100%; }
+@keyframes wrd { from { transform: translateY(118%) rotate(7deg); } }
+
+/* Entrée de page, menus, fenêtres et notifications. */
+.page-in { animation: pin .8s var(--out) both; }
+@keyframes pin { from { opacity: 0; transform: translateY(24px); } }
+.navin { animation: navin .6s var(--out) both; animation-delay: calc(var(--d, 0) * .035s); }
+@keyframes navin { from { opacity: 0; transform: translateX(-18px); } }
+.pop-in { animation: dg .5s var(--out) both; transform-origin: top right; }
+@keyframes dg { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.drawer-in { animation: drw .7s var(--out) both; }
+@keyframes drw { from { transform: translateX(60px); opacity: 0; } }
+.fade-in { animation: fdi .4s var(--out) both; }
+@keyframes fdi { from { opacity: 0; } }
+.toast-in { animation: tst .7s var(--pop) both; }
+@keyframes tst { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+/* Pastille qui « bat », comme le bouton lecture du site. */
+.bat { animation: bat 2.4s var(--out) infinite; }
+@keyframes bat { 0% { box-shadow: 0 0 0 0 rgba(13,107,78,.55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(13,107,78,0); } }
+/* Éléments qui flottent doucement. */
+.flo { animation: flo var(--f, 6s) cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes flo { from { translate: 0 -6px; } to { translate: 0 7px; } }
+/* Bandeau défilant des services. */
+.marquee { display: inline-flex; animation: mq 38s linear infinite; will-change: transform; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.marquee span { font-weight: 800; letter-spacing: -.03em; padding-right: 1.1em; position: relative; }
+.marquee span::after { content: ""; position: absolute; right: .45em; top: .55em; width: .22em; height: .22em; border-radius: 50%; background: var(--color-ink); }
+/* Barres du graphique qui poussent. */
+.grow { transform-origin: 50% 100%; animation: grw 1.2s var(--out) both; animation-delay: calc(var(--d, 0) * .06s); }
+@keyframes grw { from { transform: scaleY(.08); } }
+/* Bouton à flèche dans un rond vert (repris du site). */
+.btn-av i { transition: transform .6s var(--pop); }
+.btn-av:hover i { transform: translateX(3px) rotate(-45deg); }
+/* Soulignement vert des liens de navigation. */
+.ul-g { position: relative; }
+.ul-g::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 16px; height: 3px; margin-left: -8px; border-radius: 3px; background: var(--color-green); transform: scaleX(0); transition: transform .5s var(--out); }
+.ul-g:hover::after, .ul-g[aria-current]::after { transform: none; }
 
 /* Squelettes de chargement (règle 1) */
-.skeleton { background: linear-gradient(90deg, #EFECE3 0%, #F7F5EF 50%, #EFECE3 100%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: 8px; }
+.skeleton { background: linear-gradient(90deg, #E9ECF5 0%, #F4F5FB 50%, #E9ECF5 100%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; border-radius: 8px; }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } *, *::before, *::after { transition: none !important; animation: none !important; } .motion main .r { opacity: 1; transform: none; } }
 
 .scroll-thin { scrollbar-width: thin; }
 

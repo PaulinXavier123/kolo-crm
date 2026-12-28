@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, qs } from '@/lib/api';
 import { dateTime, money, num, pct } from '@/lib/format';
 import { useMe } from '@/lib/hooks';
-import { Bars, Button, Card, CardsSkeleton, PageHeader, Select, Skeleton, Stat, cx, useToast } from '@/components/ui';
+import { Bars, Button, Card, CardsSkeleton, PageHeader, Select, Skeleton, Stat, WordReveal, cx, useToast } from '@/components/ui';
 
 type W = { widget: string; size: 's' | 'm' | 'l' };
 const WIDGETS: Record<string, { label: string; size: W['size'] }> = {
@@ -72,24 +72,26 @@ export default function Dashboard() {
           <Select className="w-auto" value={days} onChange={(e) => setDays(Number(e.target.value))} aria-label="Période"><option value={7}>7 derniers jours</option><option value={30}>30 derniers jours</option><option value={90}>90 derniers jours</option><option value={365}>12 derniers mois</option></Select>
           {edit ? <><Button variant="ghost" onClick={() => { setLayout(null); setEdit(false); }}>Annuler</Button><Button onClick={save}>Enregistrer</Button></> : <Button variant="ghost" onClick={() => setEdit(true)}>Personnaliser</Button>}
         </>} />
-      <section className="relative mb-6 overflow-hidden rounded-[20px] bg-ink p-6 text-white md:p-8">
-        <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-clay/40 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-24 right-40 size-56 rounded-full bg-sky/25 blur-3xl" />
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F4B9A2]">Kolo Brand Studio</p>
-            <p className="mt-2 text-xl leading-snug md:text-2xl">La stratégie donne la direction. La marque crée la différence. Le développement transforme le potentiel en opportunités.</p></div>
+      <section className="r relative mb-5 overflow-hidden rounded-[30px] bg-ink text-fr">
+        <div aria-hidden className="flo pointer-events-none absolute -right-20 -top-28 size-[380px] rounded-full bg-[radial-gradient(closest-side,rgba(228,232,246,.22),transparent)]" />
+        <div aria-hidden className="flo pointer-events-none absolute -bottom-32 left-1/3 size-[300px] rounded-full bg-[radial-gradient(closest-side,rgba(13,107,78,.45),transparent)] [--f:8s]" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6 p-6 md:p-9">
+          <div className="max-w-2xl"><p className="text-sm font-medium text-sauge">Kolo Brand Studio</p>
+            <p className="mt-2 text-[24px] font-extrabold leading-[1.1] tracking-[-0.03em] md:text-[34px]"><WordReveal text="La stratégie donne la direction. La marque crée la différence." /></p>
+            <p className="mt-3 max-w-xl text-[15px] text-fr/70">Le développement transforme le potentiel en opportunités.</p></div>
           <div className="flex flex-wrap gap-2">
-            <Link href="/r/contacts" className="rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white hover:bg-clay-dark">Contacts</Link>
-            <Link href="/ventes/pipeline" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Pipeline</Link>
-            <Link href="/r/campaigns" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Campagnes</Link>
+            <Link href="/r/contacts" className="btn-av inline-flex items-center gap-4 rounded-full bg-fr py-1.5 pl-6 pr-1.5 text-sm font-semibold text-ink transition-transform duration-500 ease-[var(--ease-out)] hover:-translate-y-0.5">Contacts<i className="grid size-9 place-items-center rounded-full bg-green text-fr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></Link>
+            <Link href="/ventes/pipeline" className="inline-flex h-12 items-center rounded-full px-5 text-sm font-semibold shadow-[inset_0_0_0_1.5px_rgba(248,249,254,.5)] transition-colors duration-300 hover:bg-fr hover:text-ink">Pipeline</Link>
+            <Link href="/r/campaigns" className="inline-flex h-12 items-center rounded-full px-5 text-sm font-semibold shadow-[inset_0_0_0_1.5px_rgba(248,249,254,.5)] transition-colors duration-300 hover:bg-fr hover:text-ink">Campagnes</Link>
           </div>
         </div>
+        <div aria-hidden className="relative overflow-hidden whitespace-nowrap bg-lavande py-3 text-[18px] text-ink md:text-[22px]"><div className="marquee">{[0, 1].map((k) => <span key={k} className="contents">{['Stratégie', 'Marque', 'Marketing', 'Développement des affaires', 'Contenus', 'Publicité', 'Prospection', 'Fidélisation'].map((w) => <span key={w + k}>{w}</span>)}</span>)}</div></div>
       </section>
-      {edit && <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl bg-clay-soft p-3 text-sm"><span className="font-semibold">Ajouter un widget :</span>
+      {edit && <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[20px] bg-lavande p-3 text-sm"><span className="font-semibold">Ajouter un widget :</span>
         {Object.entries(WIDGETS).filter(([k]) => !L.some((w) => w.widget === k)).map(([k, v]) => <Button key={k} size="sm" variant="ghost" onClick={() => setLayout([...L, { widget: k, size: v.size }])}>+ {v.label}</Button>)}</div>}
       {dash.isLoading ? <><CardsSkeleton n={8} /><div className="mt-4"><Skeleton className="h-56" /></div></> : (
         <div className="grid grid-cols-12 gap-4">{L.map((w, i) => (
-          <div key={w.widget} className={cx(span[w.size], 'relative', edit && 'rounded-[16px] ring-2 ring-clay/40 ring-offset-2 ring-offset-cream')}>
+          <div key={w.widget} className={cx(span[w.size], 'relative', edit && 'rounded-[16px] ring-2 ring-green/40 ring-offset-2 ring-offset-fr')}>
             {render(w.widget)}
             {edit && <div className="absolute right-2 top-2 flex gap-1 rounded-full bg-white p-1 text-xs shadow">
               <button className="px-1.5" onClick={() => move(i, -1)} aria-label="Monter">↑</button><button className="px-1.5" onClick={() => move(i, 1)} aria-label="Descendre">↓</button>
