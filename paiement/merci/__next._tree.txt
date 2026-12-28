@@ -1,5 +1,5 @@
-:HL["/kolo-crm/_next/static/css/09e3d797fbb1a988.css","style"]
+:HL["/kolo-crm/_next/static/css/f15e3b7ae77c3635.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"merci","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"paiement","h":96,"c":"$Q2"}]]
-0:{"b":"3O16Lz6IOWjL3xDAQa28U","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"X51htgxgGdDggCGKYzu6G","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
