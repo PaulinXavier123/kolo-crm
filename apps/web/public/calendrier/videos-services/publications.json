@@ -88,6 +88,28 @@
    "video": "calendrier/videos-services/04-plateforme-de-marque-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 5,
+   "date": "02/01/2027",
+   "jour": "Samedi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises dont chaque support change de style",
+   "message": "Être vu sans être reconnu coûte cher",
+   "hook": "Un flacon vert. Une affiche rose. Une page bleue. Combien d'entreprises voyez-vous ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Un flacon vert. Une affiche rose. Une page bleue. Combien d'entreprises voyez-vous ?\n\nUne seule. Celle d'Adjoua, qui fabrique du beurre de karité. Hier, une cliente a vu son affiche. Aujourd'hui, elle passe devant ses produits et ne les reconnaît pas.\n\nÀ chaque nouvelle image, Adjoua redevient une inconnue. Elle paie pour être vue, jamais pour être reconnue.\n\nUne identité visuelle part de ce qui vous rend unique :\n1. Une forme à vous.\n2. Des couleurs qui ont un sens.\n3. Une écriture et un style de photo, partout les mêmes.\n\nEt vous ? Si on cachait votre logo, est-ce qu'on vous reconnaîtrait encore ? Si la réponse est non, chaque publicité repart de zéro.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#IdentiteVisuelle #Branding #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Identité de marque et demandes reçues",
+   "audit": false,
+   "page": "identite-de-marque",
+   "pageNom": "Identité de marque",
+   "img": "calendrier/videos-services/05-identite-visuelle-v1.jpg",
+   "video": "calendrier/videos-services/05-identite-visuelle-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
