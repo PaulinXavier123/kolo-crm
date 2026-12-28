@@ -19,8 +19,10 @@ const LIMITS: Record<Network, { text: number; images: number }> = { facebook: { 
 const WHATSAPP = '2250749623233';
 const LATE_HOURS = 6;         // au-delà, une publication en retard n'est plus envoyée d'office
 const MAX_ATTEMPTS = 5;
+const MAX_VIDEO = 95 * 1024 * 1024; // au-delà de 100 Mo, Buffer impose un envoi en plusieurs morceaux
+const SERIE = 'videos-services';     // une vidéo par service : la liste s'allonge au fil de la production
 
-type Img = { kind: 'url'; path: string } | { kind: 'file'; id: string; key: string; name: string; mime: string };
+type Img = { kind: 'url'; path: string } | { kind: 'video'; path: string; poster: string } | { kind: 'file'; id: string; key: string; name: string; mime: string };
 
 /** Date « 02/01/2027 » et heure « 18h30 » d'Abidjan (UTC toute l'année). */
 export function abidjan(date: string, heure: string): Date {
@@ -59,22 +61,22 @@ export function problem(p: { caption: string; page: string | null; audit: boolea
   return null;
 }
 
-const MOIS = z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/);
+const MOIS = z.string().regex(/^(20\d{2}-(0[1-9]|1[0-2])|videos-services)$/);
 const calSchema = z.object({ publications: z.array(z.object({ n: z.number().int(), date: z.string(), heure: z.string(), plateformes: z.string(), hook: z.string().max(500), legende: z.string().max(5000),
-  page: z.string().max(200).nullish(), audit: z.boolean().default(false), img: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+$/), slides: z.number().int().min(1).max(20).nullish() })).max(200) });
+  page: z.string().max(200).nullish(), audit: z.boolean().default(false), img: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+$/), video: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+\.mp4$/).nullish(), slides: z.number().int().min(1).max(20).nullish() })).max(200) });
 
 /** Reprend un mois du calendrier publié avec l'interface. Sans effet sur les publications déjà reprises. */
 async function importMonth(ws: string, mois: string) {
   const source = `calendrier:${mois}`;
   const n = await one<{ n: number }>('select count(*)::int as n from social_posts where workspace_id=$1 and source=$2', [ws, source]);
-  if (n?.n) return;
+  if (n?.n && mois !== SERIE) return;
   const res = await fetchWithTimeout(`${config.APP_URL}/calendrier/${mois}/publications.json`, {}, 15_000);
   if (!res.ok) throw notFound('Calendrier de ce mois');
   const cal = calSchema.parse(await res.json());
   for (const p of cal.publications)
     await q(`insert into social_posts (workspace_id, source, source_ref, scheduled_at, title, caption, page, audit, networks, images, images_expected)
       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) on conflict (workspace_id, source, source_ref) do nothing`,
-      [ws, source, String(p.n), abidjan(p.date, p.heure), p.hook, p.legende, p.page ?? null, p.audit, parseNetworks(p.plateformes), JSON.stringify([{ kind: 'url', path: p.img }]), p.slides ?? 1]);
+      [ws, source, String(p.n), abidjan(p.date, p.heure), p.hook, p.legende, p.page ?? null, p.audit, parseNetworks(p.plateformes), JSON.stringify([p.video ? { kind: 'video', path: p.video, poster: p.img } : { kind: 'url', path: p.img }]), p.slides ?? 1]);
 }
 
 const accountsOf = async (ws: string) => new Map((await q<any>('select * from social_accounts where workspace_id=$1', [ws])).map((a) => [a.network as Network, a]));
@@ -86,7 +88,7 @@ async function view(ws: string, posts: any[]) {
   return posts.map((p) => {
     const t = targets.filter((x) => x.post_id === p.id);
     return { id: p.id, ref: p.source_ref, scheduledAt: p.scheduled_at, title: p.title, caption: p.caption, networks: p.networks, imagesExpected: p.images_expected, manualDone: p.manual_done,
-      images: p.images.map((i: Img, n: number) => (i.kind === 'url' ? { kind: 'url', path: i.path } : { kind: 'file', n })),
+      images: p.images.map((i: Img, n: number) => (i.kind === 'file' ? { kind: 'file', n } : i)),
       targets: t.map(({ post_id: _, ...x }) => x),
       texts: Object.fromEntries((p.networks as Network[]).map((n) => [n, socialText(p, n)])),
       problems: Object.fromEntries((p.networks as Network[]).filter((n) => !t.some((x) => x.network === n)).map((n) => [n, problem(p, n, accounts.has(n))])) };
@@ -151,6 +153,7 @@ export async function socialRoutes(app: FastifyInstance) {
   // Images du carrousel, une par requête. reset=1 (première image) remplace les précédentes.
   app.post('/api/v1/social/posts/:id/images', { preHandler: requirePerm('marketing', 'update') }, async (req) => {
     const ctx = ctxOf(req); const p = await loadPost(ctx.workspaceId, (req.params as any).id); await assertEditable(p.id);
+    if (p.images.some((i: Img) => i.kind === 'video')) throw badRequest('Cette publication est une vidéo : ses images ne se remplacent pas ici.');
     const f = await (req as any).file(); if (!f) throw badRequest('Image manquante');
     const buf: Buffer = await f.toBuffer();
     if (f.mimetype !== 'image/jpeg' || !ALLOWED['image/jpeg'](buf)) throw badRequest('L’image doit être au format JPEG.');
@@ -213,9 +216,14 @@ export async function socialRoutes(app: FastifyInstance) {
 async function loadImages(images: Img[]): Promise<SocialImage[]> {
   return Promise.all(images.map(async (i, n) => {
     if (i.kind === 'file') return { name: `image-${n + 1}.jpg`, mime: i.mime, data: await readBlob(i.key) };
-    const res = await fetchWithTimeout(`${config.APP_URL}/${i.path}`, {}, 20_000).catch(() => null);
-    if (!res?.ok) throw new SocialError('Le visuel n’a pas pu être lu.', 'retry');
+    const res = await fetchWithTimeout(`${config.APP_URL}/${i.path}`, {}, i.kind === 'video' ? 60_000 : 20_000).catch(() => null);
+    if (!res?.ok) throw new SocialError(i.kind === 'video' ? 'La vidéo n’a pas pu être lue.' : 'Le visuel n’a pas pu être lu.', 'retry');
+    if (Number(res.headers.get('content-length') ?? 0) > MAX_VIDEO) throw new SocialError('Fichier trop lourd : 95 Mo au maximum.', 'final');
     const data = Buffer.from(await res.arrayBuffer());
+    if (i.kind === 'video') {
+      if (data.subarray(4, 8).toString('latin1') !== 'ftyp') throw new SocialError('La vidéo n’est pas un fichier MP4.', 'final');
+      return { name: 'video.mp4', mime: 'video/mp4', data };
+    }
     if (!ALLOWED['image/jpeg'](data)) throw new SocialError('Le visuel n’est pas un fichier JPEG.', 'final');
     return { name: `image-${n + 1}.jpg`, mime: 'image/jpeg', data };
   }));

@@ -11,6 +11,7 @@ import { metaError } from './whatsapp.js';
 const dev = config.NODE_ENV !== 'production';
 const BUFFER = (dev && ENV.BUFFER_API_BASE) || 'https://api.buffer.com';
 const BUFFER_UPLOADS = (dev && ENV.BUFFER_UPLOADS_BASE) || 'https://uploads.buffer.com';
+export const isVideo = (i: { mime: string }) => i.mime.startsWith('video/');
 const GRAPH = (dev && ENV.META_GRAPH_BASE) || 'https://graph.facebook.com/v24.0';
 
 export const NETWORKS = ['facebook', 'instagram', 'linkedin', 'tiktok'] as const;
@@ -80,21 +81,21 @@ async function bufferUpload(key: string, orgId: string, img: SocialImage): Promi
   let res: Response, text: string;
   try {
     res = await fetchWithTimeout(`${BUFFER_UPLOADS}/uploads`, { method: 'POST', body: new Uint8Array(img.data), headers: { authorization: `Bearer ${key}`, 'tus-resumable': '1.0.0', 'content-type': 'application/offset+octet-stream',
-      'upload-length': String(img.data.length), 'upload-metadata': `filename ${b64(img.name)},organizationId ${b64(orgId)}` } }, 45_000);
+      'upload-length': String(img.data.length), 'upload-metadata': `filename ${b64(img.name)},organizationId ${b64(orgId)}` } }, isVideo(img) ? 90_000 : 45_000);
     text = await res.text();
-  } catch { throw new SocialError('L’envoi de l’image à Buffer a échoué.', 'retry'); }
+  } catch { throw new SocialError('L’envoi du fichier à Buffer a échoué.', 'retry'); }
   if (res.status === 403) throw new SocialError('La clé Buffer n’a pas le droit d’envoyer des images : créez une nouvelle clé en cochant « assets ».', 'final');
   if (res.status === 401) throw new SocialError('Clé Buffer refusée ou expirée : créez une nouvelle clé dans Buffer puis collez-la dans Intégrations.', 'final');
-  if (!res.ok) throw new SocialError(`Buffer a refusé l’image ${img.name} (${res.status}).`, res.status === 429 || res.status >= 500 ? 'retry' : 'final');
+  if (!res.ok) throw new SocialError(`Buffer a refusé le fichier ${img.name} (${res.status}).`, res.status === 429 || res.status >= 500 ? 'retry' : 'final');
   let j: any; try { j = JSON.parse(text); } catch { j = null; }
-  if (!j?.id || (j.status && j.status !== 'ready')) throw new SocialError('Buffer n’a pas confirmé la réception de l’image.', 'retry');
+  if (!j?.id || (j.status && j.status !== 'ready')) throw new SocialError('Buffer n’a pas confirmé la réception du fichier.', 'retry');
   return j.id;
 }
 
-/** Réglages propres à chaque réseau. TikTok exige de signaler qu'un contenu fait la promotion de sa propre entreprise. */
-export function bufferMetadata(network: Network, title: string): Record<string, unknown> | undefined {
-  if (network === 'instagram') return { instagram: { type: 'post', shouldShareToFeed: true } };
-  if (network === 'facebook') return { facebook: { type: 'post' } };
+/** Réglages propres à chaque réseau. Une vidéo seule est toujours un Reel sur Instagram, et sur Facebook quand elle est verticale. TikTok exige de signaler qu'un contenu fait la promotion de sa propre entreprise. */
+export function bufferMetadata(network: Network, title: string, video = false): Record<string, unknown> | undefined {
+  if (network === 'instagram') return { instagram: { type: video ? 'reel' : 'post', shouldShareToFeed: true } };
+  if (network === 'facebook') return { facebook: { type: video ? 'reel' : 'post' } };
   if (network === 'tiktok') return { tiktok: { title: cut(title, 90), isBrandOrganic: true } };
   return undefined;
 }
@@ -110,8 +111,8 @@ async function sendBuffer(ws: string, a: SocialAccount, title: string, text: str
   const why = blockedReason(channel.service, channel.type, channel); if (why) throw new SocialError(why, 'final');
   let ids = cache?.orgId === org && cache.ids.length === images.length ? cache.ids : null;
   if (!ids) { ids = []; for (const i of images) ids.push(await bufferUpload(key, org, i)); await saveCache({ orgId: org, ids }); }
-  const { createPost: r } = await buffer(key, CREATE, { input: { channelId: a.externalId, text, schedulingType: 'automatic', mode: 'shareNow', metadata: bufferMetadata(a.network, title),
-    assets: ids.map((id) => ({ image: { id, metadata: { altText: cut(title, 200) } } })) } }, true);
+  const { createPost: r } = await buffer(key, CREATE, { input: { channelId: a.externalId, text, schedulingType: 'automatic', mode: 'shareNow', metadata: bufferMetadata(a.network, title, images.some(isVideo)),
+    assets: ids.map((id, n) => (isVideo(images[n]) ? { video: { id } } : { image: { id, metadata: { altText: cut(title, 200) } } })) } }, true);
   if (!r?.post?.id) {
     // Une image expirée chez Buffer (7 jours sans utilisation) est renvoyée au prochain essai.
     if (/\bAsset\b.*(not found|failed|processing)/i.test(r?.message ?? '')) { await saveCache(null); throw new SocialError(`Buffer : ${r.message}`, 'retry'); }
@@ -179,5 +180,7 @@ export async function listAccounts(ws: string, route: Route): Promise<SocialAcco
 }
 export async function sendSocial(ws: string, a: SocialAccount, title: string, text: string, images: SocialImage[], cache: MediaCache, saveCache: (c: MediaCache) => Promise<void>) {
   if (!images.length) throw new SocialError('Aucune image à publier.', 'final');
+  if (images.some(isVideo) && images.length > 1) throw new SocialError('Une vidéo se publie seule.', 'final');
+  if (images.some(isVideo) && a.route !== 'buffer') throw new SocialError('Les vidéos passent par Buffer : choisissez le compte Buffer pour ce réseau.', 'final');
   return a.route === 'buffer' ? sendBuffer(ws, a, title, text, images, cache, saveCache) : sendFacebook(ws, a, text, images);
 }

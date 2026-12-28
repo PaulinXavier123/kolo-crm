@@ -8,10 +8,10 @@ import { Badge, Button, Card, CardsSkeleton, Drawer, PageHeader, Select, Stat, u
 import { Comptes, Etats, LABEL, pretes, useRun, Validation, type SocialPost } from './social';
 
 type Post = { n: number; date: string; jour: string; heure: string; format: string; plateformes: string; etape: string; cible: string; message: string; hook: string;
-  cta: string; legende: string; kpi: string; audit: boolean; page: string; pageNom: string; img: string; slides: number; corrige: string | null };
+  cta: string; legende: string; kpi: string; audit: boolean; page: string; pageNom: string; img: string; video?: string | null; slides: number; corrige: string | null };
 type Cal = { mois: string; publications: Post[] };
 
-const MOIS = [{ key: '2027-01', label: 'Janvier 2027' }];
+const MOIS = [{ key: '2027-01', label: 'Janvier 2027' }, { key: 'videos-services', label: 'Vidéos des services' }];
 const NET: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', tiktok: 'TikTok', whatsapp: 'Statut WhatsApp' };
 const WA = '2250749623233';
 // Les réseaux où le lien est cliquable dans la légende ; ailleurs on renvoie au lien en bio.
@@ -86,11 +86,11 @@ export default function CalendrierPage() {
       <p className="mt-3 text-xs text-muted">Les liens copiés portent la mention du réseau choisi : les demandes reçues apparaissent ensuite avec leur source dans « Liens & partage ».</p>
     </Card>
 
-    {posts.length === 0 && <Card><p className="text-sm">Aucune publication pour ce filtre. Choisissez « Tout le mois » pour tout revoir.</p></Card>}
+    {posts.length === 0 && <Card><p className="text-sm">{all.length === 0 ? 'Aucune vidéo n’est encore prête. Elles apparaîtront ici, une par service.' : <>Aucune publication pour ce filtre. Choisissez « Tout le mois » pour tout revoir.</>}</p></Card>}
     <div className="space-y-4">
       {posts.map((p) => { const s = etat.get(p.n); const reste = !!s && Object.keys(s.problems).length > 0; return <Card key={p.n}>
         <div className="flex flex-col gap-4 md:flex-row">
-          <img src={`${BASE}/${p.img}`} alt={p.hook} loading="lazy" width={220} height={220} className="h-auto w-full rounded-xl object-cover md:w-[220px] md:self-start" />
+          {p.video ? <video controls playsInline preload="none" poster={`${BASE}/${p.img}`} src={`${BASE}/${p.video}`} aria-label={p.hook} className="mx-auto w-full max-w-[260px] rounded-xl bg-ink md:mx-0 md:w-[220px] md:self-start" /> : <img src={`${BASE}/${p.img}`} alt={p.hook} loading="lazy" width={220} height={220} className="h-auto w-full rounded-xl object-cover md:w-[220px] md:self-start" />}
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <strong>{p.jour} {p.date} · {p.heure}</strong><Badge>{p.format}</Badge><Badge>{p.etape}</Badge>
@@ -109,7 +109,7 @@ export default function CalendrierPage() {
               {s && s.targets.some((t) => ['scheduled', 'failed', 'missed'].includes(t.status)) && peut('marketing:update') && <Button size="sm" variant="danger" disabled={busy} onClick={() => annuler(s)}>{s.targets.some((t) => t.status === 'scheduled') ? 'Annuler l’envoi' : 'Abandonner l’envoi'}</Button>}
               <Button size="sm" variant="ghost" onClick={() => copier(legende(p), `Légende copiée pour ${NET[net]}.`)}>Copier la légende</Button>
               <Button size="sm" variant="ghost" onClick={() => copier(p.audit ? lienWa() : lienPage(p), 'Lien copié.')}>Copier le lien</Button>
-              <a className="inline-flex h-8 items-center rounded-full px-3 text-sm underline" href={`${BASE}/${p.img}`} download={`kolo-${p.date.replace(/\//g, '-')}.jpg`}>Télécharger le visuel</a>
+              <a className="inline-flex h-8 items-center rounded-full px-3 text-sm underline" href={`${BASE}/${p.video ?? p.img}`} download={`kolo-${p.date.replace(/\//g, '-')}.${p.video ? 'mp4' : 'jpg'}`}>{p.video ? 'Télécharger la vidéo' : 'Télécharger le visuel'}</a>
               {s && !s.targets.length && <label className="ml-auto flex items-center gap-2 text-sm"><input type="checkbox" checked={s.manualDone} onChange={(e) => marquer(s.id, e.target.checked)} /> Publiée à la main</label>}
             </div>
           </div>

@@ -8,7 +8,7 @@ import { Badge, Button, Card, Drawer, Label, Skeleton, Tabs, Textarea, useToast 
 
 export type Target = { id: string; network: string; status: string; run_at: string; error: string | null; external_url: string | null; published_at: string | null; account_name: string };
 export type SocialPost = { id: string; ref: string; scheduledAt: string; title: string; caption: string; networks: string[]; imagesExpected: number; manualDone: boolean;
-  images: ({ kind: 'url'; path: string } | { kind: 'file'; n: number })[]; targets: Target[]; texts: Record<string, string>; problems: Record<string, string | null> };
+  images: ({ kind: 'url'; path: string } | { kind: 'video'; path: string; poster: string } | { kind: 'file'; n: number })[]; targets: Target[]; texts: Record<string, string>; problems: Record<string, string | null> };
 type Account = { route: string; externalId: string; name: string; handle: string | null; url: string | null; avatar: string | null };
 type Row = { network: string; label: string; account: Account | null };
 type Candidate = Account & { network: string; blocked: string | null; brand: boolean };
@@ -110,7 +110,7 @@ export function Validation({ p, onClose, onChange }: { p: SocialPost; onClose: (
   const libres = p.networks.filter((n) => n in p.problems); const ok = pretes(p);
   const [choix, setChoix] = useState<string[]>(ok); const [apercu, setApercu] = useState(p.networks[0]); const [texte, setTexte] = useState(p.caption); const [avance, setAvance] = useState('');
   const cle = ok.join(); useEffect(() => setChoix(cle ? cle.split(',') : []), [cle]);
-  const fige = p.targets.length > 0; const passe = new Date(p.scheduledAt).getTime() < Date.now();
+  const video = p.images.find((i) => i.kind === 'video'); const fige = p.targets.length > 0; const passe = new Date(p.scheduledAt).getTime() < Date.now();
   const valider = (now: boolean) => run(async () => {
     const noms = choix.map((n) => LABEL[n]).join(', ');
     if (now && !window.confirm(`Publier tout de suite sur ${noms} ?`)) return;
@@ -123,9 +123,9 @@ export function Validation({ p, onClose, onChange }: { p: SocialPost; onClose: (
     finally { setAvance(''); await qc.invalidateQueries({ queryKey: ['social-posts'] }); }
   });
   return <div className="space-y-6 text-sm">
-    <section><Label>1. Images ({p.images.length} sur {p.imagesExpected})</Label>
-      <div className="flex flex-wrap gap-2">{p.images.map((i, n) => <Vignette key={i.kind === 'url' ? i.path : `f${n}`} prive={i.kind === 'file'} src={i.kind === 'url' ? `${BASE}/${i.path}` : apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`)} />)}</div>
-      {!fige && <label className="mt-3 block rounded-xl border border-dashed border-line p-3">
+    <section><Label>{video ? '1. Vidéo' : `1. Images (${p.images.length} sur ${p.imagesExpected})`}</Label>
+      {video ? <><video controls playsInline preload="metadata" poster={`${BASE}/${video.poster}`} src={`${BASE}/${video.path}`} className="max-h-[60vh] rounded-xl bg-ink" /><p className="mt-2 text-xs text-muted">Regardez-la en entier, avec le son. Elle paraît en Reel sur Instagram et Facebook.</p></> : <div className="flex flex-wrap gap-2">{p.images.map((i, n) => <Vignette key={i.kind === 'file' ? `f${n}` : i.path} prive={i.kind === 'file'} src={i.kind === 'file' ? apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`) : `${BASE}/${i.path}`} />)}</div>}
+      {!fige && !video && <label className="mt-3 block rounded-xl border border-dashed border-line p-3">
         <span className="block">{p.images.length < p.imagesExpected ? `Carrousel : choisissez ses ${p.imagesExpected} images en une fois, la couverture comprise. Elles se rangent dans l’ordre de leur nom.` : 'Remplacer les images (facultatif)'}</span>
         <input type="file" accept="image/*" multiple disabled={busy} className="mt-2 block w-full text-xs" onChange={(e) => { deposer(e.target.files); e.target.value = ''; }} />{avance && <span className="mt-1 block text-muted" aria-live="polite">{avance}</span>}</label>}
     </section>
