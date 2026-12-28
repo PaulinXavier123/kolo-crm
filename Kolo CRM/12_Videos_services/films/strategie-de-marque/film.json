@@ -1,0 +1,17 @@
+{
+ "slug": "strategie-de-marque",
+ "service": "Stratégie de marque",
+ "voix": [
+  "Vous publiez. | Vous payez | de la pub. | Et les clients… | ne viennent pas ?",
+  "Le problème, | ce n’est pas | votre logo. | C’est que votre marque | parle à tout le monde… | donc à personne !",
+  "Résultat ? | On vous compare… | sur le prix.",
+  "Chez Kolo, | tout commence par | trois questions. | Qui servez-vous ? | Que promettez-vous ? | Et comment le dire ?",
+  "Un positionnement clair. | Un message fort. | Et un plan, | pour les trois | prochains mois !",
+  "Là, | on ne vous compare plus. | On vous reconnaît.",
+  "Votre stratégie | de marque | commence ici. | Cliquez sur le lien, | et parlons | de votre marque !"
+ ],
+ "pauses": {
+  "2": 0.3,
+  "5": 0.4
+ }
+}
