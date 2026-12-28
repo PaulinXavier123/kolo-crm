@@ -1,0 +1,20 @@
+Relations publiques
+0;question;Qui croyez-vous le plus ?
+0;complice;Celui qui dit : | je suis le *meilleur* ?
+0;suspense;Ou celui | dont les autres *parlent* ?
+1;constat;Olivier transforme | de vieux pneus | en *fauteuils*.
+1;elan;C’est beau, c’est utile, | et c’est fait *ici* !
+1;deception;Mais aucun journaliste | ne le *sait*.
+2;grave;Les médias cherchent | des histoires | tous les *matins*.
+2;revelation;La sienne dort | dans son *atelier* !
+3;kolo;*Kolo* la réveille.
+3;etape;On trouve l’angle | qui concerne | *tout* le monde.
+3;etape;On prépare le dossier, | les photos, | le *porte-parole*.
+#3;etape;On choisit | les *bons* contacts, | pas cent au hasard.
+3;trouvaille;Et on garde le lien, | même quand on n’a rien | à *demander* !
+4;suspense;Un matin, | le téléphone *sonne*…
+4;joie;C’est pour un *reportage* !
+5;vous;Et vous ?
+5;question;Qui parle de vous, | quand vous n’êtes *pas* là ?
+5;pose;Si la réponse est personne, | on ne vous cherchera *pas*.
+5;lien;Cliquez sur le *lien*, | on va trouver votre histoire | *ensemble*.

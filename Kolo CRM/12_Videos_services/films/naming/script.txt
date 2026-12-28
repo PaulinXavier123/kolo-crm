@@ -1,0 +1,19 @@
+Naming
+0;question;C’était délicieux ! | Mais ça s’appelle | comment, *déjà* ?
+0;complice;Imaginez *Mariam* !
+0;elan;Ses grillades, | tout le quartier les *adore*.
+1;constat;Mais son enseigne dit : | Établissements M.K., | *Multi-Services*.
+#1;deception;Alors, quand un client veut | en parler à un ami, | il *cherche* le nom, | et il laisse tomber.
+2;revelation;Ce qui *bloque*, | ce n’est *pas* sa cuisine !
+2;grave;C’est qu’un nom | qu’on ne retient pas, | *personne* ne le répète.
+3;kolo;Chez *Kolo*, un bon nom, | ça se construit.
+3;etape;D’abord, on écoute | ce que disent les clients.
+3;trouvaille;Et en arrivant, | ils disent *tous* : | ça sent *bon* !
+3;etape;Ensuite, on en fait | un mot court, {| facile à dire,} | *impossible* à oublier.
+#3;etape;Et enfin, on vérifie | qu’il est *libre*.
+4;haleine;Résultat ?
+4;joie;Ce soir, | on va chez *Sanbon* !
+5;vous;Et vous ?
+5;question;Votre nom, | vos clients arrivent-ils | à le *répéter* | sans se tromper ?
+5;pose;S’ils hésitent, | c’est une recommandation | que vous *perdez*.
+5;lien;Cliquez sur le *lien*, | on va le travailler *ensemble*.

@@ -1,0 +1,20 @@
+Photo et vidéo
+0;question;Ce plat, | vous le *mangeriez* ?
+0;deception;Floue, trop sombre… | non *merci*.
+0;joie;Et *celui-ci* ?
+1;suspense;C’est le *même* plat !
+1;complice;C’est le poulet braisé | de tonton Blaise, | le meilleur du *quartier*.
+1;grave;Mais sur internet, | on ne sent pas | l’*odeur*.
+2;revelation;On goûte | avec les *yeux* !
+2;constat;Et une mauvaise photo | abîme un *bon* produit.
+3;kolo;*Kolo* vient chez vous.
+3;etape;On prépare la *lumière*.
+3;etape;On montre les mains, | le geste, | la *vraie* équipe.
+3;etape;On filme | ce qui donne *envie*.
+3;trouvaille;Une journée de tournage, | des semaines de *contenus* !
+4;complice;Tonton Blaise | n’a pas changé | sa *recette*.
+4;joie;Mais maintenant, | on la *voit* !
+5;vous;Et vous ?
+5;question;Vos photos | sont-elles à la hauteur | de votre *travail* ?
+5;pose;Si elles sont en dessous, | c’est elles | qu’on va *croire*.
+5;lien;Cliquez sur le *lien*, | on va le montrer | *ensemble*.

@@ -1,0 +1,18 @@
+Optimisation des ventes
+0;constat;Des *chaussures*. | Merci, au *revoir*.
+0;question;Il ne manque *rien* ?
+1;complice;Solange vend de belles chaussures | en *cuir*.
+1;constat;Et personne ne parle du *cirage*.
+1;grave;Le client l’achète | *ailleurs*, | dix minutes après.
+2;revelation;Vendre plus, | ce n’est pas *forcer* !
+2;constat;C’est finir | de *servir*.
+3;kolo;Chez *Kolo*, | on écoute la vente | *en entier*.
+3;etape;La question | qu’on n’a pas *posée*.
+3;etape;L’objection | à laquelle on ne sait pas *répondre*.
+3;etape;Le petit *plus* | qui aide vraiment.
+3;trouvaille;Et on s’entraîne, | *à voix haute* !
+4;complice;Vous marchez *beaucoup* ?
+4;joie;Une seule question. | Il repart avec le cirage… | et le *sourire* !
+5;vous;Et votre équipe ?
+5;question;Que propose-t-elle | *après* le oui du client ?
+5;lien;Cliquez sur le *lien*, | on va le travailler | *ensemble*.

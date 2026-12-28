@@ -1,0 +1,18 @@
+Génération de leads
+0;constat;Ils sont *venus*. | Ils ont *regardé*. | Ils sont *partis*.
+0;question;Et vous ne savez pas *qui* ?
+1;complice;Nathalie donne des cours de *cuisine*.
+1;elan;Cinq cents *visites* | sur sa page, ce mois-ci !
+1;deception;Et pas un seul *numéro*.
+1;grave;C’est comme remplir un *panier* | qui n’a pas de fond.
+2;revelation;Ses visiteurs sont *intéressés* ! | On ne leur a juste | rien *proposé*.
+3;kolo;*Kolo* met un fond | au *panier*.
+3;etape;Quelque chose d’*utile* à offrir : | trois recettes *faciles*.
+3;etape;Une question *simple* : | où vous les *envoyer* ?
+3;etape;Et un message | *le jour même*, | pas dans deux semaines.
+4;complice;Maintenant, | Nathalie a des *prénoms*.
+4;joie;Et le samedi, | ils sont *là*, | en tablier !
+5;vous;Et vous ?
+5;question;Que reste-t-il | quand un visiteur *quitte* | votre page ?
+#5;pose;S’il ne reste *rien*, | il faudra le *repayer* | pour le revoir.
+5;lien;Cliquez sur le *lien*, | on va le retenir | *ensemble*.

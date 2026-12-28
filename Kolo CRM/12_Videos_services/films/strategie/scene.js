@@ -3,6 +3,7 @@ import{T,cl,mix,P,io,out,inn,back,smash,alea,COL,mat,gr,boite,bille,caps,tour,me
 const PH=['ph/13.jpg','ph/1441986300917.jpg','ph/1556761175.jpg','ph/12.jpg','ph/60.jpg','ph/75.jpg','ph/45.jpg'];
 export const images=PH;
 const PROMESSE='Votre tenue\nprête en 48 h';
+export const repli=1;
 export const monte=({scene,w,ph,J,fin})=>{
  const S=[],son=(n,t,g=1,pan=0)=>S.push([n,+t.toFixed(3),g,pan]),add=(...o)=>{o.forEach(x=>scene.add(x));return o[0]};
  /* ---------- repères de la voix ---------- */
@@ -11,7 +12,7 @@ export const monte=({scene,w,ph,J,fin})=>{
   t2=ph(2)-.12,tBloq=w('bloque',2),tProd=w('produit',2),tCest=w('c’est',2),tDit=w('dit',2),tMonde=w('monde',2),tPers=w('personne',2),tConc=w('concerné',2),
   t3=ph(3),tKolo=w('kolo',3),tOrd=w('l’ordre',3),tDab=w('d’abord',3),tQui=w('qui',3),tVrai=w('elle',3,0)+.05,tDi=w('dit',3),tPr2=w('promesse',3,1),tEns=w('ensuite',3),tProm=w('promesse',3,0),tSeule=w('seule',3),tEnf=w('enfin',3),tPart=w('partout',3),tMeme=w('même',3),tFac=w('façon',3),
   t4=ph(4)-.1,tCli=w('cliente',4),tLeve=w('lève',4),tDitE=w('dit',4),tExa=w('exactement',4),tCher=w('cherchais',4),
-  t5=ph(5)-.1,tVous=w('vous',5,0),tPhr=w('phrase',5),tLaq=w('laquelle',5),tEcr=w('écrivez-la',5),tCom=w('commentaire',5),tSi=w('si',5,1),tCliq=w('cliquez',5),tLien=w('lien',5),tTrou=w('trouver',5);
+  t5=ph(5)-.1,tVous=w('vous',5,0),tPhr=w('client',5)+.95,tLaq=w('phrase',5),tEcr=w('si',5),tCom=w('claire',5)+.1,tCliq=w('cliquez',5),tSi=tCliq-.15,tLien=w('lien',5),tTrou=w('trouver',5);
  const cD=t1+.02,cE=t2,cF=tKolo-.02,cG=tDab-.1,cH=tEns-.1,cI=tEnf-.1,cJ=t4,cK=t5,cL=tCliq-.15,cZ=tLien+.2;
  /* ---------- décors ---------- */
  const B=boutique();add(B.g);const nouv=enseigne('Votre tenue prête en 48 h',3.3,.74,COL.vert,'#ffffff',{ep:.16});B.g.add(nouv);
@@ -48,7 +49,7 @@ export const monte=({scene,w,ph,J,fin})=>{
  const bul=add((()=>{const g=bulle(2.75,1.0);const m=mot('C’est pour moi !',.25,COL.vert,{prof:.06});m.position.set(0,-.11,.13);g.add(m);return g})());
  /* ---------- et vous ? ---------- */
  const tab=add((()=>{const g=enseigne('',3.5,2.25,'#ffffff','#fff',{ep:.16});const a=mot('Votre marque,',.33,COL.encre,{prof:.05}),b=mot('en une phrase :',.33,COL.vert,{prof:.05});a.position.set(0,.55,.1);b.position.set(0,.1,.1);const l=boite(2.7,.035,.03,'#c9ccd8',.01);l.position.set(0,-.66,.1);g.add(a,b,l);g.cur=boite(.05,.4,.05,COL.corail,.02);g.cur.position.set(-1.25,-.41,.11);g.add(g.cur);g.pts=[0,1,2].map(i=>{const b=bille(.075,COL.encre);b.position.set(-1.02+i*.27,-.5,.12);g.add(b);return b});return g})());
- const coms=[[-1.05,6.35,1.18,'#ffffff'],[1.05,6.6,1.12,'#ffe9b8'],[-1.0,7.6,1.08,'#ffd3c7'],[1.08,7.8,1.02,'#ffffff'],[-.95,8.75,.95,'#cfe0ff'],[1.0,8.9,.9,'#ffffff']].map(([x,y,s,c],i)=>{const g=bulle(1.35,.78,c);g.pts=[0,1,2].map(k=>{const b=bille(.085,i%2?COL.encre:COL.vert);b.position.set((k-1)*.3,0,.13);g.add(b);return b});g.o=[x,y,s];return add(g)});
+ const coms=[[-1.05,6.35,1.18,'#ffffff'],[1.05,6.6,1.12,'#ffe9b8'],[-1.0,7.6,1.08,'#ffd3c7'],[1.08,7.8,1.02,'#ffffff'],[-.95,8.75,.95,'#cfe0ff'],[1.0,8.9,.9,'#ffffff']].map(([x,y,s,c],i)=>{const g=bulle(1.35,.78,c);g.pts=[mot('?',.56,i%2?COL.encre:COL.corail,{prof:.06})];g.pts[0].position.set(0,0,.13);g.add(g.pts[0]);g.o=[x,y,s];return add(g)});
  const bout=add((()=>{const g=gr(boite(3.55,1.02,.5,COL.vert,.48));const m=mot('Le lien est ici',.38,'#ffffff',{prof:.08});m.position.set(0,-.14,.26);g.add(m);return g})()),cur=add(curseur());
  /* ---------- bande des gestes, pour le son ---------- */
  son('plouf',.12,.7);son('bloup',.42);for(let i=0;i<5;i++)son('goutte',tVide-.1+i*.045+.24,.7,-.4+.2*i);son('vague',tReg-.12);son('bloup',tAwa-.05,1.1);
@@ -89,7 +90,7 @@ export const monte=({scene,w,ph,J,fin})=>{
   else if(t<cJ){const s=vie(t,tProm+.02,1e9,.35),k=ecrase(t,tProm+.3,.2),fi=smash(P(t,tFac,.4));met(A.g,mix(0,1.35,fi),0,mix(0,2.35,fi),s);ps=t<tFac?{g:2.65,d:2.65,ec:k,saut:.12*Math.abs(Math.sin((t-tProm)*8))+.5*Math.sin(P(t,tSeule-.02,.42)*Math.PI)+.42*Math.sin(P(t,tMeme-.03,.3)*Math.PI),tz:.07*Math.sin(t*8)}:{g:.4,d:2.4+.3*Math.sin(t*12),saut:.1*Math.abs(Math.sin(t*9))};ouv=.5}
   else if(t<cK){met(A.g,1.55,0,1.15,1,-.35);const e=t>tDitE;ps=e?{g:1.3+.12*Math.sin(t*9),d:1.3-.12*Math.sin(t*9),saut:.1*Math.abs(Math.sin(t*9)),ty:-.3}:{g:.15,d:2.4+.35*Math.sin(t*11),ty:-.5};ouv=e?.7:.2}
   else{const s=1,ln=smash(P(t,cL,.4));const m=smash(P(t,cK-.02,.4));met(A.g,mix(mix(1.55,mix(.95,1.2,smash(P(t,tPhr-.95,.4))),m),0,ln),-DS(t),mix(mix(1.15,mix(3.2,1.6,smash(P(t,tPhr-.95,.4))),m),1.35,ln),s,mix(-.35,-.12,m));const v=dans(t,cK,tVous+.45);
-   ps=t>cL?{g:2.55,d:2.55,saut:.1*Math.abs(Math.sin(t*9)),ec:-.08*Math.sin(P(t,tLien+.05,.3)*Math.PI)}:v?{g:.3,d:.35,dx:-1.62-.12*Math.sin(t*14),ax:0,ec:ecrase(t,tVous,.12)}:dans(t,tEcr-.1,tSi-.1)?{g:2.4+.25*Math.sin(t*12),d:2.4-.25*Math.sin(t*12),saut:.14*Math.abs(Math.sin(t*9))}:t>=tSi-.1?{g:.2,d:2.75,d2:1.15+.25*Math.sin(t*16),tz:.2,tx:-.12}:{g:.2,d:.3,ax:-2.1,ga2:.15,ty:-.5,tx:-.1};ouv=t<tSi?.45*parle:.05;hum=t<tSi||t>cL?1:.3;if(t>cL)ouv=.6}
+   ps=t>cL?{g:2.55,d:2.55,saut:.1*Math.abs(Math.sin(t*9)),ec:-.08*Math.sin(P(t,tLien+.05,.3)*Math.PI)}:v?{g:.3,d:.35,dx:-1.62-.12*Math.sin(t*14),ax:0,ec:ecrase(t,tVous,.12)}:t>=tEcr-.1?{g:.2,d:2.75,d2:1.15+.25*Math.sin(t*16),tz:.2,tx:-.12}:{g:.2,d:.3,ax:-2.1,ga2:.15,ty:-.5,tx:-.1};ouv=t<tSi?.45*parle:.05;hum=t<tSi||t>cL?1:.3;if(t>cL)ouv=.6}
   A.pose(ps);A.visage(hum,ouv,cli_);
   caisse.visible=false;
   /* publications */
@@ -138,12 +139,12 @@ export const monte=({scene,w,ph,J,fin})=>{
   const SM=t=>.42*Math.sin(P(t,tMeme-.03,.3)*Math.PI),TI=[tDi-.06,tPr2-.06,tPart-.08,tMeme-.08],it=[[affiche,0,5.35,-.9,1.0,0],[leSac,-1.6,.85,1.0,.95,.3],[post,1.6,.98,1.0,.92,-.28]];it.forEach(([o,x,y,z,k,ry],i)=>{const a=TI[i],s=t<a||t>tFac+.45?0:back(P(t,a,.3),2.6),f=smash(P(t,tFac+.02,.4));place(o,[mix(x,0,f),mix(y,2.4,f)+SM(t)+.05*Math.sin(t*4+i),mix(z,.4,f)+ (1-out(P(t,a,.28)))*4],s*k*(1-f));o.rotation.set((1-out(P(t,a,.3)))*-.8,ry+f*3,(1-out(P(t,a,.3)))*(i%2?.8:-.8)+.03*Math.sin(t*5+i))});post.coeur.scale.setScalar(1.3*(1+.18*Math.max(0,Math.sin(t*12))));
   /* et vous ? */
   const ts=vie(t,tPhr-.95,cL-.02,.42,.2);met(tab,0,4.2+.04*Math.sin(t*3),-2.3,ts*1.06,.03);tab.rotation.z=.02*Math.sin(t*2.6);tab.cur.visible=(t*2.2%1)<.6;const np=t<tLaq?0:t<tEcr?Math.floor((t-tLaq)*7)%4:t<tSi?3:Math.max(0,3-Math.floor((t-tSi)*7));tab.pts.forEach((b,i)=>b.visible=i<np);tab.cur.position.x=-1.25+np*.27;
-  coms.forEach((g,i)=>{const a=tCom-.42+i*.11,[x,y,s]=g.o,u=out(P(t,a,.6));place(g,[x,mix(5.2,y,out(u))+.06*Math.sin(t*3+i),mix(-3.4,-2.1,u)],vie(t,a,tSi-.1+i*.05,.4,.22)*s);g.rotation.set(0,x>0?-.22:.2,.05*Math.sin(t*4+i));g.pts.forEach((b,k)=>b.position.y=.1*Math.max(0,Math.sin(t*11-k*.9)))});
+  coms.forEach((g,i)=>{const a=tCom-.42+i*.11,[x,y,s]=g.o,u=out(P(t,a,.6));place(g,[x,mix(5.2,y,out(u))+.06*Math.sin(t*3+i),mix(-3.4,-2.1,u)],vie(t,a,tSi-.1+i*.05,.4,.22)*s);g.rotation.set(0,x>0?-.22:.2,.05*Math.sin(t*4+i));g.pts.forEach((b,k)=>b.position.y=.05*Math.sin(t*5+i))});
   /* le lien */
   const lc=tLien+.08,app=Math.sin(P(t,lc-.05,.22)*Math.PI),bo=t<cL?0:back(P(t,cL,.42),1.9);place(bout,[0,3.05+.08*Math.abs(Math.sin(t*9))+(1-out(P(t,cL,.4)))*4,1.4-.28*app],bo);bout.rotation.set(-.06,mix(-.8,-.1,out(P(t,cL,.7)))+.05*Math.sin(t*3),0);const cu=io(P(t,cL+.05,lc-cL-.08));cur.visible=t>cL+.02;cur.position.set(mix(3.0,1.02,cu),mix(-.6,2.78,cu),mix(5,2.15,cu)-.3*app);cur.scale.setScalar(.88-.1*app);cur.rotation.set(-.1,-.25,.12);
  };
  /* ---------- écran de fin ---------- */
- let F=null;const dessus=(t,e)=>{if(!F){e.innerHTML='<div class="l"><i><svg viewBox="435 150 330 330"><circle cx="600" cy="315" r="165" fill="#1b1d23"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M541 193V380"/><path d="M645 190L553 278"/><path d="M553 300L643 378"/></g></svg></i><span>Kolo</span></div><h2><div>Votre marque,</div><div><em>en une phrase.</em></div></h2><div class="c">Cliquez sur le lien</div><p>kolobrandstudio.com<br>WhatsApp : +225 07 49 62 32 33</p>';F=[e.querySelector('i'),e.querySelector('.l span'),...e.querySelectorAll('h2 div'),e.querySelector('.c'),e.querySelector('p')]}
+ let F=null;const dessus=(t,e)=>{if(!F){e.innerHTML='<div class="l"><i><svg viewBox="435 150 330 330"><circle cx="600" cy="315" r="165" fill="#1b1d23"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M541 193V380"/><path d="M645 190L553 278"/><path d="M553 300L643 378"/></g></svg></i><span>Kolo</span></div><h2><div>Votre marque,</div><div><em>en une phrase.</em></div></h2><div class="c">Cliquez sur le lien</div><p>Lien en bio ou dans la légende<br>kolobrandstudio.com<br>WhatsApp : +225 07 49 62 32 33</p>';F=[e.querySelector('i'),e.querySelector('.l span'),...e.querySelectorAll('h2 div'),e.querySelector('.c'),e.querySelector('p')]}
   const u=smash(P(t,cZ,.55));e.style.clipPath=`circle(${u*1500}px at 50% 45%)`;e.style.visibility=u?'visible':'hidden';if(!u)return;
   F[0].style.transform=`translateX(${mix(190,0,smash(P(t,cZ+.45,.5)))}px) rotate(${mix(-220,0,out(P(t,cZ+.12,.8)))}deg) scale(${back(P(t,cZ+.12,.45),2.2)})`;F[1].style.clipPath=`inset(-20% ${mix(100,-14,out(P(t,cZ+.55,.5)))}% -20% 0)`;F[1].style.transform=`translateX(${mix(-90,0,out(P(t,cZ+.5,.55)))}px)`;
   [2,3].forEach(i=>{const p=out(P(t,cZ+.75+(i-2)*.12,.6));F[i].style.opacity=cl(p*1.6);F[i].style.transform=`translateY(${(1-p)*70}px)`});const b=back(P(t,cZ+1.05,.42),2.2);F[4].style.transform=`translateX(-50%) scale(${Math.max(0,b)*(1+.035*Math.max(0,Math.sin((t-cZ-1.6)*5))*(t>cZ+1.6&&t<cZ+2.9?1:0))})`;const p=out(P(t,cZ+1.25,.6));F[5].style.opacity=p;F[5].style.transform=`translateY(${(1-p)*40}px)`};
@@ -178,9 +179,8 @@ export const monte=({scene,w,ph,J,fin})=>{
   [cK-.02,.44,{p:[.5,3.0,12.4],r:[.32,1.72,2.4],f:31,d:[-.3,0,-.3],z:.03}],
   [tPhr-.95,.46,{p:[-.9,3.0,16.6],r:[0,2.75,-1],f:32,d:[.7,0,-.4]}],
   [tCom-.45,.46,{p:[.7,5.4,16.4],r:[0,5.55,-2],f:32,d:[-.4,0,-.3]}],
-  [tSi-.12,.44,{p:[-.6,3.0,16.2],r:[.05,2.75,-1],f:32,d:[.5,0,-.4],z:-.02}],
   [cL,.44,{p:[1.4,2.5,15.2],r:[0,1.95,1.4],f:32,d:[-.4,0,-.4]}],
-  [tLien-.3,.4,{p:[.5,2.7,13.2],r:[.1,2.15,1.4],f:32,d:[0,0,-.3],z:.03}]];
+  [tLien-.3,.4,{p:[.5,2.7,14.4],r:[.1,2.15,1.4],f:32,d:[0,0,-.3],z:.03}]];
  const chocs=[[.12,.1],[tVide+.2,.09],[tPaie+.1,.06],...[0,1,2,3].map(i=>[choc(i),.13]),[cE+.28,.09],...mur.map(m=>[m.t+.32,.035]),[cF+.15,.3],[tOrd,.05],[tProm+.02,.1],[tFac+.3,.08],[tLien+.1,.05]];
  return{anime,camera:cam,chocs,sons:S,dessus,muet:cZ+.5,fonds:[[0,COL.rose],[tPub-.1,COL.bleu,.15,3],[tGens-.2,'#e6e7ec',0,2],[cD,COL.creme,0,0],[cE,'#262932',0,0],[cF-.06,COL.menthe,0,1.2,.5],[cG,COL.rose,0,0],[cH,COL.bleu,0,0],[tProm-.02,'#ffe3a6',0,0,.55],[tFac+.05,COL.rose,0,0],[cK,COL.creme,1.3,3.4],[tCom-.42,COL.bleu,0,2],[cL,COL.menthe,0,1.4]]};
 };

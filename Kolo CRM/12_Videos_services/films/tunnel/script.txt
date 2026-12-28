@@ -1,0 +1,18 @@
+Tunnel de vente et conversion
+0;constat;Cent personnes *entrent*.
+0;constat;Soixante *regardent*. | Vingt *hésitent*.
+0;suspense;Une seule *achète*.
+1;question;Où sont passées | les *autres* ?
+1;complice;Aminata vend des *bijoux* en ligne.
+1;deception;Pour commander, il faut | créer un compte, | *confirmer*, | recommencer…
+2;revelation;Ses clientes voulaient *acheter* ! | C’est le chemin | qui les a *perdues*.
+3;kolo;*Kolo* suit le chemin, | *pas à pas*.
+3;etape;On trouve | *où* ça décroche.
+3;etape;On enlève | une étape *inutile*.
+3;etape;On *rassure* | au moment de payer.
+3;trouvaille;Puis on recommence, | un trou *à la fois* !
+4;joie;Maintenant, trois gestes, | et la bague est *commandée* !
+5;vous;Et chez vous ?
+5;question;Combien d’*étapes* | entre l’envie | et l’*achat* ?
+5;pose;Chaque étape de trop | est une porte de *sortie*.
+5;lien;Cliquez sur le *lien*, | on va les compter | *ensemble*.

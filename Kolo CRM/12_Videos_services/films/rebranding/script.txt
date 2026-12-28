@@ -1,0 +1,18 @@
+Rebranding
+0;complice;Regardez cette *photo*.
+0;question;C’est bien votre entreprise ? | Oui… | mais en *deux mille neuf* !
+1;constat;Depuis, Fatou a changé | ses machines, son équipe, | et même son *quartier*.
+#1;elan;Son pressing est devenu | le plus *moderne* du coin !
+1;deception;Mais sa vitrine, elle, | n’a pas *bougé*.
+2;grave;Alors les nouveaux clients | passent devant, | et pensent : | c’est *vieux*.
+2;revelation;Son métier a grandi. | Son image est restée | *petite* !
+3;kolo;Attention, chez *Kolo*, | on ne jette pas *tout*.
+3;etape;On garde ce que les gens | *aiment* déjà.
+3;etape;On enlève | ce qui a vieilli.
+3;etape;Et on raconte *pourquoi* | on change, | pour que les fidèles suivent.
+4;suspense;On enlève le voile…
+4;joie;et tout le quartier dit : | ah, voilà qui vous *ressemble* !
+5;vous;Et vous ?
+5;question;Votre image montre-t-elle | ce que vous êtes *devenu*, | ou ce que vous étiez ?
+#5;pose;Un client qui vous croit dépassé | ne vous le dira *jamais*. | Il ira ailleurs.
+5;lien;Cliquez sur le *lien*, | on va la remettre | à votre *taille*.

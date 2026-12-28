@@ -1,0 +1,17 @@
+Marketing stratégique
+0;constat;Le *moteur* tourne. | Le réservoir est *plein*.
+0;question;Et on va *où* ?
+1;complice;Ousmane fabrique du *savon*.
+1;elan;En un an, | il lance six *parfums*, | trois *formats*, | deux gammes !
+1;deception;Il roule *vite*… | et il tourne en *rond*.
+2;revelation;Il ne lui manque pas | de l’*énergie* !
+2;constat;Il lui manque une *destination*.
+3;kolo;Avec *Kolo*, | on s’arrête une *heure*, | et on ouvre la *carte*.
+3;etape;Quel client | veut-on *servir* ?
+3;etape;Pourquoi *nous*, | et pas un autre ?
+3;etape;Et à quoi | on dit *non* ?
+3;trouvaille;C’est ce *non* | qui trace la route !
+4;joie;Un seul savon, | pour les peaux *sensibles*. | Et tout le monde sait | *pourquoi* !
+5;vous;Et vous ?
+5;question;Si je demande à votre équipe | où vous allez, | elle répond *quoi* ?
+5;lien;Cliquez sur le *lien*, | on va tracer la route | *ensemble*.

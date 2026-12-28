@@ -1,0 +1,18 @@
+Marketing digital
+0;constat;Un *violon*. | Une *trompette*. | Un *tambour*.
+0;deception;Chacun joue *son* morceau.
+1;complice;C’est exactement | ce qui se passe *chez Alain*.
+1;constat;Il a un *site*, | une *page*, | des *annonces*.
+1;grave;Le site dit une chose, | la page en dit une *autre*.
+2;revelation;Il n’a pas besoin | d’un instrument de *plus* !
+2;constat;Il a besoin d’un chef d’*orchestre*.
+3;kolo;*Kolo* prend la *baguette*.
+3;etape;Une seule *partition*.
+3;etape;L’annonce *attire*. | La page *rassure*.
+3;etape;Le site *répond*, | et le message *relance*.
+3;trouvaille;Chacun entre | au *bon* moment !
+4;joie;Et le client, lui, | n’entend plus du *bruit*. | Il entend une *musique* !
+5;vous;Et chez vous ?
+5;question;Votre site et vos réseaux | racontent-ils la *même* chose ?
+5;pose;S’ils jouent | chacun de leur côté, | le client *décroche*.
+5;lien;Cliquez sur le *lien*, | on va les accorder | *ensemble*.

@@ -1,0 +1,19 @@
+Stratégie de communication
+0;suspense;Lundi, une affiche. | Mardi, la radio. | Mercredi, une *vidéo*.
+0;question;Et jeudi ? | Jeudi, plus de *budget* !
+1;complice;Serge vend des *chauffe-eau*.
+1;elan;Il a parlé partout, {| à tout le monde,} | tout le *temps*.
+1;deception;Et au bout d’un mois, | on lui demande encore : | vous vendez *quoi* ?
+2;grave;Parler beaucoup, | ce n’est pas *communiquer*.
+2;revelation;Il faut dire une chose, | à la bonne *personne*, | au bon *moment* !
+3;kolo;Chez *Kolo*, | on commence par trois questions.
+3;etape;À *qui* on parle ?
+3;etape;Qu’est-ce qu’il doit *retenir* ?
+3;etape;Où est-il {| quand il y pense} ?
+3;trouvaille;Ensuite seulement, | on choisit l’affiche, | la radio, ou le *téléphone* !
+4;complice;Serge parle *moins*.
+4;joie;Mais quand l’eau est froide, | c’est à *lui* qu’on pense !
+5;vous;Et vous ?
+5;question;Si on demande à vos clients | ce que vous faites, | répondent-ils tous | la *même* chose ?
+#5;pose;Un message flou | coûte aussi cher | qu’un message *clair*.
+5;lien;Cliquez sur le *lien*, | on va trouver le vôtre | *ensemble*.

@@ -1,0 +1,18 @@
+Landing pages
+0;complice;Vous venez pour un *gâteau*.
+0;constat;On vous donne un *plan*, | un *catalogue*, | et douze *portes*.
+0;deception;Vous *repartez*.
+1;constat;Edwige fait des gâteaux | de *mariage*.
+1;constat;Son annonce est *superbe*.
+1;grave;Mais elle envoie vers l’accueil du site, | où il y a de *tout*.
+2;revelation;Trop de choix, | c’est *pas* de choix !
+3;kolo;Avec *Kolo*, | une annonce, | une *page*.
+3;etape;La *même* promesse, | dès la première ligne.
+3;etape;Des *photos*, | des *avis*, | le prix de départ.
+3;etape;Et un *seul* bouton.
+3;trouvaille;Tout le reste | *s’en va* !
+4;joie;La mariée regarde, | sourit, | et réserve sa *dégustation* !
+5;vous;Et vos annonces ?
+5;question;Où arrivent les gens | quand ils *cliquent* ?
+5;pose;S’ils doivent *chercher*, | ils ne cherchent pas *longtemps*.
+5;lien;Cliquez sur le *lien*, | on va ouvrir la bonne porte | *ensemble*.

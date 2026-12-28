@@ -1,0 +1,17 @@
+Campagne digitale
+0;elan;Il *court*, | il court, | il tend le *témoin*…
+0;deception;et *personne* ne le prend.
+1;complice;C’est la campagne | de *Mireille*.
+1;constat;L’annonce promet | un *devis* en une heure.
+1;constat;On clique, | on arrive sur une page | qui parle d’*autre chose*.
+1;grave;On écrit, | et la réponse vient | trois jours *après*.
+2;revelation;Chaque coureur est *bon* ! | C’est le *passage* | qui rate.
+3;kolo;Avec *Kolo*, | on répète le *relais*.
+3;etape;L’annonce fait une *promesse*.
+3;etape;La page la *tient*.
+3;etape;Le message part *tout de suite*.
+3;trouvaille;Et on chronomètre | *chaque* passage !
+4;joie;Cette fois, | le témoin arrive au *bout*. | Le devis est *signé* !
+5;vous;Et votre campagne ?
+5;question;Avez-vous déjà *cliqué* | sur votre propre annonce, | jusqu’au *bout* ?
+5;lien;Cliquez sur le *lien*, | on va refaire le parcours | *ensemble*.

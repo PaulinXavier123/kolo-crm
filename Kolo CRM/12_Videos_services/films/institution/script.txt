@@ -1,0 +1,20 @@
+Communication institutionnelle
+0;constat;Un rapport | de quatre-vingts *pages*.
+0;question;Combien de personnes | l’ont *lu* ?
+0;grave;Deux. | Dont celle qui l’a *écrit*.
+1;complice;Imaginez une *mutuelle* | qui aide des familles.
+1;constat;Elle parle de mécanismes, | de dispositifs, | de *mutualisation*.
+1;deception;Et dans le quartier, | on demande : | ils servent à *quoi* ?
+2;revelation;Le problème, | ce n’est pas son *travail* !
+2;constat;C’est que personne | ne le *comprend*.
+3;kolo;Chez *Kolo*, on *traduit*.
+3;etape;Un chiffre devient | un *visage*.
+3;etape;Un dispositif devient | une *histoire*.
+#3;etape;Un rapport devient | une page qu’on *partage*.
+3;trouvaille;Toujours sérieux, | mais avec les mots | de tous les *jours* !
+4;complice;Les partenaires voient | où va leur *argent*.
+4;joie;Et les familles savent | à quelle *porte* frapper !
+5;vous;Et votre institution ?
+5;question;Un enfant de dix ans | saurait-il expliquer | ce que vous *faites* ?
+#5;pose;Ce qu’on ne comprend pas, | on finit par | ne plus y *croire*.
+5;lien;Cliquez sur le *lien*, | on va le dire *simplement*.

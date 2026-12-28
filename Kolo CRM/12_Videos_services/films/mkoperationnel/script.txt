@@ -1,0 +1,18 @@
+Marketing opérationnel
+0;complice;Ce plan est *magnifique*.
+0;constat;Quarante *pages*. | Des *flèches*. | Des couleurs.
+0;grave;Il dort dans un *tiroir* | depuis *mars*.
+1;constat;Prisca y croyait *pourtant* !
+1;deception;Mais lundi, il y a une *urgence*. | Mardi, *aussi*.
+2;revelation;Un plan | ne se réalise pas *tout seul* !
+2;constat;Il lui faut des *dates*, | et des *mains*.
+3;kolo;*Kolo* ouvre le tiroir.
+3;etape;On découpe | en petites *actions*.
+3;etape;Chacune a un *jour*, | et un *responsable*.
+3;etape;On fait, | on *mesure*, | on *corrige*.
+3;trouvaille;Chaque vendredi, | trois choses sont *finies* !
+4;complice;En juin, | Prisca *cherche* son plan.
+4;joie;Il n’est plus dans le tiroir. | Il est dans la *rue* !
+5;vous;Et le vôtre ?
+5;question;Quelle bonne idée | attend *encore* | que vous ayez le *temps* ?
+5;lien;Cliquez sur le *lien*, | on va la lancer | *ensemble*.

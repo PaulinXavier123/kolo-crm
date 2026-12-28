@@ -1,0 +1,18 @@
+Optimisation des parcours clients
+0;complice;Pour une *question*, | tapez *un*.
+0;deception;Pour *patienter*, | tapez deux.
+1;constat;Bakary installe des *panneaux solaires*.
+1;elan;Un client veut un *devis* !
+1;constat;Il appelle. | On le *renvoie*. | Il remplit un papier.
+1;grave;Il répète *tout*, | trois fois, | et il *abandonne*.
+2;revelation;Personne n’a été *impoli* !
+2;constat;C’est un *labyrinthe*.
+3;kolo;*Kolo* le traverse | à la place du *client*.
+3;etape;On note chaque *mur*.
+3;etape;On ouvre un chemin *droit*.
+3;etape;Une seule *personne*, | un seul *dossier*.
+3;trouvaille;Et on dit toujours | ce qui se passe *après* !
+4;joie;Lundi, il demande. | Jeudi, il y a du *soleil* | sur le toit !
+5;vous;Et chez vous ?
+5;question;Avez-vous déjà essayé | d’être *votre* client ?
+5;lien;Cliquez sur le *lien*, | on va faire le chemin | *ensemble*.

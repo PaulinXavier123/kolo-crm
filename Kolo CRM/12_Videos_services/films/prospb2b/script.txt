@@ -1,0 +1,18 @@
+Prospection B2B
+0;constat;Madame, | *Monsieur*, | à qui de droit…
+0;complice;*Qui* de droit ?
+1;constat;Mélanie nettoie des *bureaux*.
+1;constat;Elle écrit à l’accueil | de grandes *entreprises*.
+1;grave;Son courrier passe | d’un bureau à l’*autre*… | et se *perd*.
+2;revelation;Une entreprise | ne *décide* pas !
+2;constat;C’est quelqu’un, | *dedans*, | qui décide.
+3;kolo;Avec *Kolo*, | on trouve ce *quelqu’un*.
+3;etape;*Qui* s’en occupe ?
+3;etape;Qu’est-ce qui lui *complique* | la vie ?
+3;etape;Quand renouvelle-t-il | son *contrat* ?
+3;trouvaille;Et on lui apporte | une *solution*, | pas une brochure !
+4;complice;Au troisième étage, | il lit deux *lignes*.
+4;joie;Il descend, | et il dit : | on se voit *jeudi* ?
+5;vous;Et vos prospects ?
+5;question;Connaissez-vous le *prénom* | de celui qui signe ?
+5;lien;Cliquez sur le *lien*, | on va le trouver | *ensemble*.

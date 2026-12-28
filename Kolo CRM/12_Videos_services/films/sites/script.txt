@@ -1,0 +1,19 @@
+Sites commerciaux
+0;suspense;Il est *vingt-trois heures*.
+0;question;Qui *travaille* encore | chez vous ?
+1;complice;Chez Patrick, *personne*.
+1;constat;Il vend du *carrelage*, | et il a un joli site.
+1;deception;Une photo du *magasin*, | un *numéro*, | et c’est tout.
+1;grave;On visite… | et on *referme*.
+2;revelation;Son site est une *affiche* ! | Il lui faut un *vendeur*.
+3;kolo;Chez *Kolo*, | on lui donne la *parole*.
+3;etape;Il *montre* les modèles, | dans une vraie pièce.
+3;etape;Il répond | aux *questions*.
+3;etape;Il prend la *commande*, | ou le rendez-vous.
+3;trouvaille;Et il ne dort *jamais* !
+4;complice;Ce matin, | Patrick ouvre le magasin.
+4;joie;Trois demandes | l’attendent *déjà* !
+5;vous;Et votre site ?
+5;question;Que fait-il | quand vous *dormez* ?
+5;pose;S’il ne vend *rien*, | c’est juste une carte de *visite*.
+5;lien;Cliquez sur le *lien*, | on va le réveiller | *ensemble*.

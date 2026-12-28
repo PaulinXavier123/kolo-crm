@@ -1,0 +1,18 @@
+Référencement payant
+0;constat;Un clic. | *Payé*.
+0;constat;Un autre clic. | *Payé*.
+0;question;Et combien de *commandes* ?
+1;complice;Grâce livre des *fleurs*.
+1;constat;Elle paie pour apparaître *en premier*.
+1;deception;Mais on clique en cherchant | des fleurs en *plastique*, | des *dessins* de fleurs…
+1;grave;et son budget | *fuit*, | goutte à goutte.
+2;revelation;Être premier, | ça ne *suffit* pas !
+2;constat;Il faut l’être | pour la *bonne* personne.
+3;kolo;Chez *Kolo*, | on ferme les *fuites*.
+3;etape;On garde les mots | de ceux qui *achètent*.
+3;etape;On *bloque* les autres.
+3;etape;Et chaque jour, | on regarde ce que rapporte | chaque *franc*.
+4;joie;Maintenant, quand on cherche | un bouquet pour *ce soir*, | c’est Grâce qui *répond* !
+5;vous;Et vos annonces ?
+5;question;Savez-vous *quels mots* | vous payez en ce moment ?
+5;lien;Cliquez sur le *lien*, | on va les vérifier | *ensemble*.

@@ -1,0 +1,20 @@
+Charte graphique
+0;complice;Lundi, votre logo est *parfait*.
+0;constat;Mardi, l’imprimeur | l’étire un *peu*.
+0;constat;Mercredi, un stagiaire | change le vert.
+0;elan;Jeudi, on ajoute une ombre, | un contour, | et une *étoile* !
+0;question;Vendredi… | c’est *encore* le vôtre ?
+#1;deception;Personne n’a voulu mal faire.
+1;grave;Mais au bout d’un an, | votre marque a *vingt* visages.
+2;revelation;Le problème, | ce n’est *pas* l’imprimeur !
+2;constat;C’est qu’il a dû *deviner*.
+3;kolo;Une charte graphique, | chez *Kolo*, | ça enlève les devinettes.
+3;etape;La taille minimum. | L’espace *autour*.
+3;etape;Le code *exact* | de chaque couleur.
+3;etape;Les bonnes polices, {| et surtout,} | ce qu’il ne faut *jamais* faire.
+4;complice;Vous envoyez un *seul* fichier,
+4;joie;et partout, | du stylo au camion, | c’est *impeccable* !
+5;vous;Et vous ?
+5;question;Votre dernier imprimé | avait-il *vraiment* | vos couleurs ?
+#5;pose;Une marque qui change | tout le temps | finit par ne plus | inspirer *confiance*.
+5;lien;Cliquez sur le *lien*, | on va fixer les règles | *ensemble*.

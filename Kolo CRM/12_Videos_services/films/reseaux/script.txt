@@ -1,0 +1,19 @@
+Gestion des réseaux sociaux
+0;suspense;Dernière publication : | il y a *quatre* mois.
+0;question;Cette entreprise | est-elle encore *ouverte* ?
+1;complice;Bien sûr que oui ! | Yves est dans son garage, | *débordé*.
+1;elan;Il avait commencé fort : | cinq publications | en une *semaine* !
+1;deception;Puis un client, une panne, | et la page s’est *endormie*.
+2;grave;Celui qui cherche un garage | ne voit pas | son *travail*.
+2;revelation;Il voit une page *vide* !
+3;kolo;*Kolo* tient la page | à sa place.
+3;etape;Un calendrier, | qu’il *valide* chaque mois.
+#3;etape;Des visuels prêts | à *l’avance*.
+3;etape;Des réponses aux messages, | et un point | sur les *chiffres*.
+#3;trouvaille;Yves envoie juste | une photo de l’*atelier* !
+4;complice;La page vit, | même quand il a les mains | dans le *moteur*.
+4;joie;Et on l’appelle en disant : | j’ai *vu* votre travail !
+5;vous;Et votre page ?
+5;question;Si un client | la découvre *ce soir*, | qu’est-ce qu’il va croire ?
+#5;pose;Le silence aussi | envoie un *message*.
+5;lien;Cliquez sur le *lien*, | on va réveiller | votre page *ensemble*.

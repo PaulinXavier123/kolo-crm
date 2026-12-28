@@ -1,0 +1,4 @@
+import{C,N,p,vie,glisse,pulse,titre,txt,boite,rond,plan,charge,suite,film,portrait,svg,ic,icone,pastille,parle,tel,jeton,eclats,nombre,etvous,cl,mix,P,io,out,inn,back,smash,alea}from'../../monde/plat.js';
+import{gens}from'../../monde/gens.js';
+import{film2,pop,mont,gli,tag,ligne,kolo,choc,trait,trois,maison,lampe,barre,ecrit,T8,K,T}from'../../monde/aide.js';
+export const monte=async X=>{const F=film2(X),{s,son,w,ph}=F;

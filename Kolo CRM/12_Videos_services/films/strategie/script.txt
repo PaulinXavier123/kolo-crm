@@ -1,0 +1,20 @@
+Stratégie de marque
+0;question;Pourquoi une belle boutique | peut rester *vide* ?
+0;complice;Regardez *Awa* !
+0;elan;Elle publie *tous* les jours, | elle paie *même* | de la publicité.
+0;deception;Et *pourtant*, les gens passent | devant, sans s’arrêter.
+1;deception;Alors elle baisse ses prix, | encore et *encore*. {| jusqu’à travailler | pour presque rien}
+2;revelation;Mais ce qui *bloque*, | ce n’est *pas* son produit !
+2;constat;C’est que sa marque dit *tout*, | à tout le monde.
+#2;grave;Et à la fin, *personne* | ne se sent concerné.
+3;kolo;Chez *Kolo*, on remet | tout dans l’ordre.
+3;etape;D’abord, on choisit | à qui elle parle *vraiment*.
+3;etape;Ensuite, on trouve la promesse | qu’elle *seule* peut tenir.
+3;trouvaille;Et enfin, on dit cette promesse | *partout*, de la même façon !
+4;haleine;Résultat ?
+4;suspense;La bonne cliente passe, | elle lève les yeux,
+4;joie;et elle se dit : | mais c’est *exactement* | ce que je cherchais !
+5;vous;Et vous ?
+5;question;Un client qui vous découvre | peut-il dire, en une phrase, | pourquoi *vous* choisir ?
+#5;pose;Si la réponse n’est pas claire | pour vous, | elle ne l’est *pas* pour lui.
+5;lien;Cliquez sur le *lien*, | on va la trouver *ensemble*.

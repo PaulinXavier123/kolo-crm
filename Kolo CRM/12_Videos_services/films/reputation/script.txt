@@ -1,0 +1,19 @@
+Réputation
+0;complice;Avant de vous appeler, | il a déjà cherché | votre *nom*.
+0;question;Qu’est-ce qu’il a *trouvé* ?
+1;constat;Un avis, | deux *étoiles*, | vieux de trois ans.
+1;constat;Une ancienne *adresse*.
+1;deception;Et la photo | d’une *autre* entreprise.
+2;grave;Martin, lui, croit | que le client | a changé d’*avis*.
+2;revelation;En vrai, | il n’a jamais *osé* appeler !
+3;kolo;Chez *Kolo*, | on nettoie la *vitrine*.
+3;etape;On corrige | ce qui est *faux*.
+3;etape;On répond | à *chaque* avis, | même au pire.
+3;etape;On invite les clients contents | à le *dire*.
+3;trouvaille;De vrais avis, | de vrais *gens* !
+4;complice;Aujourd’hui, | on cherche Martin…
+4;joie;et on a envie | de *l’appeler* !
+5;vous;Et vous ?
+5;question;Depuis quand | n’avez-vous pas cherché | votre *propre* nom ?
+5;pose;Vos clients, eux, | l’ont peut-être fait | *aujourd’hui*.
+5;lien;Cliquez sur le *lien*, | on va regarder | *ensemble*.

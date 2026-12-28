@@ -1,0 +1,20 @@
+Analyse des performances commerciales
+0;complice;Ça roule *bien*, | on dirait.
+0;question;À quelle *vitesse* ?
+0;question;Et l’*essence* ?
+1;constat;Florence conduit son entreprise | *sans* tableau de bord.
+1;elan;Bon mois, | elle est *contente* !
+1;grave;Mauvais mois, | elle ne sait pas *pourquoi*.
+2;revelation;Le chiffre d’affaires | dit ce qui est *arrivé* !
+2;constat;Il ne dit pas | ce qui *arrive*.
+3;kolo;*Kolo* allume | les *cadrans*.
+3;etape;Combien de *demandes* ?
+3;etape;Combien de devis *signés* ?
+3;etape;Et en combien de *jours* ?
+3;trouvaille;Cinq chiffres | *suffisent* !
+4;complice;Un lundi, | un *voyant* s’allume : | les devis *traînent*.
+4;joie;Elle corrige le *mardi*, | pas en fin d’*année* !
+5;vous;Et vous ?
+5;question;Quel chiffre | regardez-vous | *chaque lundi* ?
+5;pose;Ce qu’on ne regarde pas | finit par nous *surprendre*.
+5;lien;Cliquez sur le *lien*, | on va choisir vos cadrans | *ensemble*.

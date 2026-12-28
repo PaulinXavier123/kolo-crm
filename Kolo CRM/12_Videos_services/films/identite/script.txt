@@ -1,0 +1,19 @@
+Identité visuelle
+0;suspense;Un flacon *vert*. | Une affiche *rose*. | Une page *bleue*.
+0;question;Combien d’entreprises | voyez-vous ?
+0;revelation;Une *seule* !
+1;complice;C’est celle d’Adjoua, | qui fabrique du beurre | de *karité*.
+1;constat;Hier, une cliente | a vu son affiche.
+1;deception;Aujourd’hui, elle passe | devant ses produits… | et ne les *reconnaît* pas.
+2;grave;À chaque nouvelle image, | Adjoua redevient | une *inconnue*.
+#2;revelation;Elle paie pour être vue, | mais *jamais* | pour être reconnue.
+3;kolo;Chez *Kolo*, on commence | par ce qui la rend *unique*.
+3;etape;La noix de karité | devient une *forme*.
+3;etape;La terre et la feuille | deviennent des *couleurs*.
+3;etape;Une écriture, | un style de photo,
+3;trouvaille;et *tout* parle | d’une seule voix !
+4;joie;Maintenant, même de loin, | même sans lire le nom, | on sait que c’est *elle* !
+5;vous;Et vous ?
+5;question;Si on cachait votre logo, | est-ce qu’on vous | *reconnaîtrait* encore ?
+#5;pose;Si la réponse est non, | chaque publicité | repart de *zéro*.
+5;lien;Cliquez sur le *lien*, | on va vous rendre | *reconnaissable*.

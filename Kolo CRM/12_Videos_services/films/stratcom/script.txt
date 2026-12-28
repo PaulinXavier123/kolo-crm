@@ -1,0 +1,18 @@
+Stratégie commerciale
+0;constat;Lundi, il vend aux *écoles*. | Mardi, aux *hôtels*. | Mercredi, à son *cousin*.
+0;complice;Franck ne s’arrête *jamais*.
+1;elan;Il court après *tout* | ce qui bouge !
+1;deception;Et le soir, | il n’a *rien* attrapé.
+2;revelation;Il ne manque pas | de *courage* !
+2;constat;Il lui manque un *choix*.
+3;kolo;Chez *Kolo*, | on commence par *trier*.
+3;etape;Quel client | *reste* longtemps ?
+3;etape;Quelle offre | lui faire *d’abord* ?
+3;etape;Et quel *chiffre* | on suit, | chaque semaine ?
+3;trouvaille;Une cible, | une offre, | un *cap* !
+4;complice;Franck ne voit plus | que des *hôtels*.
+4;joie;Il court *moins*. | Et il revient | avec des *contrats* !
+5;vous;Et vous ?
+5;question;Quel client | devriez-vous | *arrêter* de poursuivre ?
+5;pose;Dire oui à *tout le monde*, | c’est n’être prêt | pour *personne*.
+5;lien;Cliquez sur le *lien*, | on va choisir | *ensemble*.

@@ -1,0 +1,19 @@
+Architecture de marque
+0;question;Un hôtel, | une boulangerie | et des *camions* ?
+0;suspense;Avec le *même* nom | et le même logo ?
+1;complice;C’est le groupe | que Kader a bâti | en *vingt* ans.
+1;elan;Chaque année, | une *nouvelle* activité !
+1;deception;Résultat, on appelle l’hôtel | pour commander du pain.
+#1;grave;Et on hésite à dormir | chez un *transporteur*.
+2;revelation;Ses activités sont *bonnes* !
+2;constat;C’est la famille | qui n’est pas *rangée*.
+3;kolo;Chez *Kolo*, | on dessine l’*arbre*.
+3;etape;En bas, la marque mère. | Elle apporte la *confiance*.
+3;etape;Puis on décide | qui porte son *nom*, | et qui vole de ses propres ailes.
+3;trouvaille;Chaque branche sait | ce qu’elle promet, | et *à qui* !
+4;complice;L’hôtel remplit ses chambres. | La boulangerie vend du pain.
+4;joie;Et le groupe | paraît enfin | aussi *grand* qu’il l’est !
+5;vous;Et vous ?
+5;question;Vos clients savent-ils | *tout* ce que vous faites ?
+#5;pose;Quand tout se mélange, | vos activités | se font de l’*ombre*.
+5;lien;Cliquez sur le *lien*, | on va mettre de l’ordre | *ensemble*.

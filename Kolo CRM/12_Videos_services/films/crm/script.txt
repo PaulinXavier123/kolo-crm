@@ -1,0 +1,17 @@
+CRM
+0;suspense;Un *carnet*. | Bleu. | Un peu *mouillé*.
+0;grave;*Toute* l’entreprise | de Karim est *dedans*.
+1;constat;Les *numéros*, | les *devis*, | les promesses.
+1;complice;On devait rappeler | Monsieur Koffi… | *quand*, déjà ?
+1;deception;Mardi. | C’était *mardi*.
+2;revelation;Karim n’a pas mauvaise *mémoire* ! | Il a trop de *clients* | pour un carnet.
+3;kolo;*Kolo* installe | une mémoire qui *travaille*.
+3;etape;Chaque client | a sa *fiche*.
+3;etape;Chaque promesse | a sa *date*.
+3;etape;Et si on *oublie*, | elle rappelle !
+4;complice;Mardi matin, | une *alerte* : | appeler Monsieur Koffi.
+4;joie;Il décroche : | vous avez de la *parole*, vous !
+5;vous;Et vous ?
+5;question;Si votre carnet *disparaît* | ce soir, | qu’est-ce qu’il vous *reste* ?
+5;pose;Vos clients valent mieux | qu’un bout de *papier*.
+5;lien;Cliquez sur le *lien*, | on va les mettre à l’abri | *ensemble*.

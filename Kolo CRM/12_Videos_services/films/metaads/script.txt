@@ -1,0 +1,18 @@
+Meta Ads
+0;suspense;Un bouton *bleu*. | Booster la *publication*.
+0;complice;C’est *tentant*, non ?
+1;constat;Viviane clique, | *chaque* semaine.
+1;elan;Des *cœurs*, | des *pouces*, | des bravos !
+1;deception;Et dans la boutique, | *personne*.
+2;revelation;Elle a payé pour des *pouces*. | Alors elle a eu | des *pouces* !
+2;constat;La machine donne | ce qu’on lui *demande*.
+3;kolo;Chez *Kolo*, | on lui demande des *clients*.
+3;etape;Un *vrai* objectif : | des *messages*, | ou des *commandes*.
+3;etape;Une image | qui *arrête* le doigt.
+3;etape;Et on reparle à ceux | qui ont déjà *regardé*.
+4;complice;Cette semaine, | il y a *moins* de cœurs.
+4;joie;Mais on lui écrit : | vous avez ma *taille* ?
+5;vous;Et vous ?
+5;question;Votre dernier boost | a rapporté *quoi*, | exactement ?
+5;pose;Un cœur, | ça fait *plaisir*. | Une commande, | ça paie le *loyer*.
+5;lien;Cliquez sur le *lien*, | on va régler ça | *ensemble*.

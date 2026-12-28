@@ -1,0 +1,18 @@
+Création de contenu
+0;complice;Vingt-deux heures. | Le téléphone dans la main.
+0;suspense;Il faut publier… | mais publier *quoi* ?
+1;constat;Alors Carine fait | comme d’habitude : | une photo du produit, | le prix, et *bonne nuit*.
+1;deception;Résultat, | trois *j’aime*. | Dont sa cousine.
+2;grave;Ses clients | ne sont pas fatigués | de ses *produits*.
+2;revelation;Ils sont fatigués | de voir *toujours* | la même chose !
+3;kolo;Chez *Kolo*, | on part de leurs *questions*.
+3;etape;Comment bien *choisir* ?
+3;etape;Comment c’est *fabriqué* ?
+#3;etape;Qu’est-ce qu’il faut *éviter* ?
+3;trouvaille;Une seule question | donne une vidéo, | un carrousel, | et trois *publications* !
+4;complice;Carine prépare son mois | en un *après-midi*.
+4;joie;Et le soir, | elle *dort* !
+5;vous;Et vous ?
+5;question;Qu’est-ce que vos clients | vous demandent *toujours* ?
+5;pose;Si vous n’y répondez pas, | quelqu’un d’autre | le fera à votre *place*.
+5;lien;Cliquez sur le *lien*, | on va en faire | vos prochains contenus.

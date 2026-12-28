@@ -1,0 +1,18 @@
+Prospection
+0;constat;*Bonjour*, | je me permets de vous contacter…
+0;complice;Vous avez déjà *arrêté* de lire.
+1;constat;Thierry envoie ce message | *deux cents* fois.
+1;deception;Il reçoit *zéro* réponse.
+1;grave;C’est comme essayer | la même *clé* | sur deux cents portes.
+2;revelation;Prospecter, | ce n’est pas *insister* !
+2;constat;C’est arriver | avec la *bonne* clé.
+3;kolo;Avec *Kolo*, | on choisit *vingt* portes.
+3;etape;On *regarde* | qui vit derrière.
+3;etape;On écrit deux phrases | sur *leur* problème.
+3;etape;Et on *relance*, | poliment, | avec une idée *nouvelle*.
+4;complice;Vingt messages. | Une porte s’*ouvre*.
+4;joie;Elle dit : | vous tombez *bien* !
+5;vous;Et vos messages ?
+5;question;Parlent-ils de *vous*, | ou de celui | qui les *reçoit* ?
+5;pose;Un message pour tout le monde | finit à la *corbeille*.
+5;lien;Cliquez sur le *lien*, | on va trouver la clé | *ensemble*.

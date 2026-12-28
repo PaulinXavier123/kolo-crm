@@ -1,0 +1,17 @@
+Stratégie de développement
+0;elan;Une boutique. | *Deux*. | *Trois* !
+0;suspense;Et tout se met | à *trembler*.
+1;complice;Gérard vend des *beignets*.
+1;constat;Le premier point de vente | est toujours *plein*.
+1;deception;Alors il en ouvre deux *autres*, | d’un coup, | et le goût *change*.
+2;revelation;Grandir, | ce n’est pas *multiplier* !
+2;constat;C’est d’abord | avoir des *racines*.
+3;kolo;Avec *Kolo*, | on regarde *sous terre*.
+3;etape;Qu’est-ce qui *marche*, | et pourquoi ?
+3;etape;Qui peut le *refaire* | sans vous ?
+3;etape;Où pousser *ensuite*, | et avec quels *moyens* ?
+3;trouvaille;Une branche *après* l’autre !
+4;joie;Un an plus tard, | on ferme les yeux, | on goûte… | et c’est *Gérard* !
+5;vous;Et vous ?
+5;question;Si vous *doublez* demain, | qu’est-ce qui *casse* | en premier ?
+5;lien;Cliquez sur le *lien*, | on va faire pousser | la suite *ensemble*.

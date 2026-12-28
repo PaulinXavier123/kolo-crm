@@ -1,0 +1,19 @@
+Communication commerciale
+0;constat;Qualité. | Prix. | *Service*.
+0;question;Vous savez qui écrit ça ? | *Tout* le monde !
+1;complice;Rosine vend des *matelas*.
+1;elan;Sur son dépliant, | tout y est : | la mousse, la densité, | les *dimensions* !
+1;deception;Le client lit, | referme, et dit : | je vais *réfléchir*.
+2;grave;Il n’achète pas | une *densité*.
+2;revelation;Il achète | une bonne *nuit* !
+3;kolo;Chez *Kolo*, | on écoute les *clients*.
+3;etape;On reprend *leurs* mots.
+3;etape;On répond à leurs *doutes*.
+3;etape;On dit clairement | quoi faire *ensuite*.
+3;trouvaille;Une phrase, | une preuve, | un *geste* !
+4;suspense;Nouveau dépliant : | vous vous réveillez *fatigué* ?
+4;joie;Et là, | le client *s’assoit* !
+5;vous;Et vos documents ?
+5;question;Ils parlent de *vous*, | ou de votre client ?
+5;pose;Quand il ne s’y reconnaît pas, | il ne compare plus | que les *prix*.
+5;lien;Cliquez sur le *lien*, | on va les réécrire | *ensemble*.

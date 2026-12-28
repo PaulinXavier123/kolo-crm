@@ -1,0 +1,18 @@
+Marketing de contenu
+0;deception;*Achetez* ! | Achetez ! | *Achetez* !
+0;complice;Vous avez *reculé*, non ?
+1;constat;Salif vend des *semences*.
+1;constat;Tous les jours, | il répète ses *prix*.
+1;grave;Et tous les jours, | on fait *défiler*.
+2;revelation;On ne suit pas un *vendeur* ! | On suit quelqu’un | qui nous *aide*.
+3;kolo;Avec *Kolo*, | il pose le *mégaphone*.
+3;etape;Quand *planter* ?
+3;etape;Comment sauver une plante | *malade* ?
+3;etape;Combien d’*eau*, | et à quelle heure ?
+3;trouvaille;Il donne le conseil *d’abord*, | et la confiance *pousse* !
+4;complice;Trois mois plus tard, | un planteur arrive.
+4;joie;Il dit : | c’est vous qui avez | *sauvé* mes tomates !
+5;vous;Et vous ?
+5;question;Quel conseil donnez-vous | *gratuitement*, | tous les jours, | au comptoir ?
+5;pose;Il mérite d’être *lu* | par des milliers de gens.
+5;lien;Cliquez sur le *lien*, | on va le partager | *ensemble*.

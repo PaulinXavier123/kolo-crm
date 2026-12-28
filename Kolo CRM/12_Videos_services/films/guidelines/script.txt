@@ -1,0 +1,21 @@
+Brand guidelines
+0;suspense;Vous partez *dix* jours.
+0;question;Votre marque, | elle, fait quoi ?
+1;complice;Chez Didier, | trois nouvelles agences | ouvrent en même temps.
+1;constat;À Bouaké, | on répond aux clients | très *sérieusement*.
+1;elan;À San Pedro, | on met des blagues *partout* !
+1;deception;Et à Yamoussoukro, | on ne répond *pas*.
+#2;grave;Trois équipes, | trois *caractères*. | Le client, lui, est perdu.
+2;revelation;Didier n’a pas besoin | de tout *surveiller* !
+2;constat;Il a besoin | d’un mode d’*emploi*.
+3;kolo;*Kolo* écrit ce guide.
+3;etape;Comment on dit *bonjour*.
+3;etape;Comment on répond | à un client *mécontent*.
+3;etape;Ce qu’on montre en photo, | ce qu’on ne publie *jamais*.
+#3;trouvaille;Avec, à chaque page, | un exemple à *copier* !
+4;complice;Didier peut partir.
+4;joie;Dans les trois villes, | c’est la *même* maison !
+5;vous;Et chez vous ?
+5;question;Si vous éteignez | votre téléphone *demain*, | votre marque tient-elle ?
+5;pose;Si tout passe par vous, | votre entreprise | ne peut pas *grandir*.
+5;lien;Cliquez sur le *lien*, | on va écrire | ce guide *ensemble*.

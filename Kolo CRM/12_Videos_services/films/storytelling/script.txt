@@ -1,0 +1,21 @@
+Storytelling
+0;constat;Nous sommes leaders, | innovants et *dynamiques*.
+0;complice;Vous dormez *déjà* ?
+0;suspense;Alors écoutez *ça*.
+1;complice;La mère de Paul | vendait du *jus* | devant une école.
+1;constat;Paul portait la *glacière*.
+1;grave;Un jour, | la glacière s’est *cassée*.
+1;elan;Alors il a construit | un chariot | qui garde le *froid* !
+2;question;Vous avez retenu quoi ?
+2;revelation;Le *chariot*. | Pas les adjectifs !
+2;constat;On oublie les qualités. | On garde les *histoires*.
+3;kolo;Chez *Kolo*, | on cherche la *vôtre*.
+3;etape;Le jour où tout a *commencé*.
+3;etape;L’*obstacle*.
+3;etape;Et ce que ça change | pour le *client*.
+#3;trouvaille;Tout est vrai, | rien n’est *inventé* !
+4;joie;Paul ne vend plus un chariot. | Il vend l’idée | de sa *mère* !
+5;vous;Et vous ?
+5;question;Quelle histoire | n’avez-vous *jamais* racontée | à vos clients ?
+5;pose;C’est peut-être | la seule chose | qu’on ne peut pas *copier*.
+5;lien;Cliquez sur le *lien*, | on va la raconter | *ensemble*.

@@ -1,0 +1,18 @@
+Analyse concurrentielle
+0;constat;Le voisin baisse ses prix. | Josiane *aussi*.
+0;constat;Le voisin repeint en bleu. | Josiane *aussi*.
+0;question;Qui *décide* | chez Josiane ?
+1;grave;Le *voisin*.
+1;complice;Elle le regarde toute la *journée*.
+1;deception;Et les clients, eux, | ne voient plus | la *différence*.
+2;revelation;Observer un concurrent, | ce n’est pas le *copier* !
+2;constat;C’est chercher | ce qu’il ne fait *pas*.
+3;kolo;Avec *Kolo*, | on regarde le *plateau* entier.
+3;etape;Ce qu’ils *promettent* tous.
+3;etape;Ce que les clients | leur *reprochent*.
+3;etape;Et la case | que *personne* n’occupe.
+4;complice;Ici, *personne* | ne livre le dimanche.
+4;joie;Dimanche, | tout le quartier | appelle *Josiane* !
+5;vous;Et vous ?
+5;question;Que font *tous* vos concurrents, | *sauf* vous ?
+5;lien;Cliquez sur le *lien*, | on va trouver votre case | *ensemble*.

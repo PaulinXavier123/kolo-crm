@@ -1,0 +1,20 @@
+Communication événementielle
+0;elan;Quelle *belle* soirée ! | Les lumières, la musique, | le buffet !
+0;question;Et c’était pour *quelle* marque ? | Euh…
+1;complice;Binta fêtait | les *dix* ans | de sa société.
+1;constat;Trois cents invités, | un gros *budget*.
+1;deception;Le lendemain, | il reste des *ballons*… | et une facture.
+2;grave;Une fête, | ça se *termine*.
+2;revelation;Un événement, | ça laisse une *trace* !
+3;kolo;Chez *Kolo*, | on commence par la *fin*.
+3;etape;Que doit-on raconter | en *rentrant* ?
+3;etape;Avant, | on crée l’*attente*.
+3;etape;Pendant, | on fait *vivre* la marque.
+3;etape;Après, | on garde le *contact*.
+#3;trouvaille;Et chaque détail | raconte la *même* chose !
+4;complice;L’année suivante,
+4;joie;ce sont les invités | qui demandent la *date* !
+5;vous;Et votre dernier événement ?
+5;question;Combien d’invités | sont devenus *clients* ?
+5;pose;Si vous ne le savez pas, | vous avez offert | une *soirée*.
+5;lien;Cliquez sur le *lien*, | on va préparer la suite | *ensemble*.

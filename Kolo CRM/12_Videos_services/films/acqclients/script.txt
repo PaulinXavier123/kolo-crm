@@ -1,0 +1,17 @@
+Acquisition de clients
+0;suspense;La porte est *ouverte*. | La lumière est *allumée*.
+0;grave;Et Rachel *attend*.
+1;complice;Son salon de massage | est *magnifique*.
+1;constat;Les gens passent, | ils *ralentissent*…
+1;deception;ils n’osent pas *entrer*.
+2;revelation;Ils ne disent pas *non* ! | Ils ne savent pas | *comment* commencer.
+3;kolo;Avec *Kolo*, | on fait le premier *pas*.
+3;etape;On dit *clairement* | ce qui se passe à l’intérieur.
+3;etape;On propose une première fois, | *simple* et sans risque.
+3;etape;On montre l’avis | de ceux qui sont *entrés*.
+3;trouvaille;La porte | n’a pas *changé* ! | La *marche* a disparu.
+4;complice;Une dame pousse la porte : | je peux *essayer* ?
+4;joie;La semaine d’après, | elle a son *heure* !
+5;vous;Et chez vous ?
+5;question;Qu’est-ce qui *retient* | celui qui hésite encore ?
+5;lien;Cliquez sur le *lien*, | on va lui ouvrir | *ensemble*.

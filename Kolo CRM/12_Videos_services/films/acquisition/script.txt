@@ -1,0 +1,18 @@
+Stratégie d’acquisition
+0;question;Un tabouret | avec un seul *pied*, | vous vous *asseyez* ?
+1;complice;Jules, lui, | est assis *dessus*.
+1;constat;Tous ses clients | viennent du *bouche-à-oreille*.
+1;elan;Et ça marche *bien* !
+1;grave;Jusqu’au mois | où plus personne | n’a *parlé* de lui.
+2;revelation;Ce n’est pas son travail | qui a *baissé* !
+2;constat;C’est son *seul* pied | qui a cassé.
+3;kolo;Chez *Kolo*, | on ajoute des *pieds*.
+3;etape;Un pour être *trouvé*.
+3;etape;Un pour être *recommandé*.
+3;etape;Un pour aller *chercher*.
+3;trouvaille;On teste *petit*, | on garde ce qui *tient* !
+4;joie;Maintenant, quand un pied *faiblit*, | Jules reste *assis* !
+5;vous;Et vous ?
+5;question;D’où sont venus | vos *cinq* derniers clients ?
+5;pose;Si c’est toujours | du *même* endroit, | c’est *fragile*.
+5;lien;Cliquez sur le *lien*, | on va consolider | *ensemble*.

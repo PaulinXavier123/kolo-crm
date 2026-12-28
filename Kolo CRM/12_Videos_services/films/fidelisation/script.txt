@@ -1,0 +1,19 @@
+Fidélisation
+0;constat;On verse, | on verse, | on *verse*…
+0;deception;et le seau | n’est *jamais* plein.
+1;complice;Ismaël est *coiffeur*.
+1;elan;Chaque mois, | de *nouvelles* têtes !
+1;grave;Et chaque mois, | les anciennes *disparaissent*.
+2;revelation;Ses clients | ne sont pas *fâchés* !
+2;constat;Ils ont juste été *oubliés*.
+3;kolo;*Kolo* bouche les *trous*.
+3;etape;On note | ce qu’ils *aiment*.
+3;etape;On prend des *nouvelles*, | sans rien vendre.
+3;etape;Et on les remercie | *avant* qu’ils partent.
+3;trouvaille;Un petit *mot* | au bon moment !
+4;complice;Trois semaines plus tard, | un *message* : | on vous garde votre heure ?
+4;joie;Il revient… | avec son *frère* !
+5;vous;Et vous ?
+5;question;Quel client | n’avez-vous pas *revu* | depuis six mois ?
+5;pose;Il attend peut-être | juste un *signe*.
+5;lien;Cliquez sur le *lien*, | on va lui écrire | *ensemble*.

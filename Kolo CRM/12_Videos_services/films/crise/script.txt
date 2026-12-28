@@ -1,0 +1,19 @@
+Communication de crise
+0;suspense;Vingt et une heures. | Un client *furieux* | publie une vidéo.
+0;suspense;Vingt-trois heures. | Elle est *partout*.
+1;complice;Chez Estelle, | c’est la *panique*.
+1;constat;On efface les commentaires. | On accuse le *client*.
+1;grave;Puis on se tait. | Et le silence *parle* | à sa place.
+2;revelation;Ce qui fait mal, | ce n’est pas l’*erreur* !
+2;constat;C’est la réponse | qui *manque*.
+3;kolo;Avec *Kolo*, | on se prépare *avant*.
+3;etape;Qui *parle* ?
+3;etape;Qu’est-ce qu’on *vérifie* ?
+3;etape;Qu’est-ce qu’on dit, | dès la première *heure* ?
+3;trouvaille;On reconnaît, | on explique, | on *répare* !
+4;complice;Le lendemain, | le client *répond* : | merci.
+4;joie;Et ça aussi, | tout le monde l’a *vu* !
+5;vous;Et vous ?
+5;question;Si ça arrive *ce soir*, | qui répond | en votre nom ?
+5;pose;Le jour de la crise, | il est trop *tard* | pour chercher.
+5;lien;Cliquez sur le *lien*, | on va préparer | votre plan *ensemble*.

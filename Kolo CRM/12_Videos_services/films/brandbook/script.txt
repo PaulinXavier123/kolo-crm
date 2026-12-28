@@ -1,0 +1,19 @@
+Brand book
+0;complice;La recette de grand-mère, | tout le monde l’*adore*.
+0;question;Mais qui l’a *écrite* ?
+0;grave;*Personne*.
+#1;constat;Une entreprise, | c’est *pareil*.
+1;elan;Inès a tout dans la tête : | pourquoi elle a commencé, | ce qu’elle *refuse*, | ce dont elle rêve.
+1;deception;Mais quand un partenaire | lui demande un document, | elle envoie… | un *logo*.
+2;revelation;Un logo ne raconte *pas* | une histoire !
+2;grave;Et une histoire | qu’on n’écrit pas | finit par se *perdre*.
+3;kolo;Avec *Kolo*, | elle en fait un *livre*.
+3;etape;On y trouve ses débuts, | son combat, | ses valeurs.
+#3;etape;Son univers, | ses mots, ses images.
+3;trouvaille;Un livre qu’on *ouvre*, | et on comprend *tout* !
+4;complice;Le nouvel employé | le lit le premier *jour*.
+4;joie;Et le partenaire dit : | j’ai *envie* d’en être !
+5;vous;Et vous ?
+5;question;Votre histoire, | si vous ne la racontez pas *vous*, | qui va la raconter ?
+#5;pose;Ce qui n’est pas transmis, | un jour, | *disparaît*.
+5;lien;Cliquez sur le *lien*, | on va écrire la vôtre | *ensemble*.

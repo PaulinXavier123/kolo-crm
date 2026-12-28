@@ -1,0 +1,19 @@
+Community management
+0;complice;Un message arrive : | c’est *combien* ?
+0;suspense;Une heure. | Un jour. | *Trois* jours…
+1;constat;Quand Sandra répond, | la cliente a déjà acheté, | chez le *voisin*.
+1;elan;Pourtant, Sandra a | cinq *mille* abonnés !
+1;deception;Cinq mille personnes… | et *personne* | pour les accueillir.
+2;grave;Imaginez une boutique | pleine, | *sans* vendeur.
+2;revelation;Sa page, | c’est *exactement* ça !
+3;kolo;*Kolo* ouvre l’accueil.
+3;etape;On *répond*, | avec votre ton à vous.
+#3;etape;On calme celui | qui se *plaint*.
+3;etape;On fait parler | ceux qui *aiment*.
+3;trouvaille;Et on vous signale | celui qui veut *acheter* !
+4;complice;Peu à peu, | les abonnés | se répondent *entre* eux.
+4;joie;Ce n’est plus une page, | c’est une *communauté* !
+5;vous;Et chez vous ?
+5;question;Combien de messages | attendent encore | une *réponse* ?
+5;pose;Derrière chaque message oublié, | il y a une *personne*.
+5;lien;Cliquez sur le *lien*, | on va leur répondre | *ensemble*.

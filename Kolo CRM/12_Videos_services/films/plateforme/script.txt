@@ -1,0 +1,19 @@
+Plateforme de marque
+0;question;Que fait *votre* entreprise ?
+0;complice;Posez la question | à quatre de vos collègues.
+0;suspense;Vous risquez d’entendre | *quatre* réponses.
+1;constat;Le commercial parle de prix. | Le technicien parle de machines.
+1;constat;La comptable hésite, | et le patron, lui, | raconte *toute* l’histoire.
+1;deception;Le client, au milieu, | ne sait plus *qui* croire.
+2;revelation;Personne ne ment ! | Chacun *improvise*.
+#2;grave;Parce que rien | n’a jamais été *écrit*.
+3;kolo;{C’est là qu’on intervient. |} Chez *Kolo*, on pose | les *fondations*.
+3;etape;Pourquoi vous existez. | Ce que vous *promettez*.
+3;etape;{Les valeurs que vous | ne négociez jamais, |} Et la façon | dont vous *parlez*.
+3;trouvaille;Tout ça tient | sur une *seule* page !
+4;complice;Alors, la prochaine fois | qu’un client demande : | vous faites quoi ?
+4;joie;Tout le monde donne | la *même* réponse !
+5;vous;Et chez vous ?
+5;question;Si on posait la question | à votre équipe *demain*, | qu’est-ce qu’on entendrait ?
+#5;pose;Une équipe qui improvise, | c’est un client | qui *doute*.
+5;lien;Cliquez sur le *lien*, | on pose les bases *ensemble*.

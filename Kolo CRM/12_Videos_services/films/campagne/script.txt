@@ -1,0 +1,20 @@
+Campagne de communication
+0;elan;Grande promo ! | Samedi ! | Venez *nombreux* !
+0;deception;Samedi, il pleut… | et la boutique est *vide*.
+1;complice;Nadia avait pourtant | tout *préparé*.
+1;constat;Une affiche, | collée la *veille*.
+#1;constat;Une publication, | une *seule* fois.
+1;grave;Et un vendeur | qui n’était pas au *courant*.
+2;revelation;Une campagne, | ce n’est pas un *jour* !
+2;constat;C’est une histoire | qui *monte*.
+3;kolo;Avec *Kolo*, | on écrit les *épisodes*.
+3;etape;D’abord, on *intrigue*.
+3;etape;Ensuite, on *montre*.
+3;etape;Puis on rappelle, | *partout*, | avec la même image.
+3;trouvaille;Et le jour venu, | toute l’équipe | connaît le *message* !
+4;suspense;Le samedi suivant, | il pleut *encore*…
+4;joie;mais cette fois, | les gens ont pris | un *parapluie* !
+5;vous;Et vous ?
+5;question;Votre prochain lancement, | combien de personnes | l’attendent *déjà* ?
+5;pose;Si personne ne l’attend, | personne ne *viendra*.
+5;lien;Cliquez sur le *lien*, | on va créer l’attente | *ensemble*.

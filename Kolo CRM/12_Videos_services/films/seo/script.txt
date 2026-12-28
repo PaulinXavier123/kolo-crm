@@ -1,0 +1,18 @@
+Référencement naturel
+0;suspense;Trente-cinq *degrés*. | La clim s’*arrête*.
+0;question;Vous faites *quoi* ?
+0;complice;Vous *cherchez* | sur votre téléphone.
+1;constat;Lamine répare les climatiseurs, | à deux *rues* de chez vous.
+1;deception;Mais il est en *troisième* page.
+1;grave;Et la troisième page, | *personne* n’y va.
+2;revelation;Sa boutique est *bonne* ! | Elle est dans une rue *sans lumière*.
+3;kolo;Avec *Kolo*, | on allume la *rue*.
+3;etape;On cherche les *mots* | que tapent les clients.
+3;etape;On écrit les *réponses* | qu’ils attendent.
+3;etape;On répare ce qui *ralentit* | le site.
+3;trouvaille;Ça prend du *temps*, | mais ça *reste* !
+4;joie;Alors quand la clim s’arrête, | c’est *Lamine* | qu’on trouve !
+5;vous;Et vous ?
+5;question;Tapez votre *métier* | et votre ville. | Vous êtes *où* ?
+5;pose;Si on ne vous voit pas, | on appelle | celui d’*au-dessus*.
+5;lien;Cliquez sur le *lien*, | on va regarder | *ensemble*.

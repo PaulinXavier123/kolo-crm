@@ -1,0 +1,18 @@
+Étude de marché
+0;complice;Le local est *loué*. | Les murs sont *peints*.
+0;joie;Demain, Idriss ouvre | son bar à *soupes* !
+#1;constat;Il a tout prévu : | les *bols*, | la *carte*, | la musique.
+1;suspense;Sauf une *question*.
+1;grave;Ici, à midi, | qui veut une soupe *brûlante* ?
+2;revelation;Il a demandé à ses *amis* ! | Les amis disent toujours *oui*.
+3;kolo;Chez *Kolo*, | on demande aux *autres*.
+3;etape;On *écoute* ceux qui passent.
+3;etape;On *compte* ceux qui achètent.
+3;etape;On *goûte* | avant de construire.
+3;trouvaille;Et la réponse *surprend* !
+4;complice;Le soir, | il fait plus *frais*, | et ils ont *faim*.
+4;joie;Idriss ouvre à *dix-huit heures*. | Il y a la *queue* !
+5;vous;Et votre projet ?
+5;question;À combien d’*inconnus* | en avez-vous parlé ?
+5;pose;Une question posée *avant* | coûte moins cher | qu’un local *vide*.
+5;lien;Cliquez sur le *lien*, | on va les interroger | *ensemble*.
