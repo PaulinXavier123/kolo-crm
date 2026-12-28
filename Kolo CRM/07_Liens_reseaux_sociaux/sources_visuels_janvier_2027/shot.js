@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const J=JSON.parse(fs.readFileSync('jobs.json'));const b=await chromium.launch();const bad=[];
+await Promise.all([0,1,2].map(async w=>{const g=await b.newPage({viewport:{width:1080,height:1080}});for(let i=w;i<J.length;i+=3){const j=J[i],x=`${process.cwd()}/x${w}.html`;fs.writeFileSync(x,j.h);await g.goto('file://'+x);await g.evaluate(()=>document.fonts.ready);
+const r=await g.evaluate(old=>{const c=document.querySelector('.c'),t=c.getBoundingClientRect().top;let z=1;if(old&&old<t-22){z=(t+24)/old;document.querySelector('.p').style.transform=`scale(${z})`}
+const over=[...c.querySelectorAll('.l')].some(e=>e.scrollWidth>e.clientWidth||e.getBoundingClientRect().height>70);return {t,z,over,w:c.scrollWidth-c.clientWidth,f:document.fonts.check('700 48px O')}},j.old);
+await g.screenshot({path:'out/'+j.name,type:'jpeg',quality:93});if(r.z>1.45||r.over||r.w>0||r.t<400||!r.f)bad.push([j.name,r])}}));await b.close();console.log(J.length,'à regarder :',JSON.stringify(bad))})()
