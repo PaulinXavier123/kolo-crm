@@ -4,3 +4,11 @@ Ordre : clone.py (voix) → `moteur/prise.py <film> <dossier> A1 B1 …` → `mo
 Musique : « Curiosity », Diego Nava, Mixkit Stock Music Free License (réseaux sociaux et publicité en ligne autorisés). Sons d'eau synthétisés.
 Voix : synthèse Qwen3-TTS (Apache 2.0) d'après la voix off du film Koffi & Diabaté V3, à la demande de l'utilisateur. Ne pas publier l'extrait de voix.
 Photos : Unsplash et site Kolo. Marques et prix de la comparaison : fictifs.
+
+## Nouveau moteur 3D (`monde/`), depuis le 28/12/2026
+Le premier modèle (écran d'ordinateur, `films/strategie-de-marque`) a été refusé par le client. Le modèle suivi est `films/strategie` : une histoire en 3D, sans ordinateur.
+Récit : un problème précis → pourquoi ça bloque → la méthode Kolo → le résultat → une question à commenter → le lien.
+Un film = `film.json` (texte), `scene.js` (décor, jeu, caméra, sons, calés sur les mots par `w('mot',phrase,n)`).
+Voix fluide : `python3 moteur/voix.py <film> .2 .26 -l` (`-l` = débit libre, silences courts, pas de calage sur la mesure ; `souffles` dans film.json ajoute une respiration).
+Contrôle : `monde/planche.sh <film> t1,t2,… sortie.jpg`. Montage : `monde/finir.sh <film> son|images|film`.
+`monde/lib` : Three.js (licence MIT) et contours de la police Outfit (OFL). Awa, sa boutique et sa promesse « 48 h » sont fictives.
