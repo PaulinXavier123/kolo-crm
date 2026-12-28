@@ -1,0 +1,430 @@
+[
+ {
+  "l": 0,
+  "t": "Pourquoi une belle boutique peut rester vide ?",
+  "prise": "D2",
+  "k": 0,
+  "i": "intrigue : on pose une vraie question",
+  "reg": 4,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 1.05,
+  "apres": 0.28900000000000003,
+  "mots": {
+   "belle": [
+    1.5,
+    1.1,
+    1.5
+   ],
+   "vide": [
+    1.5,
+    1.15,
+    2
+   ]
+  }
+ },
+ {
+  "l": 0,
+  "t": "Regardez Awa !",
+  "prise": "D1",
+  "k": 1,
+  "i": "complice : on présente Awa",
+  "reg": 6,
+  "fin": -1,
+  "relief": 1,
+  "tempo": 1.0710000000000002,
+  "apres": 0.17,
+  "mots": {
+   "awa": [
+    1.5,
+    1.12,
+    1.5
+   ]
+  }
+ },
+ {
+  "l": 0,
+  "t": "Elle publie tous les jours, elle paie même de la publicité !",
+  "prise": "C1",
+  "k": 2,
+  "i": "énergie, elle se démène",
+  "reg": 6.5,
+  "fin": 2,
+  "relief": 1,
+  "tempo": 1.1340000000000001,
+  "db": 0.5,
+  "apres": 0.204,
+  "mots": {
+   "tous": [
+    1.5,
+    1.05,
+    1.5
+   ],
+   "même": [
+    2,
+    1.1,
+    2
+   ]
+  }
+ },
+ {
+  "l": 0,
+  "t": "Et pourtant… les gens passent devant, sans s’arrêter.",
+  "prise": "E2",
+  "k": 3,
+  "i": "la déception, on ralentit et on descend",
+  "reg": 1.8,
+  "fin": -5,
+  "relief": 1,
+  "tempo": 1.008,
+  "db": -0.5,
+  "apres": 0.306,
+  "mots": {
+   "pourtant": [
+    1.5,
+    1.12,
+    1
+   ],
+   "sans": [
+    0,
+    1.05,
+    1
+   ]
+  }
+ },
+ {
+  "l": 1,
+  "t": "Alors elle baisse ses prix… encore, et encore… jusqu’à travailler pour presque rien.",
+  "prise": "E1",
+  "k": 4,
+  "i": "on s'enfonce, de plus en plus bas",
+  "reg": 2,
+  "fin": -6,
+  "relief": 1,
+  "tempo": 1.05,
+  "db": -0.5,
+  "apres": 0.391,
+  "mots": {
+   "baisse": [
+    1,
+    1.05,
+    1
+   ],
+   "presque": [
+    -0.5,
+    1.15,
+    0.5
+   ],
+   "rien": [
+    -1,
+    1.15,
+    0
+   ]
+  }
+ },
+ {
+  "l": 2,
+  "t": "Mais ce qui bloque, ce n’est pas son produit !",
+  "prise": "C1",
+  "k": 5,
+  "i": "révélation, ferme et proche",
+  "reg": 3.5,
+  "fin": -3,
+  "relief": 1,
+  "tempo": 1.029,
+  "db": 0.8,
+  "apres": 0.255,
+  "mots": {
+   "bloque": [
+    1,
+    1.08,
+    1
+   ],
+   "pas": [
+    2.5,
+    1.12,
+    2.5
+   ]
+  }
+ },
+ {
+  "l": 2,
+  "t": "C’est que sa marque dit tout, à tout le monde !",
+  "prise": "E2",
+  "k": 6,
+  "i": "l'accumulation, ça déborde",
+  "reg": 5.5,
+  "fin": -2,
+  "relief": 1,
+  "tempo": 1.1130000000000002,
+  "db": 0.5,
+  "apres": 0.204,
+  "mots": {
+   "tout": [
+    2,
+    1.1,
+    2
+   ],
+   "monde": [
+    0.5,
+    1.05,
+    1
+   ]
+  }
+ },
+ {
+  "l": 2,
+  "t": "Et à la fin… personne ne se sent concerné.",
+  "prise": "E1",
+  "k": 7,
+  "i": "la conséquence, posée et grave",
+  "reg": 0.8,
+  "fin": -6,
+  "relief": 1,
+  "tempo": 0.9974999999999999,
+  "db": -0.5,
+  "apres": 0.425,
+  "mots": {
+   "personne": [
+    2,
+    1.12,
+    2
+   ]
+  }
+ },
+ {
+  "l": 3,
+  "t": "Chez Kolo, on remet tout dans l’ordre !",
+  "prise": "D1",
+  "k": 8,
+  "i": "on reprend la main, assuré",
+  "reg": 4.2,
+  "fin": -4,
+  "relief": 1,
+  "tempo": 1.05,
+  "db": 1,
+  "apres": 0.272,
+  "mots": {
+   "kolo": [
+    1.5,
+    1.08,
+    2
+   ],
+   "ordre": [
+    0,
+    1.05,
+    1
+   ]
+  }
+ },
+ {
+  "l": 3,
+  "t": "D’abord, on choisit à qui elle parle vraiment.",
+  "prise": "D2",
+  "k": 9,
+  "i": "pédagogue",
+  "reg": 3.4,
+  "fin": -4,
+  "relief": 1,
+  "tempo": 1.05,
+  "apres": 0.204,
+  "mots": {
+   "qui": [
+    2,
+    1.1,
+    2
+   ],
+   "vraiment": [
+    0,
+    1.08,
+    1
+   ]
+  }
+ },
+ {
+  "l": 3,
+  "t": "Ensuite, on trouve la promesse qu’elle seule peut tenir.",
+  "prise": "E2",
+  "k": 10,
+  "i": "pédagogue, un cran au-dessus",
+  "reg": 4.2,
+  "fin": -3,
+  "relief": 1,
+  "tempo": 1.05,
+  "apres": 0.204,
+  "mots": {
+   "promesse": [
+    1.2,
+    1.05,
+    1.5
+   ],
+   "seule": [
+    2,
+    1.15,
+    2
+   ]
+  }
+ },
+ {
+  "l": 3,
+  "t": "Et enfin, on dit cette promesse partout, de la même façon !",
+  "prise": "C2",
+  "k": 11,
+  "i": "on monte, conquérant",
+  "reg": 5.6,
+  "fin": 3,
+  "relief": 1,
+  "tempo": 1.0710000000000002,
+  "db": 0.8,
+  "apres": 0.34,
+  "mots": {
+   "partout": [
+    2.2,
+    1.12,
+    2.5
+   ],
+   "même": [
+    1,
+    1.08,
+    1.5
+   ]
+  }
+ },
+ {
+  "l": 4,
+  "t": "Résultat ?",
+  "prise": "E2",
+  "k": 12,
+  "i": "on tient en haleine",
+  "reg": 5,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 1.05,
+  "apres": 0.255
+ },
+ {
+  "l": 4,
+  "t": "La bonne cliente passe… elle lève les yeux…",
+  "prise": "D2",
+  "k": 13,
+  "i": "presque chuchoté, suspense",
+  "reg": 2,
+  "fin": 1.5,
+  "relief": 1,
+  "tempo": 0.9974999999999999,
+  "db": -1,
+  "apres": 0.17,
+  "mots": {
+   "bonne": [
+    1,
+    1.08,
+    1
+   ],
+   "lève": [
+    1,
+    1.05,
+    0.5
+   ]
+  }
+ },
+ {
+  "l": 4,
+  "t": "Et elle se dit : mais c’est exactement ce que je cherchais !",
+  "prise": "E2",
+  "k": 14,
+  "i": "la joie, elle a trouvé",
+  "reg": 6.5,
+  "fin": -2,
+  "relief": 1,
+  "tempo": 1.029,
+  "db": 1,
+  "apres": 0.3825,
+  "mots": {
+   "exactement": [
+    2.2,
+    1.12,
+    2.5
+   ]
+  }
+ },
+ {
+  "l": 5,
+  "t": "Et vous ?",
+  "prise": "E2",
+  "k": 15,
+  "i": "on s'adresse à la personne",
+  "reg": 4,
+  "fin": 6,
+  "relief": 1,
+  "tempo": 0.9974999999999999,
+  "apres": 0.323
+ },
+ {
+  "l": 5,
+  "t": "Si votre marque tenait en une seule phrase, ce serait laquelle ?",
+  "prise": "E1",
+  "k": 16,
+  "i": "on fait réfléchir, posé",
+  "reg": 3.2,
+  "fin": 5,
+  "relief": 1,
+  "tempo": 1.008,
+  "apres": 0.306,
+  "mots": {
+   "seule": [
+    1.8,
+    1.12,
+    2
+   ],
+   "laquelle": [
+    1,
+    1.08,
+    1.5
+   ]
+  }
+ },
+ {
+  "l": 5,
+  "t": "Écrivez-la en commentaire !",
+  "prise": "E1",
+  "k": 17,
+  "i": "invitation franche",
+  "reg": 6,
+  "fin": 1,
+  "relief": 1,
+  "tempo": 1.0710000000000002,
+  "db": 0.8,
+  "apres": 0.255,
+  "mots": {
+   "commentaire": [
+    1,
+    1.05,
+    1.5
+   ]
+  }
+ },
+ {
+  "l": 5,
+  "t": "Et si vous la cherchez encore, cliquez sur le lien, on va la trouver ensemble.",
+  "prise": "D1",
+  "k": 18,
+  "i": "chaleureux, rassurant",
+  "reg": 3.2,
+  "fin": -4,
+  "relief": 1,
+  "tempo": 1.029,
+  "apres": 0.085,
+  "mots": {
+   "lien": [
+    1.5,
+    1.08,
+    2
+   ],
+   "ensemble": [
+    0.5,
+    1.12,
+    1
+   ]
+  }
+ }
+]
