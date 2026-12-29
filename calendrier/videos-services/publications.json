@@ -552,6 +552,28 @@
    "corrige": null
   },
   {
+   "n": 26,
+   "date": "23/01/2027",
+   "jour": "Samedi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants exposés aux critiques publiques",
+   "message": "Ce qui fait mal, c'est la réponse qui manque",
+   "hook": "21 heures. Un client furieux publie une vidéo. 23 heures. Elle est partout.",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "21 heures. Un client furieux publie une vidéo. 23 heures. Elle est partout.\n\nChez Estelle, c'est la panique. On efface les commentaires. On accuse le client. Puis on se tait, et le silence parle à sa place.\n\nCe qui fait mal, ce n'est pas l'erreur. C'est la réponse qui manque.\n\nLa communication de crise se prépare avant :\n1. Qui parle ?\n2. Qu'est-ce qu'on vérifie ?\n3. Qu'est-ce qu'on dit, dès la première heure ?\n\nEt vous ? Si ça arrive ce soir, qui répond en votre nom ? Le jour de la crise, il est trop tard pour chercher.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#CommunicationDeCrise #Reputation #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre sur mesure et demandes reçues",
+   "audit": false,
+   "page": "offre-sur-mesure",
+   "pageNom": "Offre sur mesure",
+   "img": "calendrier/videos-services/26-communication-de-crise-v1.jpg",
+   "video": "calendrier/videos-services/26-communication-de-crise-v1.mp4",
+   "slides": 1,
+   "corrige": null
+  },
+  {
    "n": 27,
    "date": "24/01/2027",
    "jour": "Dimanche",
