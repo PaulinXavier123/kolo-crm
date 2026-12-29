@@ -484,6 +484,28 @@
    "video": "calendrier/videos-services/22-strategie-editoriale-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 23,
+   "date": "20/01/2027",
+   "jour": "Mercredi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants qui se décrivent avec les mêmes adjectifs que les autres",
+   "message": "On oublie les qualités, on garde les histoires",
+   "hook": "« Nous sommes leaders, innovants et dynamiques. » Vous dormez déjà ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "« Nous sommes leaders, innovants et dynamiques. » Vous dormez déjà ?\n\nAlors écoutez ça. La mère de Paul vendait du jus devant une école. Paul portait la glacière. Un jour, la glacière s'est cassée. Alors il a construit un chariot qui garde le froid.\n\nVous avez retenu quoi ? Le chariot. Pas les adjectifs.\n\nLe storytelling part de votre vraie histoire :\n1. Le jour où tout a commencé.\n2. L'obstacle.\n3. Ce que ça change pour le client. Tout est vrai, rien n'est inventé.\n\nEt vous ? Quelle histoire n'avez-vous jamais racontée à vos clients ? C'est peut-être la seule chose qu'on ne peut pas copier.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#Storytelling #Marque #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Stratégie de marque et demandes reçues",
+   "audit": false,
+   "page": "strategie-de-marque",
+   "pageNom": "Stratégie de marque",
+   "img": "calendrier/videos-services/23-storytelling-v1.jpg",
+   "video": "calendrier/videos-services/23-storytelling-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
