@@ -418,6 +418,28 @@
    "video": "calendrier/videos-services/19-relations-publiques-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 20,
+   "date": "17/01/2027",
+   "jour": "Dimanche",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises qui organisent des événements sans retour",
+   "message": "Une fête se termine, un événement laisse une trace",
+   "hook": "Quelle belle soirée ! Et c'était pour quelle marque ? Euh…",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Quelle belle soirée ! Et c'était pour quelle marque ? Euh…\n\nBinta fêtait les dix ans de sa société. Trois cents invités, un gros budget. Le lendemain, il reste des ballons… et une facture.\n\nUne fête, ça se termine. Un événement, ça laisse une trace.\n\nAlors on commence par la fin : que doit-on raconter en rentrant ?\n1. Avant, on crée l'attente.\n2. Pendant, on fait vivre la marque.\n3. Après, on garde le contact.\n\nEt vous ? Votre dernier événement, combien d'invités sont devenus clients ? Si vous ne le savez pas, vous avez offert une soirée.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#Evenementiel #CommunicationEvenementielle #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre sur mesure et demandes reçues",
+   "audit": false,
+   "page": "offre-sur-mesure",
+   "pageNom": "Offre sur mesure",
+   "img": "calendrier/videos-services/20-communication-evenementielle-v1.jpg",
+   "video": "calendrier/videos-services/20-communication-evenementielle-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
