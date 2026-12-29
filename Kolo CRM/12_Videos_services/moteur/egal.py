@@ -7,12 +7,19 @@ S='/tmp/claude-0/s/628525520403/scratchpad/';sys.path.insert(0,S+'sv')
 from phon import n as pn,ph
 f,src=sys.argv[1:3];FIN=float(sys.argv[3]) if len(sys.argv)>3 else 37.6;H='/home/user/kolo-videos/films/'+f+'/';D=json.load(open(H+'jeu.json'));ESSAI=os.environ.get('ESSAI')
 nz=lambda s:re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',s.lower().replace('œ','oe')) if not unicodedata.combining(c)))
-def asr(x,sr):
-    """au-delà de 20 s, transcrit en deux morceaux coupés dans un silence : le modèle oublie parfois la fin des longs extraits"""
-    if len(x)>20*sr:
-        h=int(.05*sr);a,b=int(.4*len(x)),int(.6*len(x));e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(a,b,h)]);k=5;m=np.convolve(e,np.ones(k)/k,'valid');c=a+(int(m.argmin())+k//2)*h+h//2
-        return asr1(x[:c],sr)+[[w,t+c/sr] for w,t in asr1(x[c:],sr)]
-    return asr1(x,sr)
+def coupe(x,sr,n):
+    """n-1 coupures dans les silences les plus calmes près des points réguliers"""
+    h=int(.05*sr);L=len(x);c=[0]
+    for q in range(1,n):
+        a,b=int(max((q-.35)/n,0)*L),int((q+.35)/n*L);e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(a,b,h)]);k=5;m=np.convolve(e,np.ones(k)/k,'valid');c.append(a+(int(m.argmin())+k//2)*h+h//2)
+    return c+[L]
+CACHE={}
+def asr(x,sr,n=2):
+    """écoute en n morceaux coupés dans les silences : le modèle oublie parfois la fin des longs extraits"""
+    k=(len(x),float(np.abs(x).sum()),n)
+    if k not in CACHE:
+        c=coupe(x,sr,n if len(x)>n*4*sr else 1);CACHE[k]=[[w,t+a/sr] for a,b in zip(c,c[1:]) for w,t in asr1(x[a:b],sr)]
+    return CACHE[k]
 def asr1(x,sr):
     global R
     if 'R' not in globals():
@@ -24,7 +31,12 @@ def asr1(x,sr):
         else:w[-1][0]+=k
     return w
 def cale(x,sr,W):
-    A=[(nz(m),t) for m,t in asr(x,sr) if nz(m)];B=[nz(w) for w in W];tm=[None]*len(W);L=len(x)/sr
+    B=[nz(w) for w in W];A=None;br=0
+    for n in(2,4,3):
+        A_=[(nz(m),t) for m,t in asr(x,sr,n) if nz(m)];r_=difflib.SequenceMatcher(None,''.join(a for a,_ in A_),''.join(B),autojunk=False).ratio()
+        if A is None or r_>br:A,br=A_,r_
+        if br>.985:break
+    tm=[None]*len(W);L=len(x)/sr
     r=difflib.SequenceMatcher(None,''.join(a for a,_ in A),''.join(B),autojunk=False).ratio();faux=[]
     # alignement au caractère : robuste aux mots collés ou coupés par la reconnaissance
     ca=[(c,t+i*.055) for (m,t) in A for i,c in enumerate(m)];cb=[(c,k,i) for k,m in enumerate(B) for i,c in enumerate(m)]
@@ -39,12 +51,16 @@ def cale(x,sr,W):
 def pron(x,sr,brut):
     """compare les sons entendus et les sons voulus : (note 0-1, mots mal dits)"""
     ns=lambda t:re.sub(r'\([a-z-]+\)','',ph(t));net=lambda t:re.sub('[ˈˌː ‿-]','',ns(t)).replace('ɑ̃','A').replace('ɔ̃','O').replace('ɛ̃','I').replace('œ̃','I').replace('ɑ','a').replace('ɔ','o').replace('ɛ','e').replace('œ','ø').replace('ə','')
-    a=''.join(net(m) for m,_ in asr(x,sr) if nz(m));B=[net(w) for w in brut];b=''.join(B);ix=[k for k,w in enumerate(B) for _ in w];M=difflib.SequenceMatcher(None,a,b,autojunk=False);bad={}
-    for op,_,_,b0,b1 in M.get_opcodes():
-        if op!='equal':
-            for q in range(b0,max(b1,b0+1)):
-                if q<len(ix):bad[ix[q]]=bad.get(ix[q],0)+1
-    return M.ratio(),[brut[k] for k,c in bad.items() if c>=max(2,.45*len(B[k]))]
+    B=[net(w) for w in brut];b=''.join(B);ix=[k for k,w in enumerate(B) for _ in w];best=0;mal=None
+    for n in(2,4,3):
+        a=''.join(net(m) for m,_ in asr(x,sr,n) if nz(m));M=difflib.SequenceMatcher(None,a,b,autojunk=False);bad={}
+        for op,_,_,b0,b1 in M.get_opcodes():
+            if op!='equal':
+                for q in range(b0,max(b1,b0+1)):
+                    if q<len(ix):bad[ix[q]]=bad.get(ix[q],0)+1
+        v={k for k,c in bad.items() if c>=max(2,.45*len(B[k]))};mal=v if mal is None else mal&v;best=max(best,M.ratio())
+        if not mal:break
+    return best,[brut[k] for k in sorted(mal)]
 def silences(x,sr,mini=.09):
     e=np.sqrt(np.convolve(x**2,np.ones(int(.015*sr))/int(.015*sr),'same'));a=e>.035*np.percentile(e,97);d=np.flatnonzero(np.diff(np.r_[1,a,1]));z=d.reshape(-1,2)
     return [(p/sr,q/sr) for p,q in z if q-p>mini*sr]
