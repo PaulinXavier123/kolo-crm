@@ -684,6 +684,28 @@
    "corrige": null
   },
   {
+   "n": 33,
+   "date": "30/01/2027",
+   "jour": "Samedi",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants dont tous les clients viennent du bouche-à-oreille",
+   "message": "Une seule source de clients, c'est fragile",
+   "hook": "Un tabouret avec un seul pied, vous vous asseyez ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Un tabouret avec un seul pied, vous vous asseyez ?\n\nJules, lui, est assis dessus. Tous ses clients viennent du bouche-à-oreille. Et ça marche bien, jusqu'au mois où plus personne n'a parlé de lui.\n\nCe n'est pas son travail qui a baissé. C'est son seul pied qui a cassé.\n\nUne stratégie d'acquisition ajoute des pieds :\n1. Un pour être trouvé.\n2. Un pour être recommandé.\n3. Un pour aller chercher.\n\nEt vous ? D'où sont venus vos cinq derniers clients ? Si c'est toujours du même endroit, c'est fragile.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#Acquisition #DeveloppementCommercial #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/33-acquisition-v1.jpg",
+   "video": "calendrier/videos-services/33-acquisition-v1.mp4",
+   "slides": 1,
+   "corrige": null
+  },
+  {
    "n": 34,
    "date": "31/01/2027",
    "jour": "Dimanche",
