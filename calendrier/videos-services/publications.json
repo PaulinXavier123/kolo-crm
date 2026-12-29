@@ -682,6 +682,28 @@
    "video": "calendrier/videos-services/32-generation-de-leads-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 34,
+   "date": "31/01/2027",
+   "jour": "Dimanche",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Dirigeants qui multiplient les actions sans direction",
+   "message": "Il ne manque pas d'énergie, il manque une destination",
+   "hook": "Le moteur tourne. Le réservoir est plein. Et on va où ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Le moteur tourne. Le réservoir est plein. Et on va où ?\n\nOusmane fabrique du savon. En un an, il lance six parfums, trois formats, deux gammes. Il roule vite… et il tourne en rond.\n\nIl ne lui manque pas de l'énergie. Il lui manque une destination.\n\nLe marketing stratégique ouvre la carte :\n1. Quel client veut-on servir ?\n2. Pourquoi nous, et pas un autre ?\n3. À quoi dit-on non ?\n\nEt vous ? Si je demande à votre équipe où vous allez, elle répond quoi ? Si chacun donne une réponse différente, la route n'est pas tracée.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#MarketingStrategique #Strategie #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/34-marketing-strategique-v1.jpg",
+   "video": "calendrier/videos-services/34-marketing-strategique-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
