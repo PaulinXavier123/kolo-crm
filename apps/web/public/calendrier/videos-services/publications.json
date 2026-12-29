@@ -726,6 +726,28 @@
    "video": "calendrier/videos-services/34-marketing-strategique-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 35,
+   "date": "01/02/2027",
+   "jour": "Lundi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Équipes dont les plans restent dans un tiroir",
+   "message": "Un plan ne se réalise pas tout seul",
+   "hook": "Ce plan est magnifique. 40 pages. Il dort dans un tiroir depuis mars.",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Ce plan est magnifique. 40 pages. Il dort dans un tiroir depuis mars.\n\nPrisca y croyait pourtant. Mais lundi, il y a une urgence. Mardi, aussi.\n\nUn plan ne se réalise pas tout seul. Il lui faut des dates, et des mains.\n\nLe marketing opérationnel ouvre le tiroir :\n1. Découper en petites actions.\n2. Donner à chacune un jour et un responsable.\n3. Faire, mesurer, corriger.\n\nEt vous ? Quelle bonne idée attend encore que vous ayez le temps ? Le temps ne viendra pas tout seul.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#MarketingOperationnel #Execution #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/35-marketing-operationnel-v1.jpg",
+   "video": "calendrier/videos-services/35-marketing-operationnel-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
