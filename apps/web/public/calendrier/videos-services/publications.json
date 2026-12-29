@@ -550,6 +550,28 @@
    "video": "calendrier/videos-services/25-photo-et-video-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 27,
+   "date": "24/01/2027",
+   "jour": "Dimanche",
+   "heure": "12h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises qui ne savent pas ce qu'on trouve sur elles en ligne",
+   "message": "Avant de vous appeler, le client a déjà cherché votre nom",
+   "hook": "Avant de vous appeler, il a déjà cherché votre nom. Qu'est-ce qu'il a trouvé ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Avant de vous appeler, il a déjà cherché votre nom. Qu'est-ce qu'il a trouvé ?\n\nUn avis, deux étoiles, vieux de trois ans. Une ancienne adresse. Et la photo d'une autre entreprise. Martin croit que le client a changé d'avis. En vrai, il n'a jamais osé appeler.\n\nVotre première vitrine, c'est ce que l'on trouve quand on vous cherche.\n\nTravailler sa réputation, c'est :\n1. Corriger ce qui est faux.\n2. Répondre à chaque avis, même au pire.\n3. Inviter les clients contents à le dire. De vrais avis, de vrais gens.\n\nEt vous ? Depuis quand n'avez-vous pas cherché votre propre nom ? Vos clients, eux, l'ont peut-être fait aujourd'hui.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#Reputation #EReputation #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Audit digital complet et demandes reçues",
+   "audit": false,
+   "page": "audit-digital-complet",
+   "pageNom": "Audit digital complet",
+   "img": "calendrier/videos-services/27-reputation-v1.jpg",
+   "video": "calendrier/videos-services/27-reputation-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }

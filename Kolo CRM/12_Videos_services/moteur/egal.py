@@ -29,7 +29,14 @@ def asr1(x,sr):
     for k,t in zip(s.result.tokens,s.result.timestamps):
         if k[0] in ' ▁' or not w:w.append([k.strip(' ▁'),max(0,t-.2)])
         else:w[-1][0]+=k
-    return w
+    o=[]
+    for i,(m,t) in enumerate(w):
+        q=re.match(r'^(\d+)h(\W*)$',m);n=HR.get(q[1]) if q else None
+        if n:
+            z=min(w[i+1][1] if i+1<len(w) else t+1.2,t+1.2);e=(z-t)*.85/len(n);o+=[[v+(q[2] if j==len(n)-1 else ''),t+j*e] for j,v in enumerate(n)]
+        else:o.append([m,t])
+    return o
+HR={k:v.split() for k,v in {'9':'neuf heures','12':'douze heures','18':'dix-huit heures','20':'vingt heures','21':'vingt et une heures','22':'vingt-deux heures','23':'vingt-trois heures'}.items()}
 def cale(x,sr,W):
     B=[nz(w) for w in W];A=None;br=0
     for n in(2,4,3):
