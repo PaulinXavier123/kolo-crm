@@ -134,6 +134,28 @@
    "corrige": null
   },
   {
+   "n": 7,
+   "date": "04/01/2027",
+   "jour": "Lundi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises dont le logo est trop chargé",
+   "message": "Un logo sert à être retrouvé, pas à tout expliquer",
+   "hook": "Vous avez deux secondes. Vous avez vu le logo ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Vous avez deux secondes. Vous avez vu le logo ?\n\nNon ? C'est normal. Moussa y a mis un globe, une poignée de main, un camion et trois couleurs, pour tout dire. Sur la route, on ne voit qu'une tache. Sur un téléphone, on ne voit plus rien.\n\nUn logo n'est pas là pour tout expliquer. Il est là pour qu'on vous retrouve.\n\nAlors on enlève :\n1. Garder une seule idée.\n2. En faire un seul signe.\n3. Le tester : tout petit, en noir et blanc, de loin, en mouvement.\n\nEt vous ? Réduit à la taille d'un ongle, votre logo se lit-il encore ? S'il faut l'expliquer, c'est qu'il ne travaille pas pour vous.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#Logo #Design #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Identité de marque et demandes reçues",
+   "audit": false,
+   "page": "identite-de-marque",
+   "pageNom": "Identité de marque",
+   "img": "calendrier/videos-services/07-logo-v1.jpg",
+   "video": "calendrier/videos-services/07-logo-v1.mp4",
+   "slides": 1,
+   "corrige": null
+  },
+  {
    "n": 8,
    "date": "05/01/2027",
    "jour": "Mardi",
