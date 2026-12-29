@@ -29,6 +29,13 @@ def asr1(x,sr):
     for k,t in zip(s.result.tokens,s.result.timestamps):
         if k[0] in ' ▁' or not w:w.append([k.strip(' ▁'),max(0,t-.2)])
         else:w[-1][0]+=k
+    i=0
+    while i<len(w)-1:   # « 10 000 » s'entend « dix mille »
+        q=re.match(r'^000(\W*)$',w[i+1][0])
+        if re.match(r'^\d{1,3}$',w[i][0]) and q:
+            w[i+1][0]='mille'+q[1]
+            if w[i][0]=='1':del w[i];continue
+        i+=1
     o=[]
     for i,(m,t) in enumerate(w):
         q=re.match(r'^(\d+)h(\W*)$',m);n=HR.get(q[1]) if q else None
