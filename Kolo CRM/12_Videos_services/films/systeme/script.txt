@@ -3,14 +3,14 @@ Système graphique
 0;constat;Une fête, *une* autre affiche.
 0;deception;Et à chaque fois, | on repart d’une page *blanche*.
 1;complice;Chez Clarisse, | qui tient une boulangerie, | c’est *toutes* les semaines.
-1;elan;Chercher une idée, | choisir une couleur, | recommencer… | et publier en *retard*.
+1;elan;Chercher une idée, | choisir une couleur, | {recommencer… |} et publier en *retard*.
 2;question;Elle manque d’idées ?
 2;revelation;*Non* ! | Elle manque de *pièces* | qui s’emboîtent.
 3;kolo;C’est ce que *Kolo* | lui dessine : | un système.
 3;etape;Une forme, celle | de son *croissant*.
 3;etape;Une grille, | qui range tout.
-3;etape;Quatre couleurs, | un motif, des icônes.
-3;trouvaille;Et comme avec des briques, | on assemble : | l’affiche, le menu, | le sac, la *story* !
+3;etape;Quatre couleurs, | {un motif,} des icônes.
+3;trouvaille;Et comme avec des briques, | on assemble : | l’affiche, le menu, | {le sac,} la *story* !
 4;complice;Ce qui prenait trois jours
 4;joie;se fait maintenant | en *une* matinée !
 #4;constat;Et tout se ressemble, | sans *jamais* se répéter.

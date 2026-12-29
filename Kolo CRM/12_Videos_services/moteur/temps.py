@@ -12,7 +12,7 @@ for l,s in enumerate(V):
         bl.append({'l':l,'m':m})
 assert i==len(W);FV=T[-1]['fin']
 for a,b in zip(bl,bl[1:]):a['fin']=b['m'][0][1]
-bl[-1]['fin']=FV;D=float(np.ceil((FV+.6)/.75)*.75);DUR=round(max(FV+1.9,min(44.9,D+1.8)),2);o=np.zeros(int(DUR*sr));k=min(len(x),len(o));o[:k]=x[:k];sf.write(F+'voix.wav',o,sr)
+bl[-1]['fin']=FV;D=float(np.ceil((FV+.6)/.75)*.75);DUR=40.0;D=min(D,38.25);assert FV<38.1,('voix trop longue',FV);o=np.zeros(int(DUR*sr));k=min(len(x),len(o));o[:k]=x[:k];sf.write(F+'voix.wav',o,sr)
 c=[0.]+[round(next(b['m'][0][1] for b in bl if b['l']==l)-.12,3) for l in range(1,len(V))]
 od=json.load(open(F+'film.json')).get('ordre');q=iter([t for *_,t in W]);od=[[w,l,1e9 if c_ else next(q)] for w,l,c_ in od] if od else None
 json.dump(dict(ordre=od,mots=bl,fin=DUR,c=c,accord=D,fv=round(FV,3)),open(F+'temps.json','w'),ensure_ascii=False);print('voix',FV,'film',DUR,c)

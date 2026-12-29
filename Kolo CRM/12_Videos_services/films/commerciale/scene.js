@@ -36,6 +36,6 @@ export const monte=async X=>{const{plan:R,w,ph,J}=X;
   if(l.ouvre(t,cl_,cm+.5,{m:'droite'})){p(lD,{x:540,y:mix(1900,770,back(P(t,cl_+.03,.55),1.1)),r:-1.5});p(lM,{x:410,y:715,s:.85});const[s,v]=vie(t,tFt-.25);p(lF,{x:390,y:480,s,o:v})}
   if(m.ouvre(t,cm,cn+.5,{m:'cercle'})){const u=P(t,tAs-.4,.35),q_=t>tAs-.05?Math.exp(-(t-tAs+.05)*6)*Math.cos((t-tAs)*22):0;p(mM,{x:540,y:1130,s:1.250,sy:1-.14*q_});p(mP,{x:540,y:mix(560,790,inn(u))+(t<tAs-.4?10*Math.sin(t*6):18*q_),s:1.050});const[s,v]=vie(t,tAs+.05);p(mT,{x:540,y:300,s,o:v,r:-4});mE.jette(t,tAs,540,1000,560)}
   if(n.ouvre(t,cn,cq+.5,{m:'cercle'})){nT.a(t,cn+.1,tIl-.08,{x:540,y:740});nB.forEach((o,i)=>{const g=glisse(t,[tIl-.02,tOu-.1][i],1e9,i?500:-500,0);p(o,{x:(i?795:285)+g.x,y:740,o:g.o,s:i?pulse(t,tOu+.5,.05):1})})}
-  if(q.ouvre(t,cq,Z.cv+.5,{m:'haut'})){qE.forEach((o,i)=>{const[s,v]=vie(t,cq+.15+i*.14);p(o,{x:310+(i%2)*460,y:620+(i/2|0)*380,s:s*(i===3?pulse(t,tPx,.1):1),o:v})});const u=io(P(t,cq+.6,Math.max(.6,tPx-cq-.6)));p(qL,{x:mix(330,800,u)+20*Math.sin(t*3),y:mix(640,1040,u),o:P(t,cq+.4,.2)});qT.a(t,tPx-.45,1e9,{x:540,y:280})}
+  if(q.ouvre(t,cq,Z.cv+.5,{m:'haut'})){qE.forEach((o,i)=>{const[s,v]=vie(t,cq+.15+i*.14);p(o,{x:310+(i%2)*460,y:620+(i/2|0)*380,s:s*(i===3?pulse(t,tPx,.1):1),o:v})});const u=io(P(t,cq+.6,Math.max(.6,tPx-cq-.6)));p(qL,{s:1.55,x:mix(333,793,u)+6*Math.sin(t*3),y:mix(613,993,u),o:P(t,cq+.4,.2)});qT.a(t,tPx-.45,1e9,{x:540,y:280})}
   Z.a(t)};
  return{plat:true,anime,bouge:bouge(anime),sons:S,dessus:Z.F,muet:Z.cZ+.5}};

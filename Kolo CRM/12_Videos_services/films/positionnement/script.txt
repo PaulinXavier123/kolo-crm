@@ -9,12 +9,12 @@ Positionnement
 2;grave;C’est qu’il n’a *aucune* place | dans la tête des gens.
 3;kolo;Chez *Kolo*, on va lui | trouver la sienne.
 3;etape;D’abord, on regarde | les places *déjà* prises.
-3;etape;Ensuite, on cherche | celle qui est *libre*, | et qui compte vraiment | pour ses clients.
+3;etape;Ensuite, on cherche | celle qui est *libre*. {| et qui compte vraiment | pour ses clients.}
 3;trouvaille;Pour Yao, ce sera | *l’après-match* !
 3;etape;Et enfin, *tout* le dit : | le nom, l’étiquette, | le message.
-4;haleine;Résultat ?
+#4;haleine;Résultat ?
 #4;suspense;Au bord du terrain, | plus personne ne demande | le moins cher.
-4;joie;On demande : | un *Après-match*, bien *frais* !
+4;joie;On demande : | un *Après-match* ! {bien *frais*.}
 5;vous;Et vous ?
 5;question;Quand un client vous compare, | que voit-il d’autre | que le *prix* ?
 #5;pose;Si rien ne vous distingue, | même un *excellent* travail | finit par se brader.

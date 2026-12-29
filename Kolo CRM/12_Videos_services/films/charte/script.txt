@@ -2,7 +2,7 @@ Charte graphique
 0;complice;Lundi, votre logo est *parfait*.
 0;constat;Mardi, l’imprimeur | l’étire un *peu*.
 0;constat;Mercredi, un stagiaire | change le vert.
-0;elan;Jeudi, on ajoute une ombre, | un contour, | et une *étoile* !
+0;elan;Jeudi, on ajoute une ombre, {| un contour,} | et une *étoile* !
 0;question;Vendredi… | c’est *encore* le vôtre ?
 #1;deception;Personne n’a voulu mal faire.
 1;grave;Mais au bout d’un an, | votre marque a *vingt* visages.

@@ -10,7 +10,6 @@ guidelines
 brandbook
 architecture
 rebranding
-
 comstrat
 contenu
 reseaux
@@ -26,7 +25,6 @@ graphique
 photo
 crise
 reputation
-
 seo
 sea
 pubdigitale
@@ -47,3 +45,9 @@ optiventes
 fidelisation
 acqclients
 parcours
+landing
+sites
+prospb2b
+crm
+performances
+developpement

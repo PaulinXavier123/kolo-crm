@@ -7,12 +7,12 @@ Stratégie éditoriale
 2;grave;Une page, | c’est comme une *chaîne* | de télé.
 2;revelation;Sans programme, | on *zappe* !
 3;kolo;*Kolo* construit la grille.
-3;etape;Trois grands *sujets*, | pas trente.
+3;etape;Trois grands *sujets*. {| pas trente.}
 3;etape;Des rendez-vous | qu’on *attend*.
 #3;etape;Un ton, | toujours le *même*.
 3;trouvaille;Et chaque publication | a un *travail* : | attirer, rassurer, ou vendre !
 4;complice;Le mardi, | c’est la minute *impôts* | d’Hervé.
-4;joie;On la garde, | on la *partage*, | on l’attend !
+4;joie;{On la garde, | on la *partage*, |} On l’attend !
 5;vous;Et vous ?
 5;question;Vos neuf dernières publications | racontent-elles | votre *métier* ?
 5;pose;Si ça part | dans tous les sens, | on ne vous suit *nulle* part.

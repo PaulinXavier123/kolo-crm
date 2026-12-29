@@ -10,7 +10,7 @@ export const monte=({scene,w,ph,J,fin})=>{
  const tVide=w('boutique',0)+.2,tReg=w('regardez',0),tAwa=w('awa',0),tPub=w('publie',0),tPaie=w('paie',0),tPubl=w('publicité',0),tGens=w('gens',0),tArr=w('s’arrêter',0),
   t1=ph(1)-.12,tB=[w('baisse',1),w('encore',1,0),w('encore',1,1),w('presque',1)+.03],
   t2=ph(2)-.12,tBloq=w('bloque',2),tProd=w('produit',2),tCest=w('c’est',2),tDit=w('dit',2),tMonde=w('monde',2),tPers=w('personne',2),tConc=w('concerné',2),
-  t3=ph(3),tKolo=w('kolo',3),tOrd=w('l’ordre',3),tDab=w('d’abord',3),tQui=w('qui',3),tVrai=w('elle',3,0)+.05,tDi=w('dit',3),tPr2=w('promesse',3,1),tEns=w('ensuite',3),tProm=w('promesse',3,0),tSeule=w('seule',3),tEnf=w('enfin',3),tPart=w('partout',3),tMeme=w('même',3),tFac=w('façon',3),
+  t3=ph(3),tKolo=w('kolo',3),tOrd=w('l’ordre',3),tDab=w('d’abord',3),tQui=w('qui',3),tVrai=w('elle',3,0)+.05,tDi=w('dit',3),tPr2=w('promesse',3,1),tEns=w('ensuite',3),tProm=w('promesse',3,0),tSeule=w('seule',3),tEnf=w('enfin',3),tPart=w('partout',3),tMeme=w('même',3),tFac=Math.min(w('façon',3),ph(4)-.24),
   t4=ph(4)-.1,tCli=w('cliente',4),tLeve=w('lève',4),tDitE=w('dit',4),tExa=w('exactement',4),tCher=w('cherchais',4),
   t5=ph(5)-.1,tVous=w('vous',5,0),tPhr=w('client',5)+.95,tLaq=w('phrase',5),tEcr=w('si',5),tCom=w('claire',5)+.1,tCliq=w('cliquez',5),tSi=tCliq-.15,tLien=w('lien',5),tTrou=w('trouver',5);
  const cD=t1+.02,cE=t2,cF=tKolo-.02,cG=tDab-.1,cH=tEns-.1,cI=tEnf-.1,cJ=t4,cK=t5,cL=tCliq-.15,cZ=tLien+.2;
@@ -73,7 +73,7 @@ export const monte=({scene,w,ph,J,fin})=>{
   if(t<cD+.35){const e=ecrase(t,.12,.22)-1.0*inn(P(t,cD-.16,.2));B.g.position.set(0,0,0);B.g.scale.set(1-e*.4*(t<1?1:0),Math.max(.001,1+e),1);B.g.visible=e>-.98;B.auvent.scale.set(1,1,Math.max(.02,back(P(t,.1,.4),2.2)));B.enseigne.visible=true;nouv.visible=false;B.enseigne.position.y=2.62+chute(t,.1,3.2,.3);B.enseigne.rotation.z=.12*Math.exp(-3*Math.max(0,t-.42))*Math.sin(11*Math.max(0,t-.42));B.robes.forEach((r,i)=>{const s=back(P(t,-.4+i*.05,.35),2.4);r.scale.set(.88*s,.9*s,.5*s);r.rotation.y=.25*Math.sin(t*2+i)});B.porte.rotation.y=-1.55*back(P(t,tReg-.16,.35),1.4)+(t<tReg?-.16*Math.sin(t*3)**2:0)}
   else if(visB){const s=vie(t,bJ,cL-.05,.5,.25),e=ecrase(t,bJ+.28,.18);B.g.scale.set(s*(1-e*.4),Math.max(.001,s*(1+e)),s);B.g.visible=s>.002;B.g.position.set(0,-DS(t),t>=cK?-2.2:0);B.auvent.scale.set(1,1,1);B.enseigne.visible=false;nouv.visible=true;nouv.position.set(0,2.66+chute(t,bJ+.22,2.6,.24),.06);nouv.rotation.z=0;nouv.scale.setScalar(1+.05*Math.max(0,Math.sin((t-tLeve)*7))*(dans(t,tLeve,tDitE+.4)?1:0));B.robes.forEach((r,i)=>{r.scale.set(.88,.9,.5);r.rotation.y=.25*Math.sin(t*2+i)});B.porte.rotation.y=-1.5*back(P(t,tDitE,.4),1.3)}
   /* VIDE ? */
-  VIDE.visible=dans(t,tVide-.12,tReg+.5);VIDE.position.set(0,2.96,-.02);VIDE.L.forEach((l,i)=>{const a=tVide-.1+i*.045,u=Math.max(0,t-(tReg-.12)),s=(i-2)*1.0;l.position.set(l.x0+u*s*7,chute(t,a,8,.24)+u*(9+3*alea(i))-u*u*2,u*(2+i));l.rotation.set(u*6*(alea(i)-.3),u*5*(i-2)*.5,-u*3*s+(t<a+.3?.5*(1-P(t,a,.24)):0));l.scale.set(1,1+ecrase(t,a+.24,.3),1)});
+  VIDE.visible=dans(t,tVide-.12,tReg+.5);VIDE.position.set(0,3.2,-.02);VIDE.L.forEach((l,i)=>{const a=tVide-.1+i*.045,u=Math.max(0,t-(tReg-.12)),s=(i-2)*1.0;l.position.set(l.x0+u*s*7,chute(t,a,8,.24)+u*(9+3*alea(i))-u*u*2,u*(2+i));l.rotation.set(u*6*(alea(i)-.3),u*5*(i-2)*.5,-u*3*s+(t<a+.3?.5*(1-P(t,a,.24)):0));l.scale.set(1,1+ecrase(t,a+.24,.3),1)});
   /* Awa */
   const A=awa;let ps={},hum=1,ouv=0,cli_=0;A.g.visible=true;cli_=[1.3,3.4,5.1,8.2,11.4,14.6,18,21.3,25,28.4,31,34.2,37.7].some(b=>t>b&&t<b+.12)?1:0;
   const parle=(Math.sin(t*19)*.5+.5);
@@ -107,7 +107,7 @@ export const monte=({scene,w,ph,J,fin})=>{
   foule.forEach((p,i)=>{let s=0;const k=i%2?1:-1;
    if(dans(t,tGens-.45,cD+.25)&&i<8){const v=2.7,x=-3.4-i*1.42+v*(t-tGens+.75);met(p.g,x,0,2.6,.86*(1-inn(P(t,cD,.2))),1.57);p.pose({ph:pas(t,10.5)+i*1.3,am:1,ty:.1});p.visage(-.1);p.couleur(0);return}
    if(dans(t,tPers-.45,cF+.35)&&i<5){const j=i-2,a=tPers-.2+Math.abs(j)*.06,q=P(t,tConc+.1,.85),kk=j<0||j===0&&0?-1:1;const u=Math.max(0,t-cF-.12);met(p.g,j*1.02+(j<0?-6:6)*(1-out(P(t,a,.38)))+kk*q*q*4.6,0,4.1-Math.abs(j)*.15,.88*(1-P(t,cF,.1)),q>0?kk*1.3*out(q*2):0);const non=Math.sin((t-tPers)*13)*.45;p.pose({ph:pas(t),am:q>0?1:0,ty:q>0?0:non,g:.55,d:.55,ga2:.5,d2:.5,ec:ecrase(t,a+.26,.25)});p.visage(-.5);p.couleur(0);return}
-   if(t>=cJ-.05&&t<tLeve+.6&&i<3){met(p.g,1.5+i*1.75-3.5*(t-cJ),0,1.75,.92*(1-inn(P(t,tLeve+.3,.25))),-1.57);p.pose({ph:pas(t,10)+i*1.7,am:1});p.visage(0);p.couleur(0);return}
+   if(t>=cJ+.14&&t<tLeve+.6&&i<3){met(p.g,1.5+i*1.75-3.5*(t-cJ),0,1.75,.92*back(P(t,cJ+.14,.25),1.2)*(1-inn(P(t,tLeve+.3,.25))),-1.57);p.pose({ph:pas(t,10)+i*1.7,am:1});p.visage(0);p.couleur(0);return}
    p.g.visible=false});
   /* la pile */
   const yA=haut(t),nb=yA/EP;pile.forEach((p,i)=>{let s=0;const j=14-i;if(dans(t,cD-.05,cE+.2)){const a=cD-.04+i*.009;let q=-1;for(let k=0;k<4;k++)if(i>=HT[k+1]&&i<HT[k])q=k;const u=q>=0?t-(tB[q]-.05)-(HT[q]-1-i)*.012:-1;if(u>0){const d=(i%2?1:-1)*(5+3*alea(i)),z=.25+.5*alea(i+7);place(p,[d*u,Math.max(.1,(i+.5)*EP+u*(3+3*alea(i+2))-u*u*11),z*u],u>1.3?0:1);p.rotation.set(u*(6+i),0,u*7*(i%2?-1:1))}else{const e=chute(t,a,6-i*.1,.2);place(p,[.05*Math.sin(i*2.1),(i+.5)*EP+e,.05*Math.cos(i*1.7)],(1-inn(P(t,cE,.16))));p.rotation.set(0,i*.7,0)}}else p.visible=false});

@@ -7,7 +7,7 @@ Production graphique
 1;grave;et *personne* ne vérifie.
 2;revelation;Un beau visuel, | c’est d’abord | une bonne *méthode* !
 3;kolo;Chez *Kolo*, | vous avez une *équipe*.
-3;etape;Une demande, | bien *claire*.
+3;etape;Une demande {bien} *claire*.
 3;etape;Une maquette, | que vous *corrigez*.
 3;etape;Un contrôle : | les textes, les couleurs, | les *marges*.
 3;trouvaille;Et le bon fichier | part au bon *endroit* !
@@ -15,5 +15,5 @@ Production graphique
 4;joie;Et cette fois, | le numéro est le *bon* !
 5;vous;Et vos visuels ?
 5;question;Combien d’heures | y passez-vous | chaque *semaine* ?
-5;pose;Pendant ce temps, | qui s’occupe | de vos *clients* ?
+#5;pose;Pendant ce temps, | qui s’occupe | de vos *clients* ?
 5;lien;Cliquez sur le *lien*, | on va s’en occuper | *ensemble*.

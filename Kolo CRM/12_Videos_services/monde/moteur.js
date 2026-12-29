@@ -14,7 +14,7 @@ const dq=new T.Mesh(new T.CircleGeometry(1,96),new T.MeshBasicMaterial({fog:true
 const mt=s=>s.toLowerCase().replace(/[^a-zàâéèêëîïôùûç’'-]/g,''),plat=J.ordre?J.ordre.map(o=>({m:mt(o[0]),l:o[1],t:o[2]})):J.mots.flatMap(b=>b.m.map(m=>({m:mt(m[0]),t:m[1],l:b.l})));
 const w=(m,l,n=0)=>{const x=plat.filter(p=>p.m===m&&(l===undefined||p.l===l))[n];if(!x)throw Error('mot absent '+m+' '+l+' '+n);return repli&&x.t>1e8?(plat.slice(plat.indexOf(x)).find(p=>p.t<1e8)||{t:J.fv}).t:x.t};let repli=false;
 const ph=l=>plat.find(p=>p.l===l&&p.t<1e8).t;
-const mod=await import(`../films/${f}/scene.js`);if(mod.images)await charge(mod.images);
+await(await import('./plat.js')).chargeIcones(await(await fetch(`../films/${f}/scene.js`)).text());const mod=await import(`../films/${f}/scene.js`);if(mod.images)await charge(mod.images);
 const X={plan:$('#plan'),scene:s,w,ph,J,fin:J.fin,cam};let muets=null;if(mod.repli){muets=(await mod.monte({...X,scene:new T.Scene(),plan:document.createElement('div'),cam:cam.clone()})).sons;repli=true}const S=await mod.monte(X);if(muets)S.sons=muets;/* phrases coupées : leurs repères valent 1e9 */for(const k of['camera','fonds','chocs'])if(S[k])S[k]=S[k].filter(e=>e[0]<1e8);
 /* caméra : K=[t,durée,{p,r,f,z,d},courbe] ; d = dérive par seconde */
 const E={smash,io,out,back,lin:p=>cl(p)};
@@ -31,7 +31,7 @@ const fond=t=>{let i=0;while(i+1<S.fonds.length&&t>=S.fonds[i+1][0])i++;const[a,
 const B=J.mots;let vu=-1;const zs=$('#st');
 const titres=t=>{let i=B.findIndex((b,k)=>t>=b.m[0][1]-.06&&t<(B[k+1]?B[k+1].m[0][1]-.06:J.fv+.35));if(S.muet&&t>S.muet)i=-1;if(i!==vu){vu=i;zs.innerHTML=i<0?'':'<div>'+B[i].m.map(m=>`<b>${m[0]}</b>`).join(' ')+'</div>'}if(i<0)return;const b=B[i],d=zs.firstChild;[...d.children].forEach((e,k)=>{const u=P(t,b.m[k][1]-.05,.16);e.className=u>0?'d':'';e.style.transform=u>0&&u<1?`translateY(${-7*Math.sin(u*Math.PI)}px)`:''});const u=P(t,b.m[0][1]-.06,.2);d.style.transform=`scale(${mix(.86,1,back(u,2.4))})`;d.style.opacity=cl(u*3)};
 if(S.plat)r.domElement.style.display='none';
-const pose=t=>{S.anime(t);if(!S.plat){camera(t);fond(t)}titres(t);if(S.dessus)S.dessus(t,$('#fin'))};
+const pose=t=>{window.HEURE=t;S.anime(t);if(!S.plat){camera(t);fond(t)}titres(t);if(S.dessus)S.dessus(t,$('#fin'))};
 const rendre=()=>{if(S.plat)return;r.render(s,cam);r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4))};
 const v=new T.Vector3(),points=()=>{s.updateMatrixWorld();cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();const m=new Map();const go=(o)=>{if(!o.visible)return;if(o.isMesh&&o!==sol&&o!==base&&o!==dq){v.setFromMatrixPosition(o.matrixWorld);const R=(o.geometry.boundingSphere||(o.geometry.computeBoundingSphere(),o.geometry.boundingSphere)).radius*o.matrixWorld.getMaxScaleOnAxis();const w_=v.clone();v.project(cam);if(v.z<1&&Math.abs(v.x)<1.25&&Math.abs(v.y)<1.25){const u=w_.add(new T.Vector3(0,R*.7,0)).project(cam);m.set(o.id,[v.x*W/2,v.y*H/2,u.x*W/2,u.y*H/2])}}o.children.forEach(go)};go(s);return m};
 window.pret=()=>J.fin;

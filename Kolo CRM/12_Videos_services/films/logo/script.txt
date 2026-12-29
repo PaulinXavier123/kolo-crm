@@ -1,7 +1,7 @@
 Logo
 0;suspense;Vous avez deux *secondes*.
 0;question;Vous avez vu le logo ? | *Non* ?
-0;complice;C’est normal. | Il était sur ce *camion*.
+0;complice;{C’est normal. |} Il était sur ce *camion*.
 1;constat;Moussa y a mis | un globe, une poignée de main, | un camion, et *trois* couleurs.
 1;elan;Pour *tout* dire !
 1;deception;Sur la route, | on ne voit qu’une *tache*.
@@ -11,7 +11,7 @@ Logo
 3;kolo;Alors, chez *Kolo*, on enlève.
 3;etape;On garde *une* idée : | ça arrive à l’heure.
 3;etape;On en fait *un* signe.
-3;etape;Puis on le teste : | tout petit, en noir et blanc, | de *loin*, et en mouvement.
+3;etape;Puis on le teste : | tout petit, en noir et blanc, | de *loin*. {et en mouvement.}
 4;suspense;Le camion repasse.
 4;joie;Cette fois, | vous l’avez *vu* !
 5;vous;Et le vôtre ?

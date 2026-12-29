@@ -11,9 +11,9 @@ Naming
 3;trouvaille;Et en arrivant, | ils disent *tous* : | ça sent *bon* !
 3;etape;Ensuite, on en fait | un mot court, {| facile à dire,} | *impossible* à oublier.
 #3;etape;Et enfin, on vérifie | qu’il est *libre*.
-4;haleine;Résultat ?
+#4;haleine;Résultat ?
 4;joie;Ce soir, | on va chez *Sanbon* !
 5;vous;Et vous ?
-5;question;Votre nom, | vos clients arrivent-ils | à le *répéter* | sans se tromper ?
+5;question;Votre nom, | vos clients arrivent-ils | à le *répéter* ? {| sans se tromper}
 5;pose;S’ils hésitent, | c’est une recommandation | que vous *perdez*.
 5;lien;Cliquez sur le *lien*, | on va le travailler *ensemble*.

@@ -1,7 +1,7 @@
 Brand guidelines
 0;suspense;Vous partez *dix* jours.
 0;question;Votre marque, | elle, fait quoi ?
-1;complice;Chez Didier, | trois nouvelles agences | ouvrent en même temps.
+1;complice;Chez Didier, | trois nouvelles agences | ouvrent. {en même temps.}
 1;constat;À Bouaké, | on répond aux clients | très *sérieusement*.
 1;elan;À San Pedro, | on met des blagues *partout* !
 1;deception;Et à Yamoussoukro, | on ne répond *pas*.

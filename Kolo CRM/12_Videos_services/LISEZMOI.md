@@ -26,3 +26,16 @@ Source : Adobe Stock, licences gratuites. Ne pas déposer les fichiers d'origine
 Photos : 119340108, 1575545555, 274875478, 356355346, 378276871, 415980526, 416688364, 463081835, 510258444, 576753445. Vidéos : 1183226644, 429105607, 521300166, 747885471 (boisson recolorée en bissap dans 429105607 et 521300166).
 Yao, « Bissap de Yao » et « Après-match » sont fictifs.
 Avant de choisir les prises de voix, vérifier que `mots-<préfixe>.json` dit bien le texte du script.
+
+## Règles du client depuis le 28/12/2026 au soir (elles remplacent les précédentes)
+- Toutes les vidéos durent 40 s. Une seule vitesse de voix du début à la fin ; seule l'intonation change.
+- Voix : clone de la propre voix du client (son film GIR Vision Creative), pour cette série seulement. Ne jamais publier l'extrait.
+- Appel à l'action : une vraie question, puis « cliquez sur le lien » (bio sur Instagram, légende ailleurs). Pas de demande de commentaire.
+- Aucun chevauchement, icônes du site en 3D, vraie animation des photos.
+
+Ordre de travail pour un film :
+1. `outils/voix3.py` : une prise continue par film, vitesse contrôlée par `moteur/egal.py`, mots calés par `moteur/temps.py`.
+2. `outils/voir.sh <film>` : planche complète avec la vraie voix, et `node moteur/audit.js <film> 0.25` : chevauchements. Si tout est bon : créer `films/<film>/vu-ok`.
+3. `outils/chaine.sh` : rendu (seulement avec `voix-ok` et `vu-ok`), puis `outils/ctrl.sh <film>`.
+4. `outils/publier.py <n>`, `outils/pousser.sh`, puis programmation dans le CRM (Instagram, Facebook, LinkedIn).
+`outils/couches.py` sépare une personne de son décor (profondeur 2,5D). Masque : u2net_human_seg (Apache 2.0).
