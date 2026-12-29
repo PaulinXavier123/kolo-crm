@@ -660,6 +660,28 @@
    "video": "calendrier/videos-services/30-publicite-digitale-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 32,
+   "date": "29/01/2027",
+   "jour": "Vendredi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises qui ont des visites mais aucun contact",
+   "message": "Sans rien à proposer, le visiteur repart sans laisser de trace",
+   "hook": "Ils sont venus. Ils ont regardé. Ils sont partis. Et vous ne savez pas qui ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Ils sont venus. Ils ont regardé. Ils sont partis. Et vous ne savez pas qui ?\n\nNathalie donne des cours de cuisine. 500 visites sur sa page ce mois-ci, et pas un seul numéro. C'est comme remplir un panier qui n'a pas de fond.\n\nSes visiteurs sont intéressés. On ne leur a juste rien proposé.\n\nLa génération de leads met un fond au panier :\n1. Quelque chose d'utile à offrir.\n2. Une question simple : où vous l'envoyer ?\n3. Un message le jour même, pas dans deux semaines.\n\nEt vous ? Que reste-t-il quand un visiteur quitte votre page ? S'il ne reste rien, il faudra le repayer pour le revoir.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#GenerationDeLeads #Marketing #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Site vitrine et demandes reçues",
+   "audit": false,
+   "page": "site-vitrine",
+   "pageNom": "Site vitrine",
+   "img": "calendrier/videos-services/32-generation-de-leads-v1.jpg",
+   "video": "calendrier/videos-services/32-generation-de-leads-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
