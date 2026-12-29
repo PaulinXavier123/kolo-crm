@@ -638,6 +638,28 @@
    "video": "calendrier/videos-services/29-referencement-payant-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 30,
+   "date": "27/01/2027",
+   "jour": "Mercredi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises dont la publicité est vue sans vendre",
+   "message": "Une publicité vue par tout le monde ne touche souvent personne",
+   "hook": "Imaginez 10 000 papiers jetés d'un hélicoptère. Combien tombent dans la bonne main ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Imaginez 10 000 papiers jetés d'un hélicoptère. Combien tombent dans la bonne main ?\n\nÉric vend des poussettes. Sa publicité passe devant des étudiants, des retraités, des célibataires… Beaucoup de vues. Aucune vente.\n\nLe problème, ce n'est pas la publicité. C'est qu'elle parle à ceux qui n'en ont pas besoin.\n\nLa publicité digitale, bien réglée, c'est :\n1. Choisir à qui on parle.\n2. Choisir où, et à quel moment.\n3. Essayer deux messages et garder le meilleur.\n\nEt vous ? Et la vôtre, qui la voit vraiment ? Une publicité vue par tout le monde ne touche souvent personne.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#PubliciteDigitale #Marketing #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/30-publicite-digitale-v1.jpg",
+   "video": "calendrier/videos-services/30-publicite-digitale-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }

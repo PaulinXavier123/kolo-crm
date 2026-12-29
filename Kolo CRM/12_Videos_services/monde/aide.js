@@ -9,7 +9,7 @@ export const film2=X=>{const{plan:R,w,ph,J}=X,S=[],L=[];const son=(n,t,g=1,q=0)=
 /* apparition en ressort à l'instant a, tenue, sortie avant b */
 export const pop=(o,t,a,q={},b=1e9)=>{const[s,v]=vie(t,a,b);p(o,{...q,s:s*(q.s??1),o:v*(q.o??1)})};
 /* montée depuis le bas de l'image */
-export const mont=(o,t,a,q={},d=.45)=>p(o,{...q,y:mix(2150,q.y,back(P(t,a,d),1.1)),o:(q.o??1)*(t>=a?1:0)});
+export const mont=(o,t,a,q={},d=.45)=>{const u=back(P(t,a,d),1.7);p(o,{...q,y:q.y+150*(1-u),s:(q.s??1)*mix(.5,1,u),o:(q.o??1)*P(t,a,.1)})};
 /* glissade depuis un côté */
 export const gli=(o,t,a,q={},dx=-900,d=.5)=>p(o,{...q,x:q.x+dx*(1-back(P(t,a,d),1.1)),o:(q.o??1)*(P(t,a,.01))});
 /* étiquette pleine : mot fort sur un fond */
