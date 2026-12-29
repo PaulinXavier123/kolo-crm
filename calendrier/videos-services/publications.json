@@ -572,6 +572,28 @@
    "video": "calendrier/videos-services/27-reputation-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 29,
+   "date": "26/01/2027",
+   "jour": "Mardi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Entreprises qui paient des annonces sans suivre ce qu'elles rapportent",
+   "message": "Être premier ne suffit pas, il faut l'être pour la bonne personne",
+   "hook": "Un clic, payé. Un autre clic, payé. Et combien de commandes ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Un clic, payé. Un autre clic, payé. Et combien de commandes ?\n\nGrâce livre des fleurs. Elle paie pour apparaître en premier. Mais on clique en cherchant des fleurs en plastique ou des dessins de fleurs… et son budget fuit, goutte à goutte.\n\nÊtre premier, ça ne suffit pas. Il faut l'être pour la bonne personne.\n\nLe référencement payant commence par fermer les fuites :\n1. Garder les mots de ceux qui achètent.\n2. Bloquer les autres.\n3. Regarder ce que rapporte chaque franc.\n\nEt vous ? Savez-vous quels mots vous payez en ce moment ? Certains ne vous amèneront jamais un client.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#SEA #GoogleAds #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/29-referencement-payant-v1.jpg",
+   "video": "calendrier/videos-services/29-referencement-payant-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
