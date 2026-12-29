@@ -308,6 +308,28 @@
    "video": "calendrier/videos-services/15-gestion-des-reseaux-sociaux-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 16,
+   "date": "13/01/2027",
+   "jour": "Mercredi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Commerces qui lancent des promotions sans préparation",
+   "message": "Une campagne, ce n'est pas un jour, c'est une histoire qui monte",
+   "hook": "Grande promo ! Samedi ! Venez nombreux ! Samedi, il pleut… et la boutique est vide.",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "Grande promo ! Samedi ! Venez nombreux ! Samedi, il pleut… et la boutique est vide.\n\nNadia avait pourtant tout préparé. Une affiche collée la veille. Une publication, une seule fois. Et un vendeur qui n'était pas au courant.\n\nUne campagne, ce n'est pas un jour. C'est une histoire qui monte.\n\nAlors on écrit les épisodes :\n1. D'abord, on intrigue.\n2. Ensuite, on montre.\n3. Puis on rappelle partout, avec la même image et toute l'équipe au courant.\n\nEt vous ? Votre prochain lancement, combien de personnes l'attendent déjà ? Si personne ne l'attend, personne ne viendra.\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#CampagneDeCommunication #Lancement #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Offre Croissance et demandes reçues",
+   "audit": false,
+   "page": "offre-croissance",
+   "pageNom": "Offre Croissance",
+   "img": "calendrier/videos-services/16-campagne-de-communication-v1.jpg",
+   "video": "calendrier/videos-services/16-campagne-de-communication-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }
