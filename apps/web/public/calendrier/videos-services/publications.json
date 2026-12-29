@@ -176,6 +176,28 @@
    "video": "calendrier/videos-services/09-brand-guidelines-v1.mp4",
    "slides": 1,
    "corrige": null
+  },
+  {
+   "n": 10,
+   "date": "07/01/2027",
+   "jour": "Jeudi",
+   "heure": "18h30",
+   "format": "Vidéo verticale 9:16",
+   "plateformes": "Instagram, Facebook, LinkedIn",
+   "etape": "Convertir",
+   "cible": "Fondateurs dont l'histoire n'est écrite nulle part",
+   "message": "Une histoire qu'on n'écrit pas finit par se perdre",
+   "hook": "La recette de grand-mère, tout le monde l'adore. Mais qui l'a écrite ?",
+   "cta": "Cliquer sur le lien (en bio sur Instagram, dans la légende ailleurs)",
+   "legende": "La recette de grand-mère, tout le monde l'adore. Mais qui l'a écrite ?\n\nPersonne. Une entreprise, c'est pareil. Inès a tout dans la tête : pourquoi elle a commencé, ce qu'elle refuse, ce dont elle rêve. Mais quand un partenaire lui demande un document, elle envoie… un logo.\n\nUn logo ne raconte pas une histoire.\n\nLe brand book en fait un livre :\n1. Vos débuts, votre combat, vos valeurs.\n2. Votre univers, vos mots, vos images.\n3. Un document que l'employé et le partenaire comprennent dès la première lecture.\n\nEt vous ? Votre histoire, si vous ne la racontez pas vous-même, qui va la raconter ?\n\nCliquez sur le lien, on en parle ensemble.\n\n(Histoire imaginée pour l'exemple.)\n\n#BrandBook #CultureEntreprise #Abidjan #CoteDIvoire #KoloBrandStudio",
+   "kpi": "Clics vers la page Identité de marque et demandes reçues",
+   "audit": false,
+   "page": "identite-de-marque",
+   "pageNom": "Identité de marque",
+   "img": "calendrier/videos-services/10-brand-book-v1.jpg",
+   "video": "calendrier/videos-services/10-brand-book-v1.mp4",
+   "slides": 1,
+   "corrige": null
   }
  ]
 }

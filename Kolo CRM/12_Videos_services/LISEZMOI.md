@@ -34,7 +34,7 @@ Avant de choisir les prises de voix, vérifier que `mots-<préfixe>.json` dit bi
 - Aucun chevauchement, icônes du site en 3D, vraie animation des photos.
 
 Ordre de travail pour un film :
-1. `outils/voix3.py` : une prise continue par film, vitesse contrôlée par `moteur/egal.py`, mots calés par `moteur/temps.py`.
+1. `outils/voix4.py` : une prise continue par film, vitesse contrôlée par `moteur/egal.py`, mots calés par `moteur/temps.py`.
 2. `outils/voir.sh <film>` : planche complète avec la vraie voix, et `node moteur/audit.js <film> 0.25` : chevauchements. Si tout est bon : créer `films/<film>/vu-ok`.
 3. `outils/chaine.sh` : rendu (seulement avec `voix-ok` et `vu-ok`), puis `outils/ctrl.sh <film>`.
 4. `outils/publier.py <n>`, `outils/pousser.sh`, puis programmation dans le CRM (Instagram, Facebook, LinkedIn).
