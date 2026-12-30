@@ -1,6 +1,6 @@
-:HL["/kolo-crm/_next/static/css/f15e3b7ae77c3635.css","style"]
+:HL["/kolo-crm/_next/static/css/98378ddf27322aa4.css","style"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"pipeline","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"ventes","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
-0:{"b":"X51htgxgGdDggCGKYzu6G","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"PTuCIiC51NzEOwgHYxo04","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
