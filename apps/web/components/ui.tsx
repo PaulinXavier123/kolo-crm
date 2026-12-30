@@ -1,4 +1,5 @@
 'use client';
+import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { tone, valueLabel } from '@/lib/labels';
 
@@ -77,8 +78,9 @@ export function Drawer({ open, onClose, title, children, wide }: { open: boolean
     if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [open, onClose]);
-  if (!open) return null;
-  return (
+  if (!open || typeof document === 'undefined') return null;
+  // Rendu dans <body> : un parent animé (transform) ferait sinon défiler le panneau avec la page, hors de l'écran.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
       <button aria-label="Fermer" className="fade-in absolute inset-0 bg-ink/60 backdrop-blur-[5px]" onClick={onClose} />
       <div className={cx('drawer-in relative m-2 flex h-[calc(100%-16px)] w-full flex-col overflow-hidden rounded-[28px] bg-fr shadow-2xl', wide ? 'max-w-3xl' : 'max-w-xl')}>
@@ -86,7 +88,8 @@ export function Drawer({ open, onClose, title, children, wide }: { open: boolean
           <button onClick={onClose} aria-label="Fermer" className="grid size-11 place-items-center rounded-full bg-lavande transition-transform duration-500 ease-[var(--ease-pop)] hover:rotate-90"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M2 2l12 12M14 2L2 14" /></svg></button></header>
         <div className="flex-1 overflow-y-auto px-7 pb-6 pt-2 scroll-thin">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
