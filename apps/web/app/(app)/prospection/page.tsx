@@ -51,8 +51,8 @@ function Sources({ s }: { s: Overview['sources'] }) {
   return <Card title="Ce dont l'agent a besoin" action={<Link className="text-sm underline" href="/integrations">Intégrations</Link>}>
     <ul className="divide-y divide-line text-sm">
       {row(s.brevo, 'Envoi des e-mails (Brevo)', 'Les e-mails partent de xavier.kadjo@kolobrandstudio.com, domaine authentifié.')}
-      {row(s.google_places, 'Recherche Google Maps', 'Clé gratuite à créer : Intégrations → Google Maps (Places API).')}
-      {row(s.apify, 'Recherches élargies (Apify)', 'Facultatif, payant à l’usage : pages LinkedIn et Facebook d’entreprises.')}
+      {row(s.google_places || s.apify, 'Recherche Google Maps', s.google_places ? 'Par la clé Google Maps (Places API).' : s.apify ? 'Par Apify, sans clé Google.' : 'Clé Google Maps ou jeton Apify : Intégrations.')}
+      {row(s.apify, 'Recherches élargies (Apify)', 'Crédit gratuit chaque mois, sans carte : Google Maps détaillé, pages LinkedIn et Facebook d’entreprises.')}
       {row(s.ai, 'Rédaction par l’IA (Claude)', s.ai_error ? `Crédit IA épuisé : rechargez-le sur console.anthropic.com. En attendant, l'agent rédige avec ses modèles.` : 'Sans IA, l’agent rédige avec ses modèles personnalisés.')}
     </ul></Card>;
 }
@@ -60,7 +60,7 @@ function Sources({ s }: { s: Overview['sources'] }) {
 function Bord({ d, run, onOpen }: { d: Overview; run: (f: () => Promise<unknown>, ok?: string) => void; onOpen: (id: string) => void }) {
   const c = d.counts; const total = Object.values(c).reduce((a, b) => a + b, 0);
   const share = d.zones.ci + d.zones.afrique ? Math.round(100 * d.zones.ci / (d.zones.ci + d.zones.afrique)) : 0;
-  const [f, setF] = useState({ source: 'google_maps', sector: d.sectors[0]?.label ?? '', query: '', place: d.citiesCI[0] });
+  const [f, setF] = useState({ source: !d.sources.google_places && d.sources.apify ? 'apify_maps' : 'google_maps', sector: d.sectors[0]?.label ?? '', query: '', place: d.citiesCI[0] });
   const [count, setCount] = useState(5);
   const places = [...d.citiesCI.map((c) => ({ v: c, l: `${c} (Côte d'Ivoire)` })), ...d.citiesAF.map((c) => ({ v: c, l: c }))];
   const lancer = () => { const [city, country] = f.place.includes(',') ? f.place.split(',').map((x) => x.trim()) : [f.place, "Côte d'Ivoire"];
@@ -83,8 +83,9 @@ function Bord({ d, run, onOpen }: { d: Overview; run: (f: () => Promise<unknown>
           <p className="font-semibold">Plan automatique 80 / 20</p>
           <p className="mt-1 text-sm text-muted">L'agent choisit les secteurs et les villes, lance les recherches, lit les sites, puis prépare les premiers e-mails des prospects qualifiés.</p>
           <div className="mt-3 flex flex-wrap items-center gap-2"><Select value={count} onChange={(e) => setCount(Number(e.target.value))} className="w-auto">{[3, 5, 10].map((n) => <option key={n} value={n}>{n} recherches (environ {n * 20} entreprises)</option>)}</Select>
-            <Button disabled={!d.sources.google_places} onClick={() => run(() => api('/prospection/plan', { body: { count } }), 'Plan lancé : les résultats arrivent dans quelques minutes')}>Lancer le plan</Button></div>
-          {!d.sources.google_places && <p className="mt-2 text-xs text-muted">Ajoutez d'abord la clé Google Maps dans Intégrations.</p>}
+            <Button disabled={!d.sources.google_places && !d.sources.apify} onClick={() => run(() => api('/prospection/plan', { body: { count, source: d.sources.google_places ? 'google_maps' : 'apify_maps' } }), 'Plan lancé : les résultats arrivent dans quelques minutes')}>Lancer le plan</Button></div>
+          {!d.sources.google_places && !d.sources.apify && <p className="mt-2 text-xs text-muted">Ajoutez d'abord la clé Google Maps ou le jeton Apify dans Intégrations.</p>}
+          {!d.sources.google_places && d.sources.apify && <p className="mt-2 text-xs text-muted">Recherches faites par Apify (Google Maps détaillé).</p>}
         </div>
       </Card>
       <Card title="Recherche ciblée">
