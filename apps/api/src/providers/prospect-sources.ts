@@ -58,9 +58,9 @@ async function apifyToken(workspaceId: string) {
 export async function apifyStart(workspaceId: string, source: 'apify_maps' | 'apify_google', query: string, location: string): Promise<string> {
   const token = await apifyToken(workspaceId);
   const input = source === 'apify_maps'
-    ? { searchStringsArray: [query], locationQuery: location, maxCrawledPlacesPerSearch: 40, language: 'fr', skipClosedPlaces: true }
+    ? { searchStringsArray: [query], locationQuery: location, maxCrawledPlacesPerSearch: 40, language: 'fr' }
     : { queries: query, resultsPerPage: 20, maxPagesPerQuery: 2, languageCode: 'fr', mobileResults: false };
-  const r = await fetchWithTimeout(`https://api.apify.com/v2/acts/${ACTORS[source]}/runs?memory=1024`, {
+  const r = await fetchWithTimeout(`https://api.apify.com/v2/acts/${ACTORS[source]}/runs?memory=2048`, {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(input) }, 20_000);
   if (!r.ok) throw new Error(`Apify ${r.status} : ${(await r.text()).slice(0, 200)}`);
   const j: any = await r.json();
@@ -77,7 +77,7 @@ export async function apifyCollect(workspaceId: string, source: string, runId: s
   if (run.status !== 'SUCCEEDED') throw new Error(`Recherche Apify terminée en ${run.status}`);
   const d = await fetchWithTimeout(`https://api.apify.com/v2/datasets/${run.defaultDatasetId}/items?clean=true&limit=200`, { headers: h }, 20_000);
   const items: any[] = await d.json();
-  if (source === 'apify_maps') return items.filter((p) => p.title && !p.permanentlyClosed).map((p) => ({
+  if (source === 'apify_maps') return items.filter((p) => p.title && !p.permanentlyClosed && !p.temporarilyClosed).map((p) => ({
     name: clean(p.title, 200)!, sector: clean(p.categoryName, 120), address: clean(p.address), city: clean(p.city, 80), country: clean(p.countryCode === 'CI' ? "Côte d'Ivoire" : p.countryCode, 80),
     phone: clean(p.phone, 40), website: clean(p.website, 300), rating: p.totalScore ?? null, reviews: p.reviewsCount ?? null,
     email: Array.isArray(p.emails) ? clean(p.emails[0], 200) : null,

@@ -370,7 +370,9 @@ export async function prospectionTick() {
   await q(`with o as (update prospects p set status='opted_out', next_action_at=null, updated_at=now() from suppression_lists s
       where s.workspace_id=p.workspace_id and s.channel='email' and s.value=p.email and p.status not in ('opted_out','won') returning p.id)
     update prospect_messages set status='cancelled', updated_at=now() where prospect_id in (select id from o) and status='draft'`);
-  for (const s of await q<any>(`select * from prospect_searches where status='queued' order by created_at limit 2`)) { if (left() < 15_000) break; await runSearch(s); }
+  // Apify gratuit : 8 Go de mémoire au total, donc au plus 2 recherches Apify en même temps.
+  const apifyBusy = Number((await one<any>(`select count(*) n from prospect_searches where status='running' and source like 'apify%'`))?.n ?? 0);
+  for (const s of await q<any>(`select * from prospect_searches where status='queued' and (source not like 'apify%' or $1::int < 2) order by created_at limit 2`, [apifyBusy])) { if (left() < 15_000) break; await runSearch(s); if (s.source.startsWith('apify')) break; }
   for (const s of await q<any>(`select * from prospect_searches where status='running' and external_run is not null and updated_at < now() - interval '45 seconds' order by updated_at limit 2`)) {
     try {
       const items = await apifyCollect(s.workspace_id, s.source, s.external_run);
