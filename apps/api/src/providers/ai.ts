@@ -55,3 +55,29 @@ export async function* streamAssistant(workspaceId: string, userId: string, feat
     yield `\n\n[Erreur IA : ${e?.message ?? 'inconnue'}]`;
   }
 }
+
+/** Réponse complète (non diffusée) en JSON, pour l'agent de prospection. Renvoie null sans clé ou en cas d'échec : l'appelant bascule sur ses modèles. */
+export async function completeJSON<T>(workspaceId: string, userId: string | null, feature: string, system: string, prompt: string, maxTokens = 4000): Promise<T | null> {
+  const key = (await providerConfig(workspaceId, 'anthropic'))?.api_key ?? config.ANTHROPIC_API_KEY;
+  if (!key) return null;
+  const { text: safe, redactions } = redact(prompt);
+  const client = new Anthropic({ apiKey: key, timeout: 60_000, maxRetries: 1 });
+  let status = 'ok', out = '', model = config.AI_MODEL;
+  try {
+    const stream = client.beta.messages.stream({
+      model: config.AI_MODEL, max_tokens: maxTokens, output_config: { effort: 'low' },
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+      system, messages: [{ role: 'user', content: safe }],
+    } as any);
+    const final: any = await (stream as any).finalMessage();
+    model = final.model ?? model; status = final.stop_reason ?? 'ok';
+    if (final.stop_reason === 'refusal') return null;
+    out = (final.content ?? []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('');
+    const m = out.match(/\{[\s\S]*\}/);
+    return m ? (JSON.parse(m[0]) as T) : null;
+  } catch (e: any) { status = 'error'; console.error('[ia]', String(e?.message).slice(0, 200)); return null; }
+  finally {
+    await q('insert into ai_logs (workspace_id,user_id,feature,model,input_chars,output_chars,redactions,status) values ($1,$2,$3,$4,$5,$6,$7,$8)',
+      [workspaceId, userId, feature, model, safe.length, out.length, redactions, status]).catch(() => {});
+  }
+}

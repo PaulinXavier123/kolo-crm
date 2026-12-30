@@ -6,6 +6,7 @@ export const NAV: NavSection[] = [
   { key: 'home', label: 'Accueil', module: 'analytics', href: '/' },
   { key: 'funnel', label: 'Funnel marketing', module: 'marketing', href: '/funnel' },
   { key: 'clients', label: 'Espace clients', module: 'crm', href: '/clients' },
+  { key: 'prospection', label: 'Agent de prospection', module: 'sales', href: '/prospection' },
   { key: 'crm', label: 'CRM', module: 'crm', items: [
     { label: 'Contacts', href: '/r/contacts' }, { label: 'Entreprises', href: '/r/companies' }, { label: 'Listes', href: '/r/lists' },
     { label: 'Segments', href: '/crm/segments' }, { label: 'Scoring', href: '/r/scoring-rules' }, { label: 'Doublons', href: '/crm/doublons' },

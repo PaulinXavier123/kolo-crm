@@ -33,6 +33,7 @@ import { fileRoutes } from './modules/files.js';
 import { aiRoutes } from './modules/ai-routes.js';
 import { connectorRoutes } from './modules/connectors.js';
 import { socialRoutes } from './modules/social.js';
+import { prospectionRoutes } from './modules/prospection.js';
 
 export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = {}) {
   const app = Fastify({
@@ -136,7 +137,7 @@ export async function buildApp(opts: { rewriteUrl?: (url: string) => string } = 
     for (const def of ALL) registerResource(priv, def, def.name === 'events' ? { skip: ['create', 'update', 'delete'] } : def.name === 'payments' ? { skip: ['create', 'delete'] } : {});
     await priv.register(crmRoutes); await priv.register(salesRoutes); await priv.register(marketingRoutes); await priv.register(funnelRoutes); await priv.register(clientRoutes); await priv.register(automationRoutes);
     await priv.register(serviceRoutes); await priv.register(commerceRoutes); await priv.register(analyticsRoutes); await priv.register(adminRoutes);
-    await priv.register(fileRoutes); await priv.register(aiRoutes); await priv.register(vitalsRoutes); await priv.register(connectorRoutes); await priv.register(socialRoutes);
+    await priv.register(fileRoutes); await priv.register(aiRoutes); await priv.register(vitalsRoutes); await priv.register(connectorRoutes); await priv.register(socialRoutes); await priv.register(prospectionRoutes);
   });
   return app;
 }

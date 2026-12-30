@@ -12,8 +12,9 @@ import m003 from '../db/migrations/003_serverless.sql';
 import m004 from '../db/migrations/004_clients.sql';
 import m005 from '../db/migrations/005_meta_ads.sql';
 import m006 from '../db/migrations/006_social.sql';
+import m007 from '../db/migrations/007_prospection.sql';
 
-const MIGRATIONS = [{ name: '001_schema.sql', sql: m001 }, { name: '002_web_vitals.sql', sql: m002 }, { name: '003_serverless.sql', sql: m003 }, { name: '004_clients.sql', sql: m004 }, { name: '005_meta_ads.sql', sql: m005 }, { name: '006_social.sql', sql: m006 }];
+const MIGRATIONS = [{ name: '001_schema.sql', sql: m001 }, { name: '002_web_vitals.sql', sql: m002 }, { name: '003_serverless.sql', sql: m003 }, { name: '004_clients.sql', sql: m004 }, { name: '005_meta_ads.sql', sql: m005 }, { name: '006_social.sql', sql: m006 }, { name: '007_prospection.sql', sql: m007 }];
 const env = (globalThis as any).Deno?.env;
 const dbUrl: string = env?.get('SUPABASE_DB_URL') ?? process.env.SUPABASE_DB_URL ?? '';
 

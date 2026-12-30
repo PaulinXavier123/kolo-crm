@@ -24,8 +24,11 @@ export async function tick() {
   await q(`delete from web_vitals where created_at < now() - interval '90 days'`);
   // Publications validées du calendrier éditorial, à l'heure prévue.
   await import('../modules/social.js').then((m) => m.socialTick()).catch((e) => console.error('[social]', e.message));
+  // Agent de prospection : recherches, lecture des sites, relances à valider.
+  await import('../modules/prospection.js').then((m) => m.prospectionTick()).catch((e) => console.error('[prospection]', e.message));
 }
 export async function daily() {
+  await import('../modules/prospection.js').then((m) => m.prospectionDaily()).catch((e) => console.error('[prospection]', e.message));
   const b = await q<any>(`select workspace_id, id from contacts where birthday is not null and to_char(birthday,'MM-DD') = to_char(now(),'MM-DD') and archived_at is null`);
   const day = new Date().toISOString().slice(0, 10);
   for (const c of b) await emit(c.workspace_id, 'date.birthday', {}, { contactId: c.id, idempotencyKey: `bday-${c.id}-${day}` });

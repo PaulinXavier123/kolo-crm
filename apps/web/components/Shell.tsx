@@ -20,6 +20,7 @@ const ICON: Record<string, { d: string }> = {
   home: { d: 'M3 11l9-7 9 7M5 10v10h14V10' },
   funnel: { d: 'M3 4h18l-7 8v6l-4 2v-8z' },
   clients: { d: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6' },
+  prospection: { d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5M11 8v6M8 11h6' },
   crm: { d: 'M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M17 5.2a3 3 0 0 1 0 5.6' },
   sales: { d: 'M4 19V9M10 19V5M16 19v-7M22 19H2' },
   marketing: { d: 'M3 11v2l13 5V6L3 11zM16 9a3 3 0 0 1 0 6M7 13v5h3' },
