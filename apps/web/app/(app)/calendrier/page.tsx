@@ -4,7 +4,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { can, useMe } from '@/lib/hooks';
 import { BASE } from '@/lib/site';
-import { Badge, Button, Card, CardsSkeleton, Drawer, PageHeader, Select, Stat, useToast } from '@/components/ui';
+import { Badge, Button, Card, CardsSkeleton, Drawer, PageHeader, Select, Stat, Tabs, useToast } from '@/components/ui';
+import { Manuel } from './manuel';
 import { Comptes, Etats, LABEL, pretes, useRun, Validation, type SocialPost } from './social';
 
 type Post = { n: number; date: string; jour: string; heure: string; format: string; plateformes: string; etape: string; cible: string; message: string; hook: string;
@@ -27,6 +28,7 @@ export default function CalendrierPage() {
   const [etape, setEtape] = useState('');
   const [vue, setVue] = useState<'a-venir' | 'tout' | 'a-publier'>('a-venir');
   const [ouvert, setOuvert] = useState<string | null>(null);
+  const [onglet, setOnglet] = useState<'prepare' | 'manuel'>('prepare');
   const { run, busy } = useRun(); const qc = useQueryClient(); const { data: me } = useMe();
   const peut = (d: string) => { const [m, a] = d.split(':'); return can(me, m, a); };
   const social = useQuery({ queryKey: ['social-posts', mois], queryFn: () => api<SocialPost[]>(`/social/posts?mois=${mois}`), refetchInterval: (q) => (q.state.data?.some((p) => p.targets.some((t) => ['sending', 'processing'].includes(t.status) || (t.status === 'scheduled' && new Date(t.run_at).getTime() <= Date.now()))) ? 10_000 : 60_000) });
@@ -45,7 +47,11 @@ export default function CalendrierPage() {
   const maintenant = Date.now();
   const posts = useMemo(() => (data?.publications ?? []).filter((p) => (!etape || p.etape === etape)
     && (vue === 'tout' || (vue === 'a-publier' ? !faits[p.n] : toDate(p.date, p.heure).getTime() >= maintenant - 864e5))), [data, etape, vue, faits, maintenant]);
-  if (isLoading || !data) return <><PageHeader title="Calendrier éditorial" /><CardsSkeleton /></>;
+  const ONGLETS = [{ key: 'prepare', label: 'Calendrier préparé' }, { key: 'manuel', label: 'Ajouter et gérer moi-même' }];
+  const entete = <><PageHeader title="Calendrier éditorial" subtitle="Vérifiez une publication, validez-la : le CRM l’envoie à l’heure prévue sur les comptes de l’entreprise. Sans validation, rien ne part." />
+    <div className="mb-6"><Tabs tabs={ONGLETS} value={onglet} onChange={(k) => setOnglet(k as typeof onglet)} /></div></>;
+  if (onglet === 'manuel') return <div>{entete}<Comptes canLink={peut('integrations:update')} /><Manuel peut={peut} /></div>;
+  if (isLoading || !data) return <>{entete}<CardsSkeleton /></>;
   const all = data.publications;
   const etapes = [...new Set(all.map((p) => p.etape))];
   const nbFaits = all.filter((p) => faits[p.n]).length;
@@ -62,7 +68,7 @@ export default function CalendrierPage() {
   const enCours = ouvert ? (social.data ?? []).find((p) => p.id === ouvert) : undefined;
 
   return <div>
-    <PageHeader title="Calendrier éditorial" subtitle="Vérifiez une publication, validez-la : le CRM l’envoie à l’heure prévue sur les comptes de l’entreprise. Sans validation, rien ne part." />
+    {entete}
 
     <Comptes canLink={peut('integrations:update')} />
     {social.isError && <Card className="mb-6"><p className="text-sm text-danger">Publication automatique indisponible : {(social.error as Error).message}</p></Card>}
@@ -86,7 +92,7 @@ export default function CalendrierPage() {
       <p className="mt-3 text-xs text-muted">Les liens copiés portent la mention du réseau choisi : les demandes reçues apparaissent ensuite avec leur source dans « Liens & partage ».</p>
     </Card>
 
-    {posts.length === 0 && <Card><p className="text-sm">{all.length === 0 ? 'Aucune vidéo n’est encore prête. Elles apparaîtront ici, une par service.' : <>Aucune publication pour ce filtre. Choisissez « Tout le mois » pour tout revoir.</>}</p></Card>}
+    {posts.length === 0 && <Card><p className="text-sm">{all.length === 0 ? 'Rien n’est encore prêt pour cette série.' : <>Aucune publication pour ce filtre. Choisissez « Tout le mois » pour tout revoir.</>}</p></Card>}
     <div className="space-y-4">
       {posts.map((p) => { const s = etat.get(p.n); const reste = !!s && Object.keys(s.problems).length > 0; return <Card key={p.n}>
         <div className="flex flex-col gap-4 md:flex-row">

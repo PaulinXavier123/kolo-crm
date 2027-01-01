@@ -8,6 +8,7 @@ import { Badge, Button, Card, Drawer, Label, Skeleton, Tabs, Textarea, useToast 
 
 export type Target = { id: string; network: string; status: string; run_at: string; error: string | null; external_url: string | null; published_at: string | null; account_name: string };
 export type SocialPost = { id: string; ref: string; scheduledAt: string; title: string; caption: string; networks: string[]; imagesExpected: number; manualDone: boolean;
+  manual?: boolean; rubrique?: string | null; theme?: string | null; page?: string | null; audit?: boolean;
   images: ({ kind: 'url'; path: string } | { kind: 'video'; path: string; poster: string } | { kind: 'file'; n: number })[]; targets: Target[]; texts: Record<string, string>; problems: Record<string, string | null> };
 type Account = { route: string; externalId: string; name: string; handle: string | null; url: string | null; avatar: string | null };
 type Row = { network: string; label: string; account: Account | null };
@@ -91,14 +92,14 @@ export function Etats({ p, onChange }: { p: SocialPost; onChange: (p: SocialPost
 }
 
 /** Image déposée dans le CRM : lue avec la session courante. */
-function Vignette({ src, prive }: { src: string; prive: boolean }) {
+export function Vignette({ src, prive }: { src: string; prive: boolean }) {
   const [url, setUrl] = useState(prive ? '' : src);
   useEffect(() => { if (!prive) { setUrl(src); return; } let u = ''; let on = true; fetch(src, { credentials }).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { if (on) { u = URL.createObjectURL(b); setUrl(u); } }).catch(() => {}); return () => { on = false; if (u) URL.revokeObjectURL(u); }; }, [src, prive]);
   return url ? <img src={url} alt="" className="h-24 w-24 rounded-lg border border-line object-cover" /> : <Skeleton className="h-24 w-24 rounded-lg" />;
 }
 
 /** Les réseaux attendent du JPEG : toute image choisie est convertie, et réduite si elle est très grande. */
-async function enJpeg(f: File): Promise<Blob> {
+export async function enJpeg(f: File): Promise<Blob> {
   const img = await createImageBitmap(f); const k = Math.min(1, 1440 / img.width, 1800 / img.height);
   const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const x = c.getContext('2d')!; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);

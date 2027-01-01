@@ -61,13 +61,15 @@ export function problem(p: { caption: string; page: string | null; audit: boolea
   return null;
 }
 
-const MOIS = z.string().regex(/^(20\d{2}-(0[1-9]|1[0-2])|videos-services|rubriques)$/);
+const MOIS = z.string().regex(/^(20\d{2}-(0[1-9]|1[0-2])|videos-services|rubriques|manuel)$/);
+const MANUEL = 'calendrier:manuel';  // publications ajoutées à la main dans le CRM
 const calSchema = z.object({ publications: z.array(z.object({ n: z.number().int(), date: z.string(), heure: z.string(), plateformes: z.string(), hook: z.string().max(500), legende: z.string().max(5000),
   page: z.string().max(200).nullish(), audit: z.boolean().default(false), img: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+$/), video: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+\.mp4$/).nullish(), slides: z.number().int().min(1).max(20).nullish() })).max(200) });
 
 /** Reprend un mois du calendrier publié avec l'interface. Sans effet sur les publications déjà reprises. */
 async function importMonth(ws: string, mois: string) {
   const source = `calendrier:${mois}`;
+  if (source === MANUEL) return;
   const n = await one<{ n: number }>('select count(*)::int as n from social_posts where workspace_id=$1 and source=$2', [ws, source]);
   if (n?.n && mois !== SERIE) return;
   const res = await fetchWithTimeout(`${config.APP_URL}/calendrier/${mois}/publications.json`, {}, 15_000);
@@ -88,6 +90,7 @@ async function view(ws: string, posts: any[]) {
   return posts.map((p) => {
     const t = targets.filter((x) => x.post_id === p.id);
     return { id: p.id, ref: p.source_ref, scheduledAt: p.scheduled_at, title: p.title, caption: p.caption, networks: p.networks, imagesExpected: p.images_expected, manualDone: p.manual_done,
+      manual: p.source === MANUEL, rubrique: p.rubrique, theme: p.theme, page: p.page, audit: p.audit,
       images: p.images.map((i: Img, n: number) => (i.kind === 'file' ? { kind: 'file', n } : i)),
       targets: t.map(({ post_id: _, ...x }) => x),
       texts: Object.fromEntries((p.networks as Network[]).map((n) => [n, socialText(p, n)])),
@@ -143,12 +146,41 @@ export async function socialRoutes(app: FastifyInstance) {
     await importMonth(ws, mois);
     return view(ws, await q('select * from social_posts where workspace_id=$1 and source=$2 order by scheduled_at', [ws, `calendrier:${mois}`]));
   });
+  // Publication ajoutée à la main : champs libres, classée par rubrique et thématique. Rien ne part avant validation.
+  const manualSchema = z.object({ title: z.string().trim().min(1).max(500), caption: z.string().trim().min(1).max(5000), scheduledAt: z.coerce.date(),
+    networks: z.array(z.enum(NETWORKS)).min(1).max(4), page: z.string().trim().max(200).regex(/^[\w-]*$/).nullish(), audit: z.boolean().default(false),
+    rubrique: z.string().trim().max(80).nullish(), theme: z.string().trim().max(80).nullish(), imagesExpected: z.number().int().min(1).max(10).default(1) });
+  app.get('/api/v1/social/pages', { preHandler: requirePerm('marketing', 'read') }, async (req) =>
+    q(`select slug, title from landing_pages where workspace_id=$1 and status='published' order by title limit 200`, [ctxOf(req).workspaceId]));
+  app.post('/api/v1/social/posts', { preHandler: requirePerm('marketing', 'create') }, async (req) => {
+    const ctx = ctxOf(req); const b = manualSchema.parse(req.body);
+    const p = await one<any>(`insert into social_posts (workspace_id, source, source_ref, scheduled_at, title, caption, page, audit, networks, images, images_expected, rubrique, theme)
+      values ($1,$2,gen_random_uuid()::text,$3,$4,$5,$6,$7,$8,'[]',$9,$10,$11) returning *`,
+      [ctx.workspaceId, MANUEL, b.scheduledAt, b.title, b.caption, b.page || null, b.audit, [...new Set(b.networks)], b.imagesExpected, b.rubrique || null, b.theme || null]);
+    await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'social.create', entity: 'social_posts', entityId: p.id, ip: req.ip });
+    return (await view(ctx.workspaceId, [p]))[0];
+  });
   app.patch('/api/v1/social/posts/:id', { preHandler: requirePerm('marketing', 'update') }, async (req) => {
     const ctx = ctxOf(req); const p = await loadPost(ctx.workspaceId, (req.params as any).id);
-    const b = z.object({ caption: z.string().trim().min(1).max(5000).optional(), scheduledAt: z.coerce.date().optional(), manualDone: z.boolean().optional() }).parse(req.body);
-    if (b.caption !== undefined || b.scheduledAt) await assertEditable(p.id);
-    await q(`update social_posts set caption=coalesce($2,caption), scheduled_at=coalesce($3,scheduled_at), manual_done=coalesce($4,manual_done), updated_at=now() where id=$1`, [p.id, b.caption ?? null, b.scheduledAt ?? null, b.manualDone ?? null]);
+    const b = manualSchema.partial().extend({ manualDone: z.boolean().optional() }).parse(req.body);
+    const libre = ['title', 'networks', 'page', 'audit', 'rubrique', 'theme', 'imagesExpected'].filter((k) => (b as any)[k] !== undefined);
+    if (libre.length && p.source !== MANUEL) throw badRequest('Seules les publications ajoutées à la main se modifient entièrement.');
+    if (b.caption !== undefined || b.scheduledAt || libre.length) await assertEditable(p.id);
+    const set = (v: unknown) => (v === undefined ? null : v);
+    await q(`update social_posts set caption=coalesce($2,caption), scheduled_at=coalesce($3,scheduled_at), manual_done=coalesce($4,manual_done), title=coalesce($5,title),
+      networks=coalesce($6,networks), page=case when $7 then $8 else page end, audit=coalesce($9,audit), rubrique=case when $10 then $11 else rubrique end,
+      theme=case when $12 then $13 else theme end, images_expected=coalesce($14,images_expected), updated_at=now() where id=$1`,
+      [p.id, set(b.caption), set(b.scheduledAt), set(b.manualDone), set(b.title), b.networks ? [...new Set(b.networks)] : null, b.page !== undefined, b.page || null, set(b.audit),
+        b.rubrique !== undefined, b.rubrique || null, b.theme !== undefined, b.theme || null, set(b.imagesExpected)]);
     return (await view(ctx.workspaceId, [await loadPost(ctx.workspaceId, p.id)]))[0];
+  });
+  app.delete('/api/v1/social/posts/:id', { preHandler: requirePerm('marketing', 'delete') }, async (req) => {
+    const ctx = ctxOf(req); const p = await loadPost(ctx.workspaceId, (req.params as any).id);
+    if (p.source !== MANUEL) throw badRequest('Seules les publications ajoutées à la main se suppriment.');
+    await assertEditable(p.id);
+    await q('delete from social_posts where id=$1', [p.id]);
+    await audit({ workspaceId: ctx.workspaceId, actorId: ctx.userId, action: 'social.delete', entity: 'social_posts', entityId: p.id, ip: req.ip, metadata: { title: p.title } });
+    return { ok: true };
   });
   // Images du carrousel, une par requête. reset=1 (première image) remplace les précédentes.
   app.post('/api/v1/social/posts/:id/images', { preHandler: requirePerm('marketing', 'update') }, async (req) => {
