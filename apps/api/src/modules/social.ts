@@ -61,7 +61,7 @@ export function problem(p: { caption: string; page: string | null; audit: boolea
   return null;
 }
 
-const MOIS = z.string().regex(/^(20\d{2}-(0[1-9]|1[0-2])|videos-services)$/);
+const MOIS = z.string().regex(/^(20\d{2}-(0[1-9]|1[0-2])|videos-services|rubriques)$/);
 const calSchema = z.object({ publications: z.array(z.object({ n: z.number().int(), date: z.string(), heure: z.string(), plateformes: z.string(), hook: z.string().max(500), legende: z.string().max(5000),
   page: z.string().max(200).nullish(), audit: z.boolean().default(false), img: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+$/), video: z.string().regex(/^calendrier\/[\w-]+\/[\w.-]+\.mp4$/).nullish(), slides: z.number().int().min(1).max(20).nullish() })).max(200) });
 

@@ -11,7 +11,7 @@ type Post = { n: number; date: string; jour: string; heure: string; format: stri
   cta: string; legende: string; kpi: string; audit: boolean; page: string; pageNom: string; img: string; video?: string | null; slides: number; corrige: string | null };
 type Cal = { mois: string; publications: Post[] };
 
-const MOIS = [{ key: '2027-01', label: 'Janvier 2027' }, { key: 'videos-services', label: 'Vidéos des services' }];
+const MOIS = [{ key: '2027-01', label: 'Janvier 2027' }, { key: 'videos-services', label: 'Vidéos des services' }, { key: 'rubriques', label: 'Rubriques du matin' }];
 const NET: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', tiktok: 'TikTok', whatsapp: 'Statut WhatsApp' };
 const WA = '2250749623233';
 // Les réseaux où le lien est cliquable dans la légende ; ailleurs on renvoie au lien en bio.
