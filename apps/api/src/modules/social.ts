@@ -20,6 +20,7 @@ const WHATSAPP = '2250749623233';
 const LATE_HOURS = 6;         // au-delà, une publication en retard n'est plus envoyée d'office
 const MAX_ATTEMPTS = 5;
 const MAX_VIDEO = 95 * 1024 * 1024; // au-delà de 100 Mo, Buffer impose un envoi en plusieurs morceaux
+const MAX_UPLOAD_VIDEO = 30 * 1024 * 1024; // vidéo déposée dans le CRM : rangée en base, d'où une limite plus basse
 const SERIE = 'videos-services';     // une vidéo par service : la liste s'allonge au fil de la production
 
 type Img = { kind: 'url'; path: string } | { kind: 'video'; path: string; poster: string } | { kind: 'file'; id: string; key: string; name: string; mime: string };
@@ -54,7 +55,7 @@ export function matchesBrand(workspace: string, a: Pick<SocialAccount, 'name' | 
 export function problem(p: { caption: string; page: string | null; audit: boolean; images: unknown[]; images_expected: number }, net: Network, hasAccount: boolean): string | null {
   if (!hasAccount) return `Compte ${NETWORK_LABEL[net]} pas encore relié.`;
   if (!p.images.length) return 'Aucune image.';
-  if (p.images.length < p.images_expected) return `Carrousel incomplet : ${p.images.length} image${p.images.length > 1 ? 's' : ''} sur ${p.images_expected}.`;
+  if (p.images.length < p.images_expected && !p.images.some((i: any) => i.mime?.startsWith?.('video/'))) return `Carrousel incomplet : ${p.images.length} image${p.images.length > 1 ? 's' : ''} sur ${p.images_expected}.`;
   if (p.images.length > LIMITS[net].images) return `${NETWORK_LABEL[net]} accepte ${LIMITS[net].images} images au maximum.`;
   const n = textLength(socialText(p, net), net);
   if (n > LIMITS[net].text) return `Texte trop long pour ${NETWORK_LABEL[net]} : ${n} caractères sur ${LIMITS[net].text}.`;
@@ -91,7 +92,7 @@ async function view(ws: string, posts: any[]) {
     const t = targets.filter((x) => x.post_id === p.id);
     return { id: p.id, ref: p.source_ref, scheduledAt: p.scheduled_at, title: p.title, caption: p.caption, networks: p.networks, imagesExpected: p.images_expected, manualDone: p.manual_done,
       manual: p.source === MANUEL, rubrique: p.rubrique, theme: p.theme, page: p.page, audit: p.audit,
-      images: p.images.map((i: Img, n: number) => (i.kind === 'file' ? { kind: 'file', n } : i)),
+      images: p.images.map((i: Img, n: number) => (i.kind === 'file' ? { kind: 'file', n, mime: i.mime } : i)),
       targets: t.map(({ post_id: _, ...x }) => x),
       texts: Object.fromEntries((p.networks as Network[]).map((n) => [n, socialText(p, n)])),
       problems: Object.fromEntries((p.networks as Network[]).filter((n) => !t.some((x) => x.network === n)).map((n) => [n, problem(p, n, accounts.has(n))])) };
@@ -183,19 +184,30 @@ export async function socialRoutes(app: FastifyInstance) {
     return { ok: true };
   });
   // Images du carrousel, une par requête. reset=1 (première image) remplace les précédentes.
+  // Une vidéo MP4 (publications ajoutées à la main) remplace toujours tout : une publication porte soit des images, soit une vidéo.
   app.post('/api/v1/social/posts/:id/images', { preHandler: requirePerm('marketing', 'update') }, async (req) => {
     const ctx = ctxOf(req); const p = await loadPost(ctx.workspaceId, (req.params as any).id); await assertEditable(p.id);
     if (p.images.some((i: Img) => i.kind === 'video')) throw badRequest('Cette publication est une vidéo : ses images ne se remplacent pas ici.');
-    const f = await (req as any).file(); if (!f) throw badRequest('Image manquante');
+    const f = await (req as any).file({ limits: { fileSize: MAX_UPLOAD_VIDEO + 1, files: 1 } }); if (!f) throw badRequest('Fichier manquant');
     const buf: Buffer = await f.toBuffer();
-    if (f.mimetype !== 'image/jpeg' || !ALLOWED['image/jpeg'](buf)) throw badRequest('L’image doit être au format JPEG.');
-    const list: Img[] = (req.query as any).reset === '1' ? [] : p.images.filter((i: Img) => i.kind === 'file');
+    const video = f.mimetype === 'video/mp4';
+    if (video) {
+      if (p.source !== MANUEL) throw badRequest('Les vidéos se déposent dans l’onglet « Ajouter et gérer moi-même ».');
+      if (buf.length > MAX_UPLOAD_VIDEO) throw badRequest('Vidéo trop lourde : 30 Mo au maximum. Réduisez-la (export en 1080p) puis réessayez.');
+      if (buf.subarray(4, 8).toString('latin1') !== 'ftyp') throw badRequest('La vidéo doit être au format MP4.');
+    } else {
+      if (buf.length > 15 * 1024 * 1024) throw badRequest('Image trop lourde : 15 Mo au maximum.');
+      if (f.mimetype !== 'image/jpeg' || !ALLOWED['image/jpeg'](buf)) throw badRequest('L’image doit être au format JPEG.');
+    }
+    const actuelles: Img[] = p.images.filter((i: Img) => i.kind === 'file');
+    if (!video && (req.query as any).reset !== '1' && actuelles.some((i: any) => i.mime?.startsWith('video/'))) throw badRequest('Cette publication porte une vidéo : choisissez des images à la place, en une fois.');
+    const list: Img[] = video || (req.query as any).reset === '1' ? [] : actuelles;
     if (list.length >= 10) throw badRequest('10 images au maximum.');
-    const row = await storeFile(ctx.workspaceId, ctx.userId, f.filename, 'image/jpeg', buf);
+    const row = await storeFile(ctx.workspaceId, ctx.userId, f.filename, video ? 'video/mp4' : 'image/jpeg', buf);
     const file = await one<any>('select storage_key from files where id=$1', [row.id]);
-    list.push({ kind: 'file', id: row.id, key: file.storage_key, name: row.name, mime: 'image/jpeg' });
-    await q(`update social_posts set images=$2, media_cache=null, updated_at=now() where id=$1`, [p.id, JSON.stringify(list)]);
-    return { images: list.length, expected: p.images_expected };
+    list.push({ kind: 'file', id: row.id, key: file.storage_key, name: row.name, mime: video ? 'video/mp4' : 'image/jpeg' });
+    await q(`update social_posts set images=$2, images_expected=case when $3 then 1 else images_expected end, media_cache=null, updated_at=now() where id=$1`, [p.id, JSON.stringify(list), video]);
+    return { images: list.length, expected: video ? 1 : p.images_expected };
   });
   app.get('/api/v1/social/posts/:id/images/:n', { preHandler: requirePerm('marketing', 'read') }, async (req, rep) => {
     const p = await loadPost(ctxOf(req).workspaceId, (req.params as any).id); const i: Img | undefined = p.images[Number((req.params as any).n)];
@@ -247,7 +259,7 @@ export async function socialRoutes(app: FastifyInstance) {
 // ——— Envoi à l'heure prévue (appelé à chaque passage des tâches de fond) ———
 async function loadImages(images: Img[]): Promise<SocialImage[]> {
   return Promise.all(images.map(async (i, n) => {
-    if (i.kind === 'file') return { name: `image-${n + 1}.jpg`, mime: i.mime, data: await readBlob(i.key) };
+    if (i.kind === 'file') return { name: i.mime === 'video/mp4' ? 'video.mp4' : `image-${n + 1}.jpg`, mime: i.mime, data: await readBlob(i.key) };
     const res = await fetchWithTimeout(`${config.APP_URL}/${i.path}`, {}, i.kind === 'video' ? 60_000 : 20_000).catch(() => null);
     if (!res?.ok) throw new SocialError(i.kind === 'video' ? 'La vidéo n’a pas pu être lue.' : 'Le visuel n’a pas pu être lu.', 'retry');
     if (Number(res.headers.get('content-length') ?? 0) > MAX_VIDEO) throw new SocialError('Fichier trop lourd : 95 Mo au maximum.', 'final');

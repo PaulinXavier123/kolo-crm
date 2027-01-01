@@ -4,7 +4,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { apiUrl, BASE, credentials } from '@/lib/site';
 import { Badge, Button, Card, CardsSkeleton, Drawer, Input, Label, Select, Textarea } from '@/components/ui';
-import { enJpeg, Etats, LABEL, pretes, quand, useRun, Validation, Vignette, type SocialPost } from './social';
+import { enJpeg, estVideo, Etats, LABEL, pretes, quand, useRun, Validation, VideoPrive, Vignette, type SocialPost } from './social';
+
+const MAX_VIDEO = 30 * 1024 * 1024; // même limite que le serveur
 
 // Onglet « Ajouter et gérer moi-même » : tout ce que fait l'assistant dans le calendrier, à la main.
 // Ajouter une publication, ses visuels et sa légende, la classer, la programmer ou la publier, la corriger, la supprimer.
@@ -41,7 +43,7 @@ export function Manuel({ peut }: { peut: (d: string) => boolean }) {
     for (const [n, i] of p.images.entries()) {
       const url = i.kind === 'file' ? apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`) : `${BASE}/${i.path}`;
       const r = await fetch(url, { credentials }); if (!r.ok) throw new Error('visuel');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `kolo-${jour(new Date(p.scheduledAt))}-${n + 1}.${i.kind === 'video' ? 'mp4' : 'jpg'}`; a.click(); URL.revokeObjectURL(a.href);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `kolo-${jour(new Date(p.scheduledAt))}-${n + 1}.${estVideo(i) ? 'mp4' : 'jpg'}`; a.click(); URL.revokeObjectURL(a.href);
     }
   });
   const annuler = (p: SocialPost) => run(async () => { if (!window.confirm('Annuler les envois qui ne sont pas encore partis ?')) return; maj(await api<SocialPost>(`/social/posts/${p.id}/cancel`, { method: 'POST' })); toast('Envois annulés : vous pouvez corriger la publication.'); });
@@ -66,8 +68,8 @@ export function Manuel({ peut }: { peut: (d: string) => boolean }) {
       : <div className="space-y-4">{posts.map((p) => { const d = new Date(p.scheduledAt); const envoi = p.targets.some((t) => ['scheduled', 'failed', 'missed'].includes(t.status)); const fige = p.targets.length > 0; const restant = Object.keys(p.problems).length > 0;
         return <Card key={p.id}>
           <div className="flex flex-col gap-4 md:flex-row">
-            <div className="flex flex-wrap gap-2 md:w-[220px] md:self-start">{p.images.length ? p.images.slice(0, 4).map((i, n) => <Vignette key={n} prive={i.kind === 'file'} src={i.kind === 'file' ? apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`) : `${BASE}/${i.kind === 'video' ? i.poster : i.path}`} />)
-              : <p className="rounded-xl bg-rose p-3 text-sm">Aucun visuel : ajoutez-le avec « Corriger ».</p>}</div>
+            <div className="flex flex-wrap gap-2 md:w-[220px] md:self-start">{p.images.length ? p.images.slice(0, 4).map((i, n) => i.kind === 'file' && estVideo(i) ? <VideoPrive key={n} src={apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`)} /> : <Vignette key={n} prive={i.kind === 'file'} src={i.kind === 'file' ? apiUrl(`/api/v1/social/posts/${p.id}/images/${i.n}`) : `${BASE}/${i.kind === 'video' ? i.poster : i.path}`} />)
+              : <p className="rounded-xl bg-rose p-3 text-sm">Aucun visuel ni vidéo : ajoutez-les avec « Corriger ».</p>}</div>
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-sm"><strong>{d.toLocaleDateString('fr-FR', { timeZone: 'Africa/Abidjan', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })} · {heure(d)}</strong>
                 {p.rubrique && <Badge t="lavande">{p.rubrique}</Badge>}{p.theme && <Badge t="sauge">{p.theme}</Badge>}{!fige && <Badge t="mist">Brouillon</Badge>}</div>
@@ -82,7 +84,7 @@ export function Manuel({ peut }: { peut: (d: string) => boolean }) {
                 {peut('marketing:update') && envoi && <Button size="sm" variant="danger" disabled={busy} onClick={() => annuler(p)}>Annuler l’envoi pour corriger</Button>}
                 {p.networks.map((n) => <Button key={n} size="sm" variant="ghost" onClick={() => copier(p.texts[n], `Légende copiée pour ${LABEL[n]}.`)}>Copier pour {LABEL[n]}</Button>)}
                 {(p.audit || p.page) && <Button size="sm" variant="ghost" onClick={() => copier(lien(p, p.networks[0]), 'Lien copié.')}>Copier le lien</Button>}
-                {p.images.length > 0 && <Button size="sm" variant="ghost" disabled={busy} onClick={() => telecharger(p)}>Télécharger {p.images.length > 1 ? 'les visuels' : 'le visuel'}</Button>}
+                {p.images.length > 0 && <Button size="sm" variant="ghost" disabled={busy} onClick={() => telecharger(p)}>Télécharger {p.images.some(estVideo) ? 'la vidéo' : p.images.length > 1 ? 'les visuels' : 'le visuel'}</Button>}
                 {peut('marketing:delete') && !fige && <Button size="sm" variant="ghost" className="ml-auto text-danger" disabled={busy} onClick={() => supprimer(p)}>Supprimer</Button>}
               </div>
             </div>
@@ -102,16 +104,20 @@ function Formulaire({ p, pages, onDone }: { p: SocialPost | null; pages: { slug:
   const [f, setF] = useState<Form>(() => p ? { date: jour(new Date(p.scheduledAt)), heure: heure(new Date(p.scheduledAt)), rubrique: p.rubrique ?? '', theme: p.theme ?? '', title: p.title, caption: p.caption, networks: p.networks, page: p.page ?? '', audit: !!p.audit, imagesExpected: p.imagesExpected }
     : { date: jour(demain), heure: '07:00', rubrique: '', theme: 'Attirer', title: '', caption: '', networks: ['instagram', 'facebook', 'linkedin'], page: '', audit: true, imagesExpected: 1 });
   const [fichiers, setFichiers] = useState<File[]>([]); const [avance, setAvance] = useState('');
+  const videoChoisie = fichiers.find((x) => x.type.startsWith('video/') || /\.mp4$/i.test(x.name));
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }));
   const quandEnvoi = new Date(`${f.date}T${f.heure}:00Z`); // Abidjan = UTC toute l'année
-  const manque = !f.title.trim() ? 'Écrivez l’accroche.' : !f.caption.trim() ? 'Écrivez la légende.' : !f.networks.length ? 'Choisissez au moins un réseau.' : Number.isNaN(quandEnvoi.getTime()) ? 'Date ou heure illisible.' : !p && !fichiers.length ? 'Ajoutez au moins un visuel.' : '';
+  const manque = !f.title.trim() ? 'Écrivez l’accroche.' : !f.caption.trim() ? 'Écrivez la légende.' : !f.networks.length ? 'Choisissez au moins un réseau.' : Number.isNaN(quandEnvoi.getTime()) ? 'Date ou heure illisible.' : !p && !fichiers.length ? 'Ajoutez un visuel ou une vidéo.' : videoChoisie && fichiers.length > 1 ? 'Une vidéo se publie seule : choisissez soit une vidéo, soit des images.' : videoChoisie && videoChoisie.size > MAX_VIDEO ? `Vidéo trop lourde (${Math.round(videoChoisie.size / 1048576)} Mo) : 30 Mo au maximum. Exportez-la en 1080p pour la réduire.` : '';
 
   const enregistrer = (suite: boolean) => run(async () => {
-    const body = { title: f.title, caption: f.caption, scheduledAt: quandEnvoi.toISOString(), networks: f.networks, page: f.page || null, audit: f.audit, rubrique: f.rubrique || null, theme: f.theme || null, imagesExpected: fichiers.length || f.imagesExpected };
+    const body = { title: f.title, caption: f.caption, scheduledAt: quandEnvoi.toISOString(), networks: f.networks, page: f.page || null, audit: f.audit, rubrique: f.rubrique || null, theme: f.theme || null, imagesExpected: videoChoisie ? 1 : fichiers.length || f.imagesExpected };
     let post = await api<SocialPost>(p ? `/social/posts/${p.id}` : '/social/posts', { method: p ? 'PATCH' : 'POST', body });
     if (fichiers.length) {
       const l = [...fichiers].sort((a, b) => a.name.localeCompare(b.name, 'fr', { numeric: true }));
-      try { for (const [i, file] of l.entries()) { setAvance(`Visuel ${i + 1} sur ${l.length}…`); const fd = new FormData(); fd.append('file', await enJpeg(file), `${file.name.replace(/\.\w+$/, '')}.jpg`); await api(`/social/posts/${post.id}/images${i ? '' : '?reset=1'}`, { body: fd }); } }
+      try {
+        if (videoChoisie) { setAvance(`Envoi de la vidéo (${Math.round(videoChoisie.size / 1048576)} Mo)… ne fermez pas la fenêtre.`); const fd = new FormData(); fd.append('file', new Blob([videoChoisie], { type: 'video/mp4' }), `${videoChoisie.name.replace(/\.\w+$/, '')}.mp4`); await api(`/social/posts/${post.id}/images?reset=1`, { body: fd }); }
+        else for (const [i, file] of l.entries()) { setAvance(`Visuel ${i + 1} sur ${l.length}…`); const fd = new FormData(); fd.append('file', await enJpeg(file), `${file.name.replace(/\.\w+$/, '')}.jpg`); await api(`/social/posts/${post.id}/images${i ? '' : '?reset=1'}`, { body: fd }); }
+      }
       finally { setAvance(''); }
       post = (await api<SocialPost[]>('/social/posts?mois=manuel')).find((x) => x.id === post.id) ?? post;
       qc.invalidateQueries({ queryKey: ['social-posts', 'manuel'] });
@@ -134,10 +140,10 @@ function Formulaire({ p, pages, onDone }: { p: SocialPost | null; pages: { slug:
       <label><Label hint="lien ajouté sur Facebook et LinkedIn">Page de destination</Label><Select value={f.page} onChange={(e) => set('page', e.target.value)}><option value="">Aucune</option>{pages.map((x) => <option key={x.slug} value={x.slug}>{x.title}</option>)}</Select></label>
       <label className="flex items-center gap-2 self-end pb-3"><input type="checkbox" checked={f.audit} onChange={(e) => set('audit', e.target.checked)} /> Ajouter le lien WhatsApp « AUDIT »</label>
     </section>
-    <label className="block rounded-xl border border-dashed border-line p-3"><Label hint="JPEG, PNG ou WebP">{p ? 'Remplacer les visuels (facultatif)' : 'Visuels'}</Label>
-      <span className="block text-xs text-muted">Un visuel, ou plusieurs pour un carrousel (jusqu’à 10). Ils se rangent dans l’ordre de leur nom.</span>
-      <input type="file" accept="image/*" multiple disabled={busy} className="mt-2 block w-full text-xs" onChange={(e) => setFichiers([...(e.target.files ?? [])].slice(0, 10))} />
-      {fichiers.length > 0 && <span className="mt-1 block">{fichiers.length} visuel{fichiers.length > 1 ? 's' : ''} choisi{fichiers.length > 1 ? 's' : ''}.</span>}
+    <label className="block rounded-xl border border-dashed border-line p-3"><Label hint="images JPEG, PNG, WebP ou vidéo MP4">{p ? 'Remplacer les visuels ou la vidéo (facultatif)' : 'Visuels ou vidéo'}</Label>
+      <span className="block text-xs text-muted">Un visuel, plusieurs pour un carrousel (jusqu’à 10, rangés dans l’ordre de leur nom), ou une seule vidéo MP4 de 30 Mo au maximum, publiée en Reel sur Instagram et Facebook.</span>
+      <input type="file" accept="image/*,video/mp4" multiple disabled={busy} className="mt-2 block w-full text-xs" onChange={(e) => setFichiers([...(e.target.files ?? [])].slice(0, 10))} />
+      {fichiers.length > 0 && <span className="mt-1 block">{videoChoisie && fichiers.length === 1 ? `1 vidéo choisie (${Math.round(videoChoisie.size / 1048576)} Mo).` : `${fichiers.length} fichier${fichiers.length > 1 ? 's' : ''} choisi${fichiers.length > 1 ? 's' : ''}.`}</span>}
       {avance && <span className="mt-1 block text-muted" aria-live="polite">{avance}</span>}</label>
     <section className="space-y-2 border-t border-line pt-4">
       {manque && <p className="text-danger">{manque}</p>}
