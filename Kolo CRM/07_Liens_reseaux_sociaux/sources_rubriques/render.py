@@ -55,7 +55,7 @@ for i in range(49):
     cap = (f"{R[k][0]} · N° 0{rang + 1}\n\n{e[0]}\n\n{e[3]}\n\n{e[4]}\n\n{e[1]}\n" + '\n'.join(f'{j + 1}. {x}' for j, x in enumerate(e[2])) +
            f"\n\n{e[5]}\n\nAudit gratuit en {MOISN[d.month]} : 10 places, pour les 10 premières entreprises qui écrivent AUDIT sur WhatsApp.\n\nVotre marque, visible et rentable.\n\n{e[6]} #Abidjan #CoteDIvoire #KoloBrandStudio")
     nom = f'{i + 1:02d}.jpg'; jobs.append(dict(name=f'{OUT}/{nom}', h=page(e, k, num, ph)))
-    pubs.append(dict(n=i + 1, date=d.strftime('%d/%m/%Y'), jour=NOMJ[d.weekday()], heure='08h00', format='Visuel portrait 4:5', plateformes='Instagram, Facebook, LinkedIn',
+    pubs.append(dict(n=i + 1, date=d.strftime('%d/%m/%Y'), jour=NOMJ[d.weekday()], heure='07h00', format='Visuel portrait 4:5', plateformes='Instagram, Facebook, LinkedIn',
                      etape=R[k][1], cible=CIBLE[k], message=R[k][0], hook=e[0], cta='Écrire AUDIT sur WhatsApp ou cliquer sur le lien (en bio sur Instagram)',
                      legende=cap, kpi='Messages et demandes d’audit reçus après la publication', audit=True, page=e[7], pageNom=PAGE[e[7]], img=f'calendrier/rubriques/{nom}', slides=1, corrige=None, _k=k, photo=ph[0]))
 for p in pubs: p.pop('_k')
